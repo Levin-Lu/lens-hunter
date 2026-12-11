@@ -45,7 +45,8 @@ targets:
     group: 相机
     queries: [ライカ IIIg, Leica IIIg, ライカ Ⅲg, ライカ 3g]
     match: '(?<![a-z0-9])(iii|3)\s*-?\s*g(?![a-z0-9])'
-    exclude: '説明書|取説|マニュアル|ストラップ|ボディキャップ|部品|パーツ|(iii|3)\s*g\s*用|ケースのみ|元箱のみ'
+    # 也排除 Nicca/Leotax/Canon 等仿徕卡机身、Sharan 迷你模型和握把等配件
+    exclude: '説明書|取説|マニュアル|ストラップ|ボディキャップ|部品|パーツ|(iii|3)\s*[fg]\s*用|ケースのみ|元箱のみ|nicca|ニッカ|leotax|レオタックス|キヤノン|キャノン|canon|タワー|ヤシカ|yashica|sharan|シャラン|ミニチュア|グリップ'
     defects: [common, camera]
     max_condition: 3
     price_min: 30000
@@ -56,7 +57,7 @@ targets:
     group: 相机
     queries: [ライカ IIIf, Leica IIIf, ライカ Ⅲf, ライカ 3f]
     match: '(?<![a-z0-9])(iii|3)\s*-?\s*f(?![a-z0-9])'
-    exclude: '説明書|取説|マニュアル|ストラップ|ボディキャップ|部品|パーツ|(iii|3)\s*f\s*用|ケースのみ|元箱のみ'
+    exclude: '説明書|取説|マニュアル|ストラップ|ボディキャップ|部品|パーツ|(iii|3)\s*[fg]\s*用|ケースのみ|元箱のみ|nicca|ニッカ|leotax|レオタックス|キヤノン|キャノン|canon|タワー|ヤシカ|yashica|sharan|シャラン|ミニチュア|グリップ'
     defects: [common, camera]
     max_condition: 3
     price_min: 15000
@@ -73,7 +74,7 @@ targets:
     mount_required: 'l\s*-?\s*39|ltm|m39|スクリュー|ねじ込み|ネジ込み|バルナック|lマウント|ライカl'
     mount_free: 'summar(?!on|it)|ズマール|summitar|ズミタ|hektor|ヘクトー|xenon|クセノン'
     max_focal: 50
-    exclude: '(用|のみ|専用).{0,4}(フード|キャップ|ケース|フィルター)|(フード|キャップ|フィルター)\s*(のみ|単品)|fison|soopd|iiooa|\bsl\b|-sl|asph|apo|説明書'
+    exclude: '(用|のみ|専用).{0,4}(フード|キャップ|ケース|フィルター)|(フード|キャップ|フィルター)\s*(のみ|単品)|fison|soopd|iiooa|\bsl\b|-sl|asph|apo|説明書|フード(?!付|つき)'
     defects: [common, lens]
     max_condition: 4
     price_min: 5000
