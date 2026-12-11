@@ -92,6 +92,7 @@ class Target:
         self.queries = cfg["queries"]
         self.match = re.compile(cfg["match"], re.I)
         self.exclude = re.compile(cfg["exclude"], re.I) if cfg.get("exclude") else None
+        self.require = re.compile(cfg["require"], re.I) if cfg.get("require") else None
         self.mount_required = re.compile(cfg["mount_required"], re.I) if cfg.get("mount_required") else None
         self.mount_free = re.compile(cfg["mount_free"], re.I) if cfg.get("mount_free") else None
         self.max_focal = cfg.get("max_focal")
@@ -104,7 +105,7 @@ class Target:
         """标题层面的筛选。返回 None 表示通过，否则返回排除原因。
         low_price_ok：雅虎低价起拍的拍卖，当前价低于 price_min 也先放行（另行排除配件）。"""
         t = norm(title)
-        if not self.match.search(t):
+        if not self.match.search(t) or (self.require and not self.require.search(t)):
             return "标题不匹配"
         if self.exclude and self.exclude.search(t):
             return "标题含排除词"

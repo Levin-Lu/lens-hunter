@@ -46,7 +46,7 @@ targets:
     queries: [ライカ IIIg, Leica IIIg, ライカ Ⅲg, ライカ 3g]
     match: '(?<![a-z0-9])(iii|3)\s*-?\s*g(?![a-z0-9])'
     # 也排除 Nicca/Leotax/Canon 等仿徕卡机身、Sharan 迷你模型和握把等配件
-    exclude: '説明書|取説|マニュアル|ストラップ|ボディキャップ|部品|パーツ|(iii|3)\s*[fg]\s*用|ケースのみ|元箱のみ|nicca|ニッカ|leotax|レオタックス|キヤノン|キャノン|canon|タワー|ヤシカ|yashica|sharan|シャラン|ミニチュア|グリップ'
+    exclude: '説明書|取説|マニュアル|ストラップ|ボディキャップ|部品|パーツ|(iii|3)\s*[fg]\s*用|ケースのみ|元箱のみ|(速写|連写|本革|革製?)ケース|nicca|ニッカ|leotax|レオタックス|キヤノン|キャノン|canon|タワー|ヤシカ|yashica|sharan|シャラン|ミニチュア|グリップ'
     defects: [common, camera]
     max_condition: 3
     price_min: 30000
@@ -57,7 +57,7 @@ targets:
     group: 相机
     queries: [ライカ IIIf, Leica IIIf, ライカ Ⅲf, ライカ 3f]
     match: '(?<![a-z0-9])(iii|3)\s*-?\s*f(?![a-z0-9])'
-    exclude: '説明書|取説|マニュアル|ストラップ|ボディキャップ|部品|パーツ|(iii|3)\s*[fg]\s*用|ケースのみ|元箱のみ|nicca|ニッカ|leotax|レオタックス|キヤノン|キャノン|canon|タワー|ヤシカ|yashica|sharan|シャラン|ミニチュア|グリップ'
+    exclude: '説明書|取説|マニュアル|ストラップ|ボディキャップ|部品|パーツ|(iii|3)\s*[fg]\s*用|ケースのみ|元箱のみ|(速写|連写|本革|革製?)ケース|nicca|ニッカ|leotax|レオタックス|キヤノン|キャノン|canon|タワー|ヤシカ|yashica|sharan|シャラン|ミニチュア|グリップ'
     defects: [common, camera]
     max_condition: 3
     price_min: 15000
@@ -71,10 +71,12 @@ targets:
     # 必须是徕卡老镜头的名字
     match: 'summar(?!on|it)|ズマール|summitar|ズミタ|hektor|ヘクトー|xenon|クセノン|summarit|ズマリット|elmar(?!it)|エルマー|summicron|ズミクロン|summaron|ズマロン'
     # 除了只有螺口版本的老镜头（Summar/Summitar/Hektor/Xenon），其余必须标明 L39/螺口
+    # 标题里必须有徕卡相关的词（煤炉搜索很模糊，会混进「アズマール」「ヘクトール」等无关商品）
+    require: 'ライカ(?!ー)|leica|leitz|ライツ|バルナック|l\s*-?\s*39|ltm|m39|スクリュー|ねじ込み|ネジ込み'
     mount_required: 'l\s*-?\s*39|ltm|m39|スクリュー|ねじ込み|ネジ込み|バルナック|lマウント|ライカl'
     mount_free: 'summar(?!on|it)|ズマール|summitar|ズミタ|hektor|ヘクトー|xenon|クセノン'
     max_focal: 50
-    exclude: '(用|のみ|専用).{0,4}(フード|キャップ|ケース|フィルター)|(フード|キャップ|フィルター)\s*(のみ|単品)|fison|soopd|iiooa|\bsl\b|-sl|asph|apo|説明書|フード(?!付|つき)|nooky|ヌーキー|接写|(ズミクロン|ズマロン|エルマー|ズマール|ズミター|ヘクトール|summicron|summaron|elmar|summar|summitar|hektor)\s*用'
+    exclude: '(用|のみ|専用).{0,4}(フード|キャップ|ケース|フィルター)|(フード|キャップ|フィルター)\s*(のみ|単品)|fison|soopd|iiooa|\bsl\b|-sl|asph|apo|説明書|フード(?!付|つき)|nooky|ヌーキー|接写|ヘリコイド|ストラップ|伊万里|(ズミクロン|ズマロン|エルマー|ズマール|ズミター|ヘクトール|summicron|summaron|elmar|summar|summitar|hektor)\S{0,2}\s*用'
     defects: [common, lens]
     max_condition: 4
     price_min: 5000
@@ -84,8 +86,9 @@ targets:
     group: 取景器
     queries: [ライカ ファインダー, Leica ファインダー, VIOOH, SBOOI, SBLOO, ライカ 外付けファインダー]
     # 型号代码要求前后不是英文字母/数字，避免 wolfsblood、lifesblood 之类误中
-    match: 'ファインダー|finder|(?<![a-z0-9])(viooh|sbooi|sbloo|sbkoo)(?![a-z0-9])'
-    exclude: 'visoflex|ビゾフレックス|evf|デジタル|ボディ|ルーペ|説明書'
+    match: 'ファインダー|finder|(?<![a-z0-9])(viooh|sbooi|sbloo|sbkoo|sgvoo|sgood|tooug|vidom)(?![a-z0-9])'
+    exclude: 'visoflex|ビゾフレックス|evf|デジタル|ボディ|ルーペ|説明書|レンジファインダー|フィルムカメラ|nicca|ニッカ'
+    require: 'ライカ(?!ー)|leica|leitz|ライツ|バルナック|viooh|sbooi|sbloo|sbkoo|sgvoo|sgood|tooug|vidom|ビドム'
     defects: [common, lens]
     max_condition: 4
     price_min: 3000
@@ -95,7 +98,8 @@ targets:
     group: 测光表
     queries: [ライカメーター, Leicameter, ライカ 露出計]
     match: 'ライカメーター|leica\s*meter|leicameter|露出計|メーター'
-    exclude: 'デジタル|スマホ|説明書'
+    exclude: 'デジタル|スマホ|説明書|バイク|カーボン|スポーツカー'
+    require: 'ライカ(?!ー)|leica|leitz|ライツ|バルナック'
     defects: [common]
     max_condition: 4
     price_min: 2000
