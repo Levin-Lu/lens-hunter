@@ -893,8 +893,14 @@ def main():
     import hashlib
     cfg_hash = hashlib.sha1((ROOT / "config.yaml").read_bytes()).hexdigest()[:12]
     if state.get("config_hash") != cfg_hash:
-        state["rejected"], state["medians"] = {}, {}
-        state["config_hash"] = cfg_hash
+        # 「描述提到问题词」的排除只在问题词表变化时才重新判断（否则要重读几百件商品的描述）
+        raw = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+        dhash = hashlib.sha1(json.dumps(raw.get("defects", {}), ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+        keep_desc = state.get("defects_hash") in (None, dhash)
+        state["rejected"] = {k: v for k, v in state["rejected"].items()
+                             if keep_desc and str(v.get("reason", "")).startswith("描述提到")}
+        state["medians"] = {}
+        state["config_hash"], state["defects_hash"] = cfg_hash, dhash
     purge_by_rules(targets, state, log)
     fetch_fx(settings, state, log)
     merc = Mercari()

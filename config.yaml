@@ -7,7 +7,7 @@ settings:
   deal_threshold: 0.15     # 没设预算的商品：比近期成交中位数低 15% 以上才算「捡漏」并推送
   min_sold_samples: 5      # 成交样本少于 5 件时，不计算中位数
   over_budget_show: 1.15   # 有预算的商品：超出预算 15% 以内也列出来（标「略超预算」，不推送）
-  max_shop_checks: 150     # 每次最多读取多少件煤炉「商店」商品的描述（含补读旧商品）
+  max_shop_checks: 250     # 每次最多读取多少件煤炉「商店」商品的描述（含补读旧商品）
   max_photo_checks: 120     # 每次最多为多少件旧商品补存图片（煤炉个人卖家）
   max_photo_checks_yahoo: 80  # 同上，雅虎
   max_detail_checks: 60    # 每次最多读取多少件新商品的详细描述（防止请求太多被拦）
