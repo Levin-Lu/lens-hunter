@@ -159,6 +159,22 @@ footer{text-align:center;font-size:11px;color:var(--faint);padding:20px 24px 8px
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-20px);z-index:50;
   padding:9px 18px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px}
+.toast .undo{border:0;background:none;color:var(--accent);font:inherit;font-weight:700;padding:0}
+.mask{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .25s}
+.mask.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:61;
+  border-radius:28px;padding:10px;transform:translateY(120%);transition:transform .32s cubic-bezier(.2,.9,.3,1.05)}
+.sheet.show{transform:none}
+.sheet.glass{background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.sheet h3{margin:4px 8px 2px;font-size:13px;font-weight:600;color:var(--mute);text-align:center}
+.sheet .nm{margin:0 12px 8px;font-size:12px;color:var(--faint);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--glass2);color:var(--ink);font:inherit;
+  font-size:15px;font-weight:550;padding:13px 16px;border-radius:18px;margin-top:6px;text-align:left;box-shadow:inset 0 1px 0 var(--hi)}
+.sheet button:active{transform:scale(.98)}
+.sheet button .e{font-size:18px;width:24px;text-align:center}
+.sheet button small{margin-left:auto;font-size:11.5px;color:var(--faint);font-weight:400}
+.sheet button.cancel{justify-content:center;color:var(--accent);font-weight:700;margin-top:10px}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
 </head>
@@ -192,6 +208,8 @@ footer{text-align:center;font-size:11px;color:var(--faint);padding:20px 24px 8px
 <footer id="foot"></footer>
 <button class="totop glass" id="totop" aria-label="回到顶部"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
 <div class="toast glass" id="toast"></div>
+<div class="mask" id="mask"></div>
+<div class="sheet glass" id="sheet"></div>
 
 <script>
 const DATA = /*__DATA__*/null;
@@ -203,6 +221,12 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const lsGet=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let stars = load("lh_star"), hides = load("lh_hide");
+// 隐藏原因（旧版只存了时间戳，当作「价格偏高」）
+const REASONS = [["high","💴","价格偏高","比我愿意出的价高"],["broken","🛠","有损坏 / 废品","故障、配件不全、成色差"],
+                 ["wrong","🙅","不是我要的","型号、版本或商品不对"],["seen","👀","看过了，不感兴趣","以后不再显示"]];
+const RNAME = Object.fromEntries(REASONS.map(r=>[r[0],r[2]]));
+for(const k in hides){ if(typeof hides[k]!=="object") hides[k]={r:"high",t:hides[k]}; }
+let hideReason = "all";
 
 const byId = Object.fromEntries(D.items.map(i=>[i.id,i]));
 const tmap = Object.fromEntries(D.targets.map(t=>[t.id,t]));
@@ -263,7 +287,7 @@ function baseFilter(i){
 }
 function poolFor(t){
   if(t==="star") return Object.keys(stars).map(id=>byId[id] ? byId[id] : Object.assign({}, stars[id], {active:false,_gone:true}));
-  if(t==="hide") return D.items.filter(i=>hides[i.id]);
+  if(t==="hide") return D.items.filter(i=>hides[i.id] && (hideReason==="all" || hides[i.id].r===hideReason));
   return D.items.filter(i=>i.active && !hides[i.id] && (t==="all" || i.deal));
 }
 function sorted(arr){
@@ -299,6 +323,7 @@ function tags(i){
   }
   if(i.condition) t.push(['', D.conditions[i.condition]||('成色'+i.condition)]);
   if(i.shop) t.push(['', '店铺']);
+  if(hides[i.id]) t.push(['bad', '已隐藏：'+(RNAME[hides[i.id].r]||'价格偏高')]);
   if(!i.active) t.push(['bad', i._gone ? '已移出清单' : (i.ended_reason || (i.platform==="yahoo"?'已结束':'已售出/下架'))]);
   return t.map(([c,s])=>`<span class="tag ${c}">${esc(s)}</span>`).join("");
 }
@@ -332,7 +357,7 @@ function card(i){
     ${(long||i.desc)?`<div class="dfoot">${lang}${long?'<span class="more" data-act="open">展开全文</span>':''}</div>`:''}
     <div class="acts">
       <button data-act="star" class="${st?'on':''}">${st?'★ 已收藏':'☆ 收藏'}</button>
-      <button data-act="hide" class="${hd?'on':''}">${hd?'恢复':'偏高'}</button>
+      <button data-act="hide" class="${hd?'on':''}">${hd?'恢复':'不要'}</button>
       <button data-act="copy">复制链接</button>
       <a class="go" href="${esc(i.url)}" target="_blank" rel="noopener">打开 ›</a>
     </div>
@@ -365,7 +390,10 @@ function renderChrome(){
   const groups=["全部",...new Set(D.targets.map(t=>t.group))];
   document.getElementById("chips").innerHTML = groups.map(g=>
     `<button data-group="${esc(g)}" class="${group===g?'on':''}">${esc(g)}</button>`).join("");
-  document.getElementById("toggles").innerHTML =
+  document.getElementById("toggles").innerHTML = tab==="hide" ?
+    [["all","全部原因"],...REASONS.map(r=>[r[0],r[2]])].map(([k,n])=>{
+      const c = k==="all" ? Object.keys(hides).length : Object.values(hides).filter(h=>h.r===k).length;
+      return `<button data-hr="${k}" class="${hideReason===k?'on':''}">${n} ${c}</button>`;}).join("") :
     `<button data-tog="budget" class="${onlyBudget?'on':''}">只看预算内</button>`+
     `<button data-tog="checked" class="${onlyChecked?'on':''}">只看已查描述</button>`+
     (cur!==defCur?`<button data-tog="setdef">把${CUR_NAME[cur]||cur}设为默认</button>`:"");
@@ -394,7 +422,7 @@ function renderList(reset=true){
   if(reset){
     current = sorted(poolFor(tab).filter(baseFilter)); shown = 0; list.innerHTML = "";
     const tip = {deal:"暂时没有符合条件的好货，新的出现会推送给你。",all:"没有符合条件的在售商品。",
-                 star:"还没有收藏。点商品下方的「☆ 收藏」加进来。",hide:"没有隐藏的商品。觉得价格偏高时点「偏高」就会移到这里。"};
+                 star:"还没有收藏。点商品下方的「☆ 收藏」加进来。",hide:"没有隐藏的商品。点商品下方的「不要」选个原因，它就会移到这里，不再出现在列表里。"};
     document.getElementById("count").textContent = current.length ? `共 ${current.length} 件` : "";
     if(!current.length){ list.innerHTML = `<div class="empty">${q?'没有匹配「'+esc(q)+'」的商品。':tip[tab]}</div>`; return; }
   }
@@ -407,7 +435,7 @@ function render(){ renderChrome(); renderList(true); }
 new IntersectionObserver(es=>{ if(es[0].isIntersecting && shown < current.length) renderList(false); },
   {rootMargin:"600px"}).observe(document.getElementById("sentinel"));
 
-function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.remove("act");t.classList.add("show");
   clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),1600)}
 async function copy(text){
   try{await navigator.clipboard.writeText(text);return true}catch(e){}
@@ -421,7 +449,9 @@ function updateCard(id){
 }
 
 document.addEventListener("click", async e=>{
-  const b=e.target.closest("[data-tab],[data-group],[data-act],[data-plat],[data-tog]"); if(!b) return;
+  const b=e.target.closest("[data-tab],[data-group],[data-act],[data-plat],[data-tog],[data-hr],[data-reason]"); if(!b) return;
+  if(b.dataset.hr){hideReason=b.dataset.hr;render();return}
+  if(b.dataset.reason){ const id=sheetId; closeSheet(); if(b.dataset.reason!=="cancel" && id) doHide(id,b.dataset.reason); return }
   if(b.dataset.tab){ if(tab===b.dataset.tab){window.scrollTo({top:0,behavior:"smooth"});return}
     tab=b.dataset.tab; lsSet("lh_tab",tab); render(); window.scrollTo(0,0); return }
   if(b.dataset.plat){plat=b.dataset.plat;lsSet("lh_plat2",plat);render();return}
@@ -446,12 +476,34 @@ document.addEventListener("click", async e=>{
     if(tab==="star") render(); else { updateCard(id); renderChrome(); } return;
   }
   if(act==="hide"){
-    if(hides[id]) delete hides[id]; else hides[id]=Date.now();
-    save("lh_hide",hides); toast(hides[id]?"已标记偏高，移到「隐藏」":"已恢复");
-    if(cardEl){cardEl.style.transition="opacity .2s,transform .2s";cardEl.style.opacity="0";cardEl.style.transform="scale(.97)";}
-    setTimeout(render,200); return;
+    if(hides[id]){ const old=hides[id]; delete hides[id]; save("lh_hide",hides); fadeOut(cardEl);
+      toastUndo("已恢复到列表", ()=>{hides[id]=old; save("lh_hide",hides); render();}); return; }
+    openSheet(id); return;
   }
 });
+// ---------- 「不要」面板 ----------
+let sheetId = null;
+function openSheet(id){
+  const i = byId[id]||stars[id]; sheetId = id;
+  document.getElementById("sheet").innerHTML = `<h3>不想再看到这件？选个原因</h3><div class="nm">${esc(i?i.name:"")}</div>`+
+    REASONS.map(([k,e,n,d])=>`<button data-reason="${k}"><span class="e">${e}</span>${n}<small>${d}</small></button>`).join("")+
+    `<button class="cancel" data-reason="cancel">取消</button>`;
+  document.getElementById("mask").classList.add("show"); document.getElementById("sheet").classList.add("show");
+}
+function closeSheet(){ sheetId=null; document.getElementById("mask").classList.remove("show"); document.getElementById("sheet").classList.remove("show"); }
+document.getElementById("mask").addEventListener("click", closeSheet);
+function fadeOut(el){ if(el){el.style.transition="opacity .2s,transform .2s";el.style.opacity="0";el.style.transform="scale(.97)";} setTimeout(render,200); }
+function doHide(id, r){
+  hides[id] = {r, t:Date.now()}; save("lh_hide",hides);
+  fadeOut(document.querySelector(`.card[data-id="${CSS.escape(id)}"]`));
+  toastUndo("已隐藏（"+RNAME[r]+"）", ()=>{ delete hides[id]; save("lh_hide",hides); render(); });
+}
+function toastUndo(msg, undo){
+  const t=document.getElementById("toast"); t.innerHTML=`<span>${esc(msg)}</span><button class="undo">撤销</button>`;
+  t.classList.add("show","act"); t.querySelector(".undo").onclick=()=>{ undo(); t.classList.remove("show","act"); };
+  clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show","act"),4000);
+}
+
 document.addEventListener("change", e=>{
   if(e.target.id==="cursel"){cur=e.target.value;render();}
   if(e.target.id==="sort"){sort=e.target.value;lsSet("lh_sort",sort);renderList(true);}
