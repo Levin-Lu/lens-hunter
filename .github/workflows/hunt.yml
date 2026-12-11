@@ -43,6 +43,6 @@ jobs:
           for i in 1 2 3; do
             git push && break
             git fetch origin main
-            git rebase -X theirs origin/main || { git rebase --abort; git reset --soft origin/main; git commit -m "更新清单 $(date -u '+%F %H:%M')"; }
+            git rebase -X theirs origin/main || { git rebase --abort; break; }
             sleep 3
           done
