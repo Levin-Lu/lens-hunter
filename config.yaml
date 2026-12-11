@@ -74,7 +74,7 @@ targets:
     mount_required: 'l\s*-?\s*39|ltm|m39|スクリュー|ねじ込み|ネジ込み|バルナック|lマウント|ライカl'
     mount_free: 'summar(?!on|it)|ズマール|summitar|ズミタ|hektor|ヘクトー|xenon|クセノン'
     max_focal: 50
-    exclude: '(用|のみ|専用).{0,4}(フード|キャップ|ケース|フィルター)|(フード|キャップ|フィルター)\s*(のみ|単品)|fison|soopd|iiooa|\bsl\b|-sl|asph|apo|説明書|フード(?!付|つき)'
+    exclude: '(用|のみ|専用).{0,4}(フード|キャップ|ケース|フィルター)|(フード|キャップ|フィルター)\s*(のみ|単品)|fison|soopd|iiooa|\bsl\b|-sl|asph|apo|説明書|フード(?!付|つき)|nooky|ヌーキー|接写|(ズミクロン|ズマロン|エルマー|ズマール|ズミター|ヘクトール|summicron|summaron|elmar|summar|summitar|hektor)\s*用'
     defects: [common, lens]
     max_condition: 4
     price_min: 5000
@@ -83,7 +83,8 @@ targets:
     name: 外置取景器
     group: 取景器
     queries: [ライカ ファインダー, Leica ファインダー, VIOOH, SBOOI, SBLOO, ライカ 外付けファインダー]
-    match: 'ファインダー|finder|viooh|sbooi|sbloo|sbkoo'
+    # 型号代码要求前后不是英文字母/数字，避免 wolfsblood、lifesblood 之类误中
+    match: 'ファインダー|finder|(?<![a-z0-9])(viooh|sbooi|sbloo|sbkoo)(?![a-z0-9])'
     exclude: 'visoflex|ビゾフレックス|evf|デジタル|ボディ|ルーペ|説明書'
     defects: [common, lens]
     max_condition: 4
@@ -103,7 +104,7 @@ targets:
     name: 过片扳手 / Leicavit
     group: 过片
     queries: [ライカビット, Leicavit, SCNOO, バルナック 巻き上げ]
-    match: 'ライカビット|leicavit|scnoo|巻き上げ|巻上げ|レバー'
+    match: 'ライカビット|leicavit|(?<![a-z0-9])scnoo(?![a-z0-9])|巻き上げ|巻上げ|レバー'
     # 排除 M 机身用的 Leicavit-M
     exclude: 'leicavit\s*-?\s*m|ライカビット\s*-?\s*m|(?<![a-z])m\s*用|(?<![a-z])m[2-7](?![0-9])|(?<![a-z])mp(?![a-z])|説明書'
     defects: [common]

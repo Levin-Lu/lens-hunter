@@ -689,6 +689,27 @@ def notify(settings, state, first_run, new_deals, price_drops, errors, ok_querie
 
 # ---------------------------------------------------------------- 网页
 
+def purge_by_rules(targets, state, log):
+    """规则改过后，把清单里已有、但按新规则不该出现的商品移除。"""
+    tmap = {t.id: t for t in targets}
+    drop = []
+    for key, rec in state["items"].items():
+        tg = tmap.get(rec.get("target"))
+        if tg is None:
+            drop.append(key)
+            continue
+        low = bool(rec.get("low_start"))
+        bad = tg.title_reject(rec.get("name", ""), rec.get("price"), rec.get("condition"), low_price_ok=low)
+        if not bad and low and ACCESSORY.search(norm(rec.get("name", ""))):
+            bad = "配件"
+        if bad and bad != "价格过低（多为配件/说明书）":
+            drop.append(key)
+    for key in drop:
+        del state["items"][key]
+    if drop:
+        log(f"按新规则移除 {len(drop)} 件旧商品")
+
+
 def fetch_fx(settings, state, log):
     """抓取当天汇率（以日元为基准），失败就沿用上次的。"""
     curs = settings.get("currencies", ["JPY", "USD", "TWD", "CNY", "HKD", "AUD"])
@@ -751,6 +772,7 @@ def main():
     if state.get("config_hash") != cfg_hash:
         state["rejected"], state["medians"] = {}, {}
         state["config_hash"] = cfg_hash
+    purge_by_rules(targets, state, log)
     fetch_fx(settings, state, log)
     merc = Mercari()
     result = asyncio.run(run(merc, settings, targets, state, log))
