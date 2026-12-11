@@ -184,6 +184,14 @@ class Mercari:
         return {"description": it.description or "", "status": it.status or "",
                 "price": it.price, "photos": (it.photos or [])[:4]}
 
+    async def product(self, product_id):
+        """煤炉商店（Mercari Shops）商品的描述。"""
+        await asyncio.sleep(1.2)
+        p = await self.m.product(product_id)
+        if p is None:
+            return None
+        return {"description": (p.product_detail.description if p.product_detail else "") or ""}
+
 
 # ---------------------------------------------------------------- 雅虎日拍访问
 
@@ -279,6 +287,7 @@ async def run(merc, settings, targets, state, log):
     first_run = state.get("runs", 0) == 0
     errors, new_deals, price_drops = [], [], []
     detail_budget = settings.get("max_detail_checks", 40)
+    shop_budget = settings.get("max_shop_checks", 80)
     deal_threshold = settings.get("deal_threshold", 0.15)
     min_samples = settings.get("min_sold_samples", 5)
     over_show = settings.get("over_budget_show", 1.15)
@@ -336,6 +345,19 @@ async def run(merc, settings, targets, state, log):
                 # 新商品：读取详细描述，检查霉/雾/划痕/快门等问题
                 checked = False
                 desc = ""
+                if r["shop"] and shop_budget > 0:
+                    shop_budget -= 1
+                    try:
+                        d = await merc.product(iid)
+                        if d is not None:
+                            desc, checked = d["description"], True
+                    except Exception as e:  # noqa: BLE001
+                        errors.append(f"读取商店商品 {iid} 失败：{type(e).__name__}")
+                    if checked:
+                        bad = find_defects(desc[:2000], tg.defect_words)
+                        if bad:
+                            rejected[rkey] = {"reason": "描述提到：" + "、".join(bad), "name": r["name"][:60], "ts": NOW}
+                            continue
                 if not r["shop"]:
                     if detail_budget <= 0:
                         continue          # 本次额度用完，下次再看
@@ -399,6 +421,27 @@ async def run(merc, settings, targets, state, log):
                         rec["last_seen"] = NOW
                 except Exception:  # noqa: BLE001
                     pass
+
+    # 补读以前没读过描述的商店商品
+    tmap = {t.id: t for t in targets}
+    for key, rec in list(items.items()):
+        if shop_budget <= 0:
+            break
+        if not (rec.get("shop") and rec.get("active") and not rec.get("checked")
+                and rec.get("platform", "mercari") == "mercari" and rec.get("target") in tmap):
+            continue
+        shop_budget -= 1
+        try:
+            d = await merc.product(rec["id"])
+        except Exception:  # noqa: BLE001
+            continue
+        if d is None:
+            continue
+        rec["desc"], rec["checked"] = d["description"][:600], True
+        bad = find_defects(d["description"][:2000], tmap[rec["target"]].defect_words)
+        if bad:
+            rejected[f"{rec['target']}:{key}"] = {"reason": "描述提到：" + "、".join(bad), "name": rec["name"][:60], "ts": NOW}
+            del items[key]
 
     # 雅虎日拍
     ctx = {"errors": errors, "new_deals": new_deals, "price_drops": price_drops, "ok_queries": ok_queries}

@@ -4,116 +4,209 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="镜头猎手">
-<meta name="theme-color" content="#16130f">
+<meta name="theme-color" content="#120f0c">
 <title>镜头猎手</title>
 <style>
 :root{
-  --bg:#16130f;--card:#211d18;--line:#3a332b;--ink:#efe8dc;--mute:#a99d8c;
-  --accent:#d9a441;--good:#7fbf7a;--warn:#e0a24a;--bad:#d9705f;--chip:#2c2620;
+  --bg:#0f0d0b; --ink:#f4efe7; --mute:rgba(244,239,231,.62); --faint:rgba(244,239,231,.38);
+  --glass:rgba(40,34,28,.42); --glass2:rgba(255,248,236,.06); --stroke:rgba(255,255,255,.14);
+  --hi:rgba(255,255,255,.28); --card:rgba(34,29,24,.62); --chip:rgba(255,255,255,.08);
+  --accent:#f0b552; --good:#8fd48a; --warn:#f2b45e; --bad:#ff8a78;
+  --merc:#ff5b5b; --yahoo:#a98bff; --blur:saturate(180%) blur(22px);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
 }
 @media (prefers-color-scheme:light){
-  :root{--bg:#f4efe6;--card:#fffdf8;--line:#e2d8c8;--ink:#2a241c;--mute:#7a6e5e;
-        --accent:#a8741a;--good:#3f8a3a;--warn:#b07018;--bad:#b24a3a;--chip:#ebe3d5;}
+  :root{
+    --bg:#f3eee6; --ink:#211b14; --mute:rgba(33,27,20,.62); --faint:rgba(33,27,20,.4);
+    --glass:rgba(255,252,246,.55); --glass2:rgba(255,255,255,.35); --stroke:rgba(255,255,255,.7);
+    --hi:rgba(255,255,255,.9); --card:rgba(255,253,249,.72); --chip:rgba(33,27,20,.06);
+    --accent:#b8780f; --good:#2f8a3a; --warn:#b86e0b; --bad:#c2412f;
+    --merc:#e23b3b; --yahoo:#6e49e8; --shadow:0 10px 30px rgba(80,55,20,.14);
+  }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans",sans-serif;
-  padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px)}
-header{padding:18px 16px 6px}
-h1{margin:0;font-size:22px;letter-spacing:.5px}
-h1 small{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:2px;letter-spacing:0}
-.err{margin:10px 16px 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--bad) 18%,transparent);
-  color:var(--ink);font-size:13px}
-.err summary{cursor:pointer}
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;padding:10px 12px 8px;
-  border-bottom:1px solid var(--line)}
-nav.tabs button{flex:1;border:0;background:transparent;color:var(--mute);font:inherit;font-size:14px;
-  padding:8px 0;border-radius:9px}
-nav.tabs button.on{background:var(--chip);color:var(--ink);font-weight:600}
-nav.tabs .n{font-size:11px;opacity:.8;margin-left:2px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 4px;scrollbar-width:none}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);min-height:100vh;
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans",sans-serif;
+  padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+/* 背景光斑：给玻璃一点可以折射的颜色 */
+.aurora{position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;filter:blur(60px);opacity:.75}
+.aurora i{position:absolute;border-radius:50%;display:block}
+.aurora i:nth-child(1){width:60vmax;height:60vmax;left:-5vmax;top:-10vmax;background:radial-gradient(circle,#c8812a 0,transparent 65%)}
+.aurora i:nth-child(2){width:55vmax;height:55vmax;right:-10vmax;top:20vmax;background:radial-gradient(circle,#7a4fd6 0,transparent 65%);opacity:.55}
+.aurora i:nth-child(3){width:50vmax;height:50vmax;left:10vmax;bottom:-15vmax;background:radial-gradient(circle,#c44a3a 0,transparent 65%);opacity:.5}
+@media (prefers-color-scheme:light){.aurora{opacity:.45}}
+
+.glass{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--stroke);box-shadow:inset 0 1px 0 var(--hi),var(--shadow)}
+
+header{padding:calc(env(safe-area-inset-top) + 14px) 18px 4px}
+h1{margin:0;font-size:28px;font-weight:700;letter-spacing:.2px;line-height:1.15}
+.sub{font-size:12px;color:var(--mute);margin-top:4px}
+.err{margin:10px 14px 0;padding:10px 14px;border-radius:18px;font-size:13px;
+  background:color-mix(in srgb,var(--bad) 18%,transparent);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+
+/* 顶部吸附栏 */
+.top{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 6px) 12px 8px;
+  margin-top:6px}
+.topin{display:flex;gap:8px;align-items:center;border-radius:22px;padding:5px}
+.seg{display:flex;flex:1;gap:2px;position:relative}
+.seg button{flex:1;border:0;background:transparent;color:var(--mute);font:inherit;font-size:14px;font-weight:500;
+  padding:8px 0;border-radius:17px;transition:background .25s,color .25s}
+.seg button.on{background:var(--glass2);color:var(--ink);font-weight:650;box-shadow:inset 0 1px 0 var(--hi),0 1px 6px rgba(0,0,0,.12)}
+.seg .n{font-size:11px;opacity:.7;margin-left:3px;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.cur{position:relative;flex:none}
+.cur select{appearance:none;-webkit-appearance:none;font:inherit;font-size:13px;font-weight:600;color:var(--ink);
+  background:var(--glass2);border:0;border-radius:17px;padding:8px 24px 8px 12px;box-shadow:inset 0 1px 0 var(--hi)}
+.cur::after{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;margin-top:-5px;
+  border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);pointer-events:none}
+
+/* 工具行 */
+.tools{display:flex;gap:8px;padding:2px 12px 0}
+.search{flex:1;display:flex;align-items:center;gap:6px;border-radius:18px;padding:0 12px;height:38px}
+.search svg{flex:none;opacity:.6}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;outline:none}
+.search input::placeholder{color:var(--faint)}
+.search button{border:0;background:transparent;color:var(--mute);font-size:16px;padding:0 2px}
+.sort{position:relative;border-radius:18px;height:38px;display:flex;align-items:center}
+.sort select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;
+  font-size:13px;font-weight:600;padding:0 26px 0 12px;height:100%}
+.sort::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;margin-top:-5px;
+  border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);pointer-events:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;
-  font-size:13px;padding:5px 12px;border-radius:99px}
-.chips button.on{border-color:var(--accent);color:var(--accent)}
-details.market{margin:8px 12px 0;font-size:13px;color:var(--mute)}
-details.market summary{cursor:pointer;padding:4px}
-.market table{width:100%;border-collapse:collapse;margin-top:4px}
-.market td{padding:5px 4px;border-top:1px solid var(--line)}
-.market td:last-child,.market td:nth-child(2){text-align:right;white-space:nowrap}
-main{padding:6px 12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
-.top{display:flex;gap:12px;padding:12px}
-.thumb{flex:none;width:96px;height:96px;border-radius:10px;background:var(--chip) center/cover no-repeat}
+.chips button{flex:none;border:1px solid var(--stroke);background:var(--chip);color:var(--mute);font:inherit;
+  font-size:13px;padding:6px 13px;border-radius:99px;transition:all .2s}
+.chips button.on{background:var(--accent);border-color:transparent;color:#1d1408;font-weight:650}
+.toggles{display:flex;gap:6px;padding:8px 12px 0;flex-wrap:wrap}
+.toggles button{border:1px solid var(--stroke);background:var(--chip);color:var(--mute);font:inherit;font-size:12px;
+  padding:4px 11px;border-radius:99px}
+.toggles button.on{color:var(--ink);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent)}
+
+details.market{margin:10px 12px 0;border-radius:20px;padding:2px 14px;font-size:13px}
+details.market summary{cursor:pointer;padding:10px 0;color:var(--mute);list-style:none;display:flex;justify-content:space-between}
+details.market summary::-webkit-details-marker{display:none}
+details.market summary::after{content:"展开";font-size:12px;color:var(--accent)}
+details.market[open] summary::after{content:"收起"}
+.market table{width:100%;border-collapse:collapse;margin-bottom:8px}
+.market td{padding:6px 2px;border-top:1px solid var(--stroke);vertical-align:top}
+.market td:nth-child(2),.market td:nth-child(3){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.market .g{color:var(--faint);font-size:11px;padding-top:10px;border:0}
+.count{padding:12px 16px 0;font-size:12px;color:var(--faint)}
+
+/* 商品卡片 */
+main{padding:4px 12px}
+.card{position:relative;border-radius:24px;margin:12px 0;overflow:hidden;background:var(--card);
+  border:1px solid var(--stroke);box-shadow:inset 0 1px 0 var(--hi),var(--shadow);
+  animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card.ended{opacity:.55}
+.row{display:flex;gap:12px;padding:12px 12px 8px}
+.thumb{position:relative;flex:none;width:104px;height:104px;border-radius:18px;background:var(--chip) center/cover no-repeat;
+  box-shadow:inset 0 0 0 1px var(--stroke)}
+.plat{position:absolute;left:6px;top:6px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;color:#fff;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);letter-spacing:.3px}
+.plat.m{background:color-mix(in srgb,var(--merc) 82%,transparent)}
+.plat.y{background:color-mix(in srgb,var(--yahoo) 82%,transparent)}
+.new{position:absolute;right:6px;top:6px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;
+  background:var(--accent);color:#1d1408}
 .info{min-width:0;flex:1}
-.name{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.price{font-size:20px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
-.price s{font-size:13px;color:var(--mute);font-weight:400;margin-left:6px}
-.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--chip);color:var(--mute)}
-.tag.good{background:color-mix(in srgb,var(--good) 20%,transparent);color:var(--good)}
-.tag.warn{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
-.tag.bad{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
-.tag.new{background:var(--accent);color:#1a140c;font-weight:600}
-.desc{display:none;padding:0 12px 10px;font-size:12px;color:var(--mute);white-space:pre-wrap;word-break:break-all;
-  max-height:220px;overflow:auto}
-.card.open .desc{display:block}
-.acts{display:flex;border-top:1px solid var(--line)}
-.acts button,.acts a{flex:1;border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;
-  padding:10px 0;text-align:center;text-decoration:none}
-.acts>*+*{border-left:1px solid var(--line)}
-.acts .on{color:var(--accent);font-weight:600}
-.acts a{color:var(--ink)}
-.empty{text-align:center;color:var(--mute);padding:48px 20px;font-size:14px}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 28px);transform:translateX(-50%);
-  background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:13px;opacity:0;
-  transition:opacity .2s;pointer-events:none}
-.toast.show{opacity:1}
-.ended{opacity:.55}
-footer{text-align:center;font-size:11px;color:var(--mute);padding:16px}
-.bar{display:flex;gap:8px;align-items:center;padding:6px 12px 2px}
-.seg{display:flex;flex:1;background:var(--chip);border-radius:11px;padding:3px}
-.seg button{flex:1;border:0;background:transparent;color:var(--mute);font:inherit;font-size:14px;padding:7px 0;border-radius:9px}
-.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.seg .n{font-size:11px;opacity:.75;margin-left:3px}
-.cur{display:flex;align-items:center;gap:4px;flex:none}
-.cur select{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid var(--line);
-  border-radius:9px;padding:6px 6px}
-.cur button{border:0;background:transparent;color:var(--accent);font:inherit;font-size:12px;padding:4px 2px}
-.cur .isdef{color:var(--mute)}
+.name{font-size:14px;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:11.5px;color:var(--faint);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{font-size:22px;font-weight:750;margin-top:4px;letter-spacing:.2px;font-variant-numeric:tabular-nums;line-height:1.2}
+.price s{font-size:13px;color:var(--faint);font-weight:400;margin-left:6px}
+.price .lbl{font-size:11px;font-weight:500;color:var(--mute);margin-right:4px}
 .price .alt{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:1px}
-.price .lbl{font-size:11px;font-weight:400;color:var(--mute);margin-right:4px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;padding:0 12px 8px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--mute);white-space:nowrap}
+.tag.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.tag.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.tag.bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.desc{margin:0 12px 10px;padding:9px 12px;border-radius:16px;background:var(--glass2);
+  font-size:12.5px;line-height:1.55;color:var(--mute);word-break:break-word;cursor:pointer}
+.desc .dt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.desc.none{font-style:italic;color:var(--faint)}
+.card.open .desc .dt{display:block;white-space:pre-line;-webkit-line-clamp:unset}
+.desc mark{background:none;color:var(--good);font-weight:600}
+.desc mark.w{color:var(--warn)}
+.more{display:block;font-size:11.5px;color:var(--accent);margin:-6px 12px 10px;text-align:right}
+.acts{display:flex;gap:6px;padding:0 10px 10px}
+.acts button,.acts a{flex:1;border:0;background:var(--chip);color:var(--mute);font:inherit;font-size:13px;font-weight:500;
+  padding:9px 0;border-radius:14px;text-align:center;text-decoration:none;transition:transform .12s}
+.acts button:active,.acts a:active{transform:scale(.96)}
+.acts .on{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.acts a.go{background:var(--ink);color:var(--bg);font-weight:650}
+.empty{text-align:center;color:var(--mute);padding:56px 24px;font-size:14px}
+#sentinel{height:40px}
+footer{text-align:center;font-size:11px;color:var(--faint);padding:20px 24px 8px;line-height:1.7}
+
+/* 底部浮动标签栏 */
+nav.dock{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateX(-50%);z-index:30;
+  display:flex;gap:2px;padding:6px;border-radius:30px;width:min(440px,calc(100% - 28px))}
+nav.dock button{flex:1;border:0;background:transparent;color:var(--mute);font:inherit;font-size:11px;font-weight:600;
+  padding:6px 0 5px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;transition:all .25s}
+nav.dock button svg{width:22px;height:22px}
+nav.dock button.on{color:var(--accent);background:var(--glass2);box-shadow:inset 0 1px 0 var(--hi)}
+nav.dock .b{position:absolute;top:1px;left:calc(50% + 8px);font-size:10px;min-width:16px;padding:0 4px;border-radius:99px;
+  background:var(--accent);color:#1d1408;line-height:15px;font-variant-numeric:tabular-nums}
+.totop{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 88px);z-index:29;width:42px;height:42px;
+  border-radius:50%;border:0;color:var(--ink);display:none;align-items:center;justify-content:center}
+.totop.show{display:flex}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-20px);z-index:50;
+  padding:9px 18px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
 </head>
 <body>
+<div class="aurora"><i></i><i></i><i></i></div>
 <header>
-  <h1 id="title">镜头猎手<small id="sub"></small></h1>
+  <h1 id="title">镜头猎手</h1>
+  <div class="sub" id="sub"></div>
 </header>
 <div id="err"></div>
-<div class="bar"><div class="seg" id="plat"></div><div class="cur" id="cur"></div></div>
-<nav class="tabs" id="tabs"></nav>
+<div class="top"><div class="topin glass"><div class="seg" id="plat"></div><div class="cur" id="cur"></div></div></div>
+<div class="tools">
+  <label class="search glass">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="搜索标题或描述" autocomplete="off">
+    <button id="qclear" type="button" aria-label="清除" style="display:none">✕</button>
+  </label>
+  <div class="sort glass"><select id="sort" aria-label="排序">
+    <option value="new">最新</option><option value="asc">价格↑</option><option value="desc">价格↓</option>
+    <option value="disc">最划算</option><option value="end">快结束</option></select></div>
+</div>
 <div class="chips" id="chips"></div>
-<details class="market" id="market"></details>
+<div class="toggles" id="toggles"></div>
+<details class="market glass" id="market"></details>
+<div class="count" id="count"></div>
 <main id="list"></main>
+<div id="sentinel"></div>
 <footer id="foot"></footer>
-<div class="toast" id="toast"></div>
+<button class="totop glass" id="totop" aria-label="回到顶部"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+<nav class="dock glass" id="dock"></nav>
+<div class="toast glass" id="toast"></div>
 
 <script>
 const DATA = /*__DATA__*/null;
 const D = DATA || {title:"镜头猎手",updated:"—",errors:[],targets:[],items:[],conditions:{},rejected:0};
 
-// ---------- 本机存储（收藏 / 偏高隐藏），只存在这台手机的浏览器里 ----------
+// ---------- 本机存储 ----------
 function load(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return {}}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const lsGet=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let stars = load("lh_star"), hides = load("lh_hide");
 
 const byId = Object.fromEntries(D.items.map(i=>[i.id,i]));
-const tname = Object.fromEntries(D.targets.map(t=>[t.id,t.name]));
-let tab = "deal", group = "全部";
-const lsGet=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-let plat = lsGet("lh_plat","mercari");
+const tmap = Object.fromEntries(D.targets.map(t=>[t.id,t]));
+const platOf = i => i.platform==="yahoo" ? "yahoo" : "mercari";
+let tab = lsGet("lh_tab","deal"), group = "全部", q = "", sort = lsGet("lh_sort","new");
+let plat = lsGet("lh_plat2","all"), onlyBudget = false, onlyChecked = false;
+if(!["deal","all","star","hide"].includes(tab)) tab="deal";
 
 // ---------- 币种 ----------
 const RATES = (D.fx && D.fx.rates) || {JPY:1};
@@ -128,155 +221,235 @@ function money(n){
   if(n==null) return "—";
   if(cur==="JPY") return yen(n);
   const v = Number(n) * (RATES[cur]||0);
-  return CUR_SYM[cur] + v.toLocaleString("en-US",{maximumFractionDigits: v<100?2:0, minimumFractionDigits: 0});
+  return CUR_SYM[cur] + v.toLocaleString("en-US",{maximumFractionDigits: v<100?2:0});
 }
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const now = Date.now()/1000;
-
-function pool(){
-  if(tab==="star") return Object.keys(stars).map(id=>byId[id] ? byId[id] : Object.assign({}, stars[id], {active:false, _gone:true}));
-  if(tab==="hide") return D.items.filter(i=>hides[i.id]);
-  return D.items.filter(i=>i.active && !hides[i.id] && (i.platform||"mercari")===plat && (tab==="all" || i.deal));
+const nowS = () => Date.now()/1000;
+function ago(ts){
+  if(!ts) return ""; const s=nowS()-ts;
+  if(s<3600) return Math.max(1,Math.round(s/60))+" 分钟前";
+  if(s<86400) return Math.round(s/3600)+" 小时前";
+  return Math.round(s/86400)+" 天前";
 }
-function visible(){
-  return pool().filter(i=>group==="全部" || i.group===group);
-}
-
 function leftText(end){
-  const s=end-Date.now()/1000; if(s<=0) return "已结束";
+  const s=end-nowS(); if(s<=0) return "已结束";
   const h=Math.floor(s/3600), m=Math.floor(s%3600/60);
-  return h>=24 ? `剩余 ${Math.floor(h/24)}天${h%24}小时` : `剩余 ${h}小时${m}分`;
+  return h>=24 ? `剩 ${Math.floor(h/24)}天${h%24}小时` : `剩 ${h}小时${m}分`;
 }
+
+// ---------- 描述里高亮关键词 ----------
+const GOOD_RE = /(極美品|超美品|美品|動作確認済み?|動作品|完動品?|整備済み?|オーバーホール済み?|OH済み?|分解清掃済み?|清掃済み?|光学(系)?(は)?(綺麗|きれい|キレイ|良好|クリア)|カビ(なし|無し|ありません)|クモリ(なし|無し|ありません)|曇り(なし|無し)|返品(保証|可|対応可))/g;
+const WARN_RE = /(小傷|小キズ|スレ|擦れ|使用感|塗装剥げ|打痕|凹み|チリ|ホコリ|埃|薄い?クモリ|現状(品|渡し)?|ノークレーム|ノーリターン|未確認|保証なし)/g;
+function hl(text){
+  return esc(text).replace(GOOD_RE,'<mark>$1</mark>').replace(WARN_RE,'<mark class="w">$1</mark>');
+}
+
+// ---------- 数据筛选 ----------
+function baseFilter(i){
+  if(plat!=="all" && platOf(i)!==plat) return false;
+  if(group!=="全部" && i.group!==group) return false;
+  if(onlyBudget && !(i.budget && i.price<=i.budget)) return false;
+  if(onlyChecked && i.checked===false) return false;
+  if(q){ const t=(i.name+" "+(i.desc||"")).toLowerCase(); if(!q.split(/\s+/).every(w=>t.includes(w))) return false; }
+  return true;
+}
+function poolFor(t){
+  if(t==="star") return Object.keys(stars).map(id=>byId[id] ? byId[id] : Object.assign({}, stars[id], {active:false,_gone:true}));
+  if(t==="hide") return D.items.filter(i=>hides[i.id]);
+  return D.items.filter(i=>i.active && !hides[i.id] && (t==="all" || i.deal));
+}
+function sorted(arr){
+  const a=arr.slice();
+  const k = {
+    new:(x,y)=>(y.first_seen||0)-(x.first_seen||0),
+    asc:(x,y)=>x.price-y.price, desc:(x,y)=>y.price-x.price,
+    disc:(x,y)=>(y.discount??-9)-(x.discount??-9),
+    end:(x,y)=>(x.end||9e12)-(y.end||9e12),
+  }[sort];
+  return k ? a.sort(k) : a;
+}
+
+// ---------- 卡片 ----------
 function tags(i){
   const t=[];
-  if((tab==="star"||tab==="hide")) t.push(['', i.platform==="yahoo"?'雅虎':'煤炉']);
-  if(i.first_seen && now - i.first_seen < 86400 && i.active) t.push(['new','新']);
   if(i.platform==="yahoo"){
     if(i.kind==="auction"){
-      t.push(['', '拍卖 · 出价 '+(i.bids||0)+' 次']);
-      if(i.end && i.active){const s=i.end-Date.now()/1000; t.push([s<6*3600?'bad':(s<86400?'warn':''), leftText(i.end)]);}
+      t.push(['', '拍卖 · '+(i.bids||0)+' 次出价']);
+      if(i.end && i.active){const s=i.end-nowS(); t.push([s<6*3600?'bad':(s<86400?'warn':''), leftText(i.end)]);}
       if(i.buy_now) t.push(['', '即决 '+money(i.buy_now)]);
-      if(i.low_start) t.push(['warn','低价起拍，最终价会更高']);
+      if(i.low_start) t.push(['warn','低价起拍']);
     } else t.push(['', '一口价']);
   }
   if(i.budget){
-    if(i.price<=i.budget) t.push(['good','预算内（'+money(i.budget)+'）']);
-    else t.push(['warn','略超预算 '+money(i.price-i.budget)]);
+    if(i.price<=i.budget) t.push(['good','预算内 '+money(i.budget)]);
+    else t.push(['warn','超预算 '+money(i.price-i.budget)]);
   }
   if(i.discount!=null){
     const p=Math.round(i.discount*100);
     if(p>0) t.push([p>=15?'good':'', '比成交价低 '+p+'%']);
-    else t.push([p<=-15?'bad':'', '比成交价高 '+(-p)+'%']);
+    else if(p<0) t.push([p<=-15?'bad':'', '比成交价高 '+(-p)+'%']);
   }
   if(i.condition) t.push(['', D.conditions[i.condition]||('成色'+i.condition)]);
-  if(i.shop) t.push(['', i.platform==="yahoo"?'店铺':'商店']);
-  if(i.checked===false) t.push(['warn','⚠ 未查描述']);
-  if(!i.active) t.push(['bad', i._gone ? '已移出清单' : (i.ended_reason || (i.platform==="yahoo"?'已结束/下架':'已售出/下架'))]);
+  if(i.shop) t.push(['', '店铺']);
+  if(!i.active) t.push(['bad', i._gone ? '已移出清单' : (i.ended_reason || (i.platform==="yahoo"?'已结束':'已售出/下架'))]);
   return t.map(([c,s])=>`<span class="tag ${c}">${esc(s)}</span>`).join("");
 }
-
 function card(i){
   const h=i.history||[]; const first=h.length?h[0][1]:i.price;
   const drop = first && i.price < first && i.kind!=="auction" ? `<s>${money(first)}</s>` : "";
-  const lbl = i.kind==="auction" ? `<span class="lbl">当前价</span>` : "";
-  const alt = cur!=="JPY" ? `<span class="alt">${yen(i.price)}${i.kind==="auction"?' · 更新时的价格':''}</span>`
-            : (i.kind==="auction" ? `<span class="alt">更新时的价格</span>` : "");
-  const st = stars[i.id], hd = hides[i.id];
+  const lbl = i.kind==="auction" ? `<span class="lbl">当前</span>` : "";
+  const alt = cur!=="JPY" ? `<span class="alt">${yen(i.price)}</span>` : "";
+  const st = stars[i.id], hd = hides[i.id], y = platOf(i)==="yahoo";
+  const tname = (tmap[i.target]||{}).name || i.group || "";
+  const isNew = i.first_seen && nowS()-i.first_seen < 86400 && i.active;
+  const desc = i.desc ? hl(i.desc.replace(/[ \t\u3000]+\n/g,"\n").replace(/\n{2,}/g,"\n").trim()) : (i.checked===false ? "还没读取描述，下次更新时会补上。" : "（卖家没有写描述）");
+  const long = i.desc && i.desc.replace(/\s+/g,"").length > 70;
   return `<div class="card ${i.active?'':'ended'}" data-id="${esc(i.id)}">
-    <div class="top" data-act="open">
-      <div class="thumb" style="background-image:url('${esc(i.thumb||'')}')"></div>
+    <div class="row">
+      <a class="thumb" href="${esc(i.url)}" target="_blank" rel="noopener" style="background-image:url('${esc(i.thumb||'')}')">
+        <span class="plat ${y?'y':'m'}">${y?'雅虎':'煤炉'}</span>${isNew?'<span class="new">新</span>':''}
+      </a>
       <div class="info">
         <div class="name">${esc(i.name)}</div>
+        <div class="meta">${esc(tname)}${i.first_seen?' · '+ago(i.first_seen)+'发现':''}</div>
         <div class="price">${lbl}${money(i.price)}${drop}${alt}</div>
-        <div class="tags">${tags(i)}</div>
       </div>
     </div>
-    <div class="desc">${i.desc ? esc(i.desc) : (i.checked===false ? "煤炉商店商品，未读取描述，下单前请自己看一下详情。" : "（无描述）")}</div>
+    <div class="tags">${tags(i)}</div>
+    <div class="desc ${i.desc?'':'none'}" data-act="open"><div class="dt">${desc}</div></div>
+    ${long?`<span class="more" data-act="open">展开全文</span>`:''}
     <div class="acts">
       <button data-act="star" class="${st?'on':''}">${st?'★ 已收藏':'☆ 收藏'}</button>
       <button data-act="hide" class="${hd?'on':''}">${hd?'恢复':'偏高'}</button>
       <button data-act="copy">复制链接</button>
-      <a href="${esc(i.url)}" target="_blank" rel="noopener">打开 ›</a>
+      <a class="go" href="${esc(i.url)}" target="_blank" rel="noopener">打开 ›</a>
     </div>
   </div>`;
 }
 
-function render(){
+// ---------- 渲染 ----------
+const ICON = {
+  deal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.4 5.6 6 .6-4.6 4 1.4 5.9L12 16l-5.2 3.1 1.4-5.9-4.6-4 6-.6z"/></svg>',
+  all:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+  hide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12s3.5-6 9-6c1.6 0 3 .5 4.2 1.2M21 12s-3.5 6-9 6c-1.6 0-3-.5-4.2-1.2"/><path d="M4 4l16 16"/></svg>'};
+let shown = 0, current = [];
+const PAGE = 24;
+
+function renderChrome(){
   document.title = D.title;
-  document.getElementById("title").innerHTML = esc(D.title) +
-    `<small id="sub">更新于 ${esc(D.updated)} · 每 3 小时自动更新 · 已自动排除 ${D.rejected} 件有问题的商品</small>`;
+  document.getElementById("title").textContent = D.title;
+  document.getElementById("sub").textContent =
+    `更新于 ${D.updated} · 每 3 小时自动更新 · 已排除 ${D.rejected} 件有问题的商品`;
   document.getElementById("err").innerHTML = D.errors.length ?
     `<details class="err"><summary>⚠ 本次有 ${D.errors.length} 条检索出错（点开看）</summary>${D.errors.map(esc).join("<br>")}</details>` : "";
 
-  const P = i => (i.platform||"mercari")===plat;
-  const pc = p => D.items.filter(i=>i.active&&!hides[i.id]&&i.deal&&(i.platform||"mercari")===p).length;
-  document.getElementById("plat").innerHTML = [["mercari","煤炉"],["yahoo","雅虎日拍"]].map(([k,n])=>
-    `<button data-plat="${k}" class="${plat===k?'on':''}">${n}<span class="n">${pc(k)}</span></button>`).join("");
+  const pc = p => D.items.filter(i=>i.active&&!hides[i.id]&&i.deal&&(p==="all"||platOf(i)===p)).length;
+  document.getElementById("plat").innerHTML = [["all","全部",""],["mercari","煤炉","var(--merc)"],["yahoo","雅虎","var(--yahoo)"]].map(([k,n,c])=>
+    `<button data-plat="${k}" class="${plat===k?'on':''}">${c?`<span class="dot" style="background:${c}"></span>`:''}${n}<span class="n">${pc(k)}</span></button>`).join("");
   document.getElementById("cur").innerHTML = CURS.length>1 ?
-    `<select id="cursel" aria-label="币种">${CURS.map(c=>`<option value="${c}" ${c===cur?'selected':''}>${CUR_NAME[c]||c}</option>`).join("")}</select>`+
-    (cur===defCur ? `<button class="isdef" disabled>默认</button>` : `<button data-act2="setdef">设为默认</button>`) : "";
-  const cnt = {
-    deal: D.items.filter(i=>i.active&&!hides[i.id]&&i.deal&&P(i)).length,
-    all: D.items.filter(i=>i.active&&!hides[i.id]&&P(i)).length,
-    star: Object.keys(stars).length,
-    hide: D.items.filter(i=>hides[i.id]).length,
-  };
-  const T=[["deal","好货"],["all","全部在售"],["star","收藏"],["hide","已隐藏"]];
-  document.getElementById("tabs").innerHTML = T.map(([k,n])=>
-    `<button data-tab="${k}" class="${tab===k?'on':''}">${n}<span class="n">${cnt[k]}</span></button>`).join("");
+    `<select id="cursel" aria-label="币种">${CURS.map(c=>`<option value="${c}" ${c===cur?'selected':''}>${CUR_NAME[c]||c}${c===defCur?' ·默认':''}</option>`).join("")}</select>` : "";
 
   const groups=["全部",...new Set(D.targets.map(t=>t.group))];
   document.getElementById("chips").innerHTML = groups.map(g=>
     `<button data-group="${esc(g)}" class="${group===g?'on':''}">${esc(g)}</button>`).join("");
+  document.getElementById("toggles").innerHTML =
+    `<button data-tog="budget" class="${onlyBudget?'on':''}">只看预算内</button>`+
+    `<button data-tog="checked" class="${onlyChecked?'on':''}">只看已查描述</button>`+
+    (cur!==defCur?`<button data-tog="setdef">把${CUR_NAME[cur]||cur}设为默认</button>`:"");
 
-  const md = (m,n) => `${m?money(Math.round(m)):'样本不足'}<span style="opacity:.6"> · ${n||0}件</span>`;
-  document.getElementById("market").innerHTML = `<summary>行情参考（近期成交中位数）</summary>
-    <table><tr><td></td><td>预算</td><td>煤炉 / 雅虎</td></tr>${D.targets.map(t=>`<tr><td>${esc(t.name)}</td><td>${t.budget?money(t.budget):''}</td>
-    <td>${md(t.median,t.n)}<br>${md(t.y_median,t.y_n)}</td></tr>`).join("")}</table>`;
+  const md = (m,n) => `${m?money(Math.round(m)):'样本不足'}<span style="opacity:.55"> · ${n||0}</span>`;
+  let lastG = null, rows = "";
+  for(const t of D.targets){
+    if(t.group!==lastG){ rows += `<tr><td class="g" colspan="3">${esc(t.group)}</td></tr>`; lastG=t.group; }
+    rows += `<tr><td>${esc(t.name)}</td><td>${t.budget?money(t.budget):'—'}</td><td>${md(t.median,t.n)}<br>${md(t.y_median,t.y_n)}</td></tr>`;
+  }
+  const mk = document.getElementById("market"); const wasOpen = mk.open;
+  mk.innerHTML = `<summary>行情参考 · 预算 / 成交中位数（煤炉 / 雅虎）</summary><table>${rows}</table>`;
+  mk.open = wasOpen;
 
-  const v = visible();
-  const tip = {deal:"暂时没有符合条件的好货，新的出现会推送给你。",all: plat==="yahoo"&&!D.items.some(i=>i.platform==="yahoo") ? "雅虎日拍还没有数据，下次自动运行后就会出现。" : "暂无在售商品。",
-               star:"还没有收藏。点商品下方的「☆ 收藏」加进来。",hide:"没有隐藏的商品。觉得价格偏高时点「偏高」就会移到这里。"};
-  document.getElementById("list").innerHTML = v.length ? v.map(card).join("") : `<div class="empty">${tip[tab]}</div>`;
-  document.getElementById("foot").textContent = "收藏、隐藏和默认币种只保存在这台设备上。建议在 Safari 里「添加到主屏幕」。" +
-    (D.fx && D.fx.updated ? `汇率更新于 ${D.fx.updated}（仅供参考）。` : "");
+  const cnt = {deal:poolFor("deal").filter(baseFilter).length, all:poolFor("all").filter(baseFilter).length,
+               star:Object.keys(stars).length, hide:D.items.filter(i=>hides[i.id]).length};
+  const T=[["deal","好货"],["all","全部"],["star","收藏"],["hide","隐藏"]];
+  document.getElementById("dock").innerHTML = T.map(([k,n])=>
+    `<button data-tab="${k}" class="${tab===k?'on':''}">${ICON[k]}${n}${cnt[k]?`<span class="b">${cnt[k]>999?'999+':cnt[k]}</span>`:''}</button>`).join("");
+  const fx = D.fx && D.fx.updated ? `汇率更新于 ${D.fx.updated}，仅供参考。` : "";
+  document.getElementById("foot").innerHTML = `收藏、隐藏和默认币种只保存在这台设备上。<br>建议在 Safari 里「添加到主屏幕」。${fx}`;
 }
+
+function renderList(reset=true){
+  const list = document.getElementById("list");
+  if(reset){
+    current = sorted(poolFor(tab).filter(baseFilter)); shown = 0; list.innerHTML = "";
+    const tip = {deal:"暂时没有符合条件的好货，新的出现会推送给你。",all:"没有符合条件的在售商品。",
+                 star:"还没有收藏。点商品下方的「☆ 收藏」加进来。",hide:"没有隐藏的商品。觉得价格偏高时点「偏高」就会移到这里。"};
+    document.getElementById("count").textContent = current.length ? `共 ${current.length} 件` : "";
+    if(!current.length){ list.innerHTML = `<div class="empty">${q?'没有匹配「'+esc(q)+'」的商品。':tip[tab]}</div>`; return; }
+  }
+  const next = current.slice(shown, shown+PAGE);
+  list.insertAdjacentHTML("beforeend", next.map(card).join(""));
+  shown += next.length;
+}
+function render(){ renderChrome(); renderList(true); }
+
+new IntersectionObserver(es=>{ if(es[0].isIntersecting && shown < current.length) renderList(false); },
+  {rootMargin:"600px"}).observe(document.getElementById("sentinel"));
 
 function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");
   clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),1600)}
-
 async function copy(text){
   try{await navigator.clipboard.writeText(text);return true}catch(e){}
   const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
   let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();return ok;
 }
+function updateCard(id){
+  const el=document.querySelector(`.card[data-id="${CSS.escape(id)}"]`); const i=byId[id]||stars[id];
+  if(el && i){ const open=el.classList.contains("open"); el.outerHTML=card(i);
+    const n=document.querySelector(`.card[data-id="${CSS.escape(id)}"]`); if(n){n.style.animation="none"; if(open)n.classList.add("open");} }
+}
 
 document.addEventListener("click", async e=>{
-  const b=e.target.closest("[data-tab],[data-group],[data-act],[data-plat],[data-act2]"); if(!b) return;
-  if(b.dataset.plat){plat=b.dataset.plat;lsSet("lh_plat",plat);render();window.scrollTo(0,0);return}
-  if(b.dataset.act2==="setdef"){defCur=cur;lsSet("lh_cur_default",cur);toast("默认币种已设为"+(CUR_NAME[cur]||cur));render();return}
-  if(b.dataset.tab){tab=b.dataset.tab;render();window.scrollTo(0,0);return}
+  const b=e.target.closest("[data-tab],[data-group],[data-act],[data-plat],[data-tog]"); if(!b) return;
+  if(b.dataset.tab){ if(tab===b.dataset.tab){window.scrollTo({top:0,behavior:"smooth"});return}
+    tab=b.dataset.tab; lsSet("lh_tab",tab); render(); window.scrollTo(0,0); return }
+  if(b.dataset.plat){plat=b.dataset.plat;lsSet("lh_plat2",plat);render();return}
   if(b.dataset.group){group=b.dataset.group;render();return}
+  if(b.dataset.tog){
+    if(b.dataset.tog==="budget") onlyBudget=!onlyBudget;
+    if(b.dataset.tog==="checked") onlyChecked=!onlyChecked;
+    if(b.dataset.tog==="setdef"){defCur=cur;lsSet("lh_cur_default",cur);toast("默认币种已设为"+(CUR_NAME[cur]||cur));}
+    render(); return;
+  }
   const cardEl=b.closest(".card"); const id=cardEl&&cardEl.dataset.id; if(!id) return;
-  const i=byId[id]||stars[id];
-  const act=b.dataset.act;
-  if(act==="open"){cardEl.classList.toggle("open");return}
+  const i=byId[id]||stars[id]; const act=b.dataset.act;
+  if(act==="open"){cardEl.classList.toggle("open"); const m=cardEl.querySelector(".more"); if(m) m.textContent=cardEl.classList.contains("open")?"收起":"展开全文"; return}
   if(act==="copy"){toast(await copy(i.url)?"已复制链接":"复制失败，请长按「打开」复制");return}
   if(act==="star"){
     if(stars[id]) delete stars[id];
     else stars[id]={id:i.id,name:i.name,price:i.price,thumb:i.thumb,url:i.url,group:i.group,target:i.target,
-                    condition:i.condition,shop:i.shop,budget:i.budget,discount:i.discount,checked:i.checked,desc:i.desc,history:i.history,
-                    platform:i.platform,kind:i.kind,buy_now:i.buy_now,bids:i.bids,end:i.end,low_start:i.low_start};
-    save("lh_star",stars);toast(stars[id]?"已收藏":"已取消收藏");render();return;
+      condition:i.condition,shop:i.shop,budget:i.budget,discount:i.discount,checked:i.checked,desc:i.desc,history:i.history,
+      platform:i.platform,kind:i.kind,buy_now:i.buy_now,bids:i.bids,end:i.end,low_start:i.low_start,first_seen:i.first_seen};
+    save("lh_star",stars); toast(stars[id]?"已收藏":"已取消收藏");
+    if(tab==="star") render(); else { updateCard(id); renderChrome(); } return;
   }
   if(act==="hide"){
     if(hides[id]) delete hides[id]; else hides[id]=Date.now();
-    save("lh_hide",hides);toast(hides[id]?"已标记偏高，移到「已隐藏」":"已恢复");render();return;
+    save("lh_hide",hides); toast(hides[id]?"已标记偏高，移到「隐藏」":"已恢复");
+    if(cardEl){cardEl.style.transition="opacity .2s,transform .2s";cardEl.style.opacity="0";cardEl.style.transform="scale(.97)";}
+    setTimeout(render,200); return;
   }
 });
 document.addEventListener("change", e=>{
   if(e.target.id==="cursel"){cur=e.target.value;render();}
+  if(e.target.id==="sort"){sort=e.target.value;lsSet("lh_sort",sort);renderList(true);}
 });
+const qi=document.getElementById("q"), qc=document.getElementById("qclear");
+let qt; qi.addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{q=qi.value.trim().toLowerCase();qc.style.display=q?"":"none";render();},200)});
+qc.addEventListener("click",()=>{qi.value="";q="";qc.style.display="none";render();});
+document.getElementById("sort").value = sort;
+const tt=document.getElementById("totop");
+addEventListener("scroll",()=>tt.classList.toggle("show",scrollY>900),{passive:true});
+tt.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 render();
 </script>
 </body>

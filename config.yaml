@@ -7,6 +7,7 @@ settings:
   deal_threshold: 0.15     # 没设预算的商品：比近期成交中位数低 15% 以上才算「捡漏」并推送
   min_sold_samples: 5      # 成交样本少于 5 件时，不计算中位数
   over_budget_show: 1.15   # 有预算的商品：超出预算 15% 以内也列出来（标「略超预算」，不推送）
+  max_shop_checks: 80      # 每次最多读取多少件煤炉「商店」商品的描述（含补读旧商品）
   max_detail_checks: 60    # 每次最多读取多少件新商品的详细描述（防止请求太多被拦）
   push: true               # 是否推送（Bark / 微信）
   yahoo: true              # 是否同时检索雅虎日拍（ヤフオク）
@@ -20,7 +21,7 @@ settings:
 # 程序会识别「カビなし」「クモリ・キズありません」这类否定说法，不会误杀；
 # 但「ほぼなし」「わずかに」这类含糊说法按「有问题」处理。
 defects:
-  common: [ジャンク, 難あり, 訳あり, わけあり, 動作未確認, 未確認, 部品取り, 部品どり, 不動, 故障,
+  common: [ジャンク, 難あり, 訳あり, わけあり, 割れ有, 割れあり, ひび割れ, 動作未確認, 未確認, 部品取り, 部品どり, 不動, 故障,
            要修理, 修理前提, レプリカ, コピー品, 偽物, ソ連, ソビエト, FED, Zorki, ゾルキー, フェド,
            junk, replica, "for parts", "as is"]
   lens:   [カビ, かび, クモリ, くもり, 曇り, 白濁, ヘイズ, バルサム, 分離, 剥離, 拭き傷, 拭きキズ, ふき傷,
@@ -82,7 +83,7 @@ targets:
     mount_required: 'l\s*-?\s*39|ltm|m39|スクリュー|ねじ込み|ネジ込み|バルナック|lマウント|ライカl'
     mount_free: 'summar(?!on|it)|ズマール|summitar|ズミタ|hektor|ヘクトー|xenon|クセノン'
     max_focal: 50
-    exclude: '(用|のみ|専用).{0,4}(フード|キャップ|ケース|フィルター)|(フード|キャップ|フィルター)\s*(のみ|単品)|fison|soopd|iiooa|\bsl\b|-sl|asph|apo|説明書|フード(?!付|つき)|nooky|ヌーキー|接写|ヘリコイド|ストラップ|伊万里|マグ|カップ|thermos|非売品|ノベルティ|(ズミクロン|ズマロン|エルマー|ズマール|ズミター|ヘクトール|summicron|summaron|elmar|summar|summitar|hektor)\S{0,2}\s*用'
+    exclude: '(用|のみ|専用).{0,4}(フード|キャップ|ケース|フィルター)|(フード|キャップ|フィルター)\s*(のみ|単品)|fison|soopd|iiooa|\bsl\b|-sl|asph|apo|説明書|フード(?!付|つき)|nooky|ヌーキー|接写|ヘリコイド|lens\s*case|レンズケース|ベークライト|bakelite|ストラップ|伊万里|マグ|カップ|thermos|非売品|ノベルティ|(ズミクロン|ズマロン|エルマー|ズマール|ズミター|ヘクトール|summicron|summaron|elmar|summar|summitar|hektor)\S{0,2}\s*用'
     defects: [common, lens]
     max_condition: 4
     price_min: 5000
