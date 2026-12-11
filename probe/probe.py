@@ -1,36 +1,25 @@
-"""临时：抓取ヤフオク页面结构，用于开发解析器。"""
-import re
-import urllib.parse
-import urllib.request
+"""临时：测试ヤフオク检索参数。"""
+import json, re, urllib.parse, urllib.request
 from pathlib import Path
-
-OUT = Path(__file__).resolve().parent / "out"
-OUT.mkdir(parents=True, exist_ok=True)
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
-
-
-def get(url, name):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ja,en;q=0.8"})
+OUT = Path(__file__).resolve().parent / "out"; OUT.mkdir(parents=True, exist_ok=True)
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+def nd(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ja"})
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            body = r.read().decode("utf-8", "replace")
-            info = f"{r.status} {r.geturl()}"
+        s = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+        d = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', s, re.S).group(1))
+        L = d["props"]["pageProps"]["initialState"]["search"]["items"]["listing"]
+        return {"n": len(L.get("items", [])), "meta": {k: v for k, v in L.get("metadata", {}).items() if not isinstance(v, list)},
+                "items": [[x["auctionId"], x["price"], x.get("buyNowPrice"), x.get("isFixedPrice"), x["endTime"], x["title"][:30]] for x in L.get("items", [])[:12]]}
     except Exception as e:  # noqa: BLE001
-        body, info = "", f"ERR {e}"
-    (OUT / name).write_text(body, encoding="utf-8")
-    print(name, info, len(body))
-    return body
-
-
+        return {"err": repr(e)}
 q = urllib.parse.quote("ライカ IIIf")
-s = get(f"https://auctions.yahoo.co.jp/search/search?p={q}&va={q}&n=50&s1=new&o1=d", "search.html")
-get(f"https://auctions.yahoo.co.jp/closedsearch/closedsearch?p={q}&va={q}&n=50", "closed.html")
-ids = re.findall(r"/jp/auction/([a-z]?\d{6,})", s)
-print("ids", ids[:5])
-if ids:
-    get(f"https://page.auctions.yahoo.co.jp/jp/auction/{ids[0]}", "item.html")
-q2 = urllib.parse.quote("ライカ ファインダー")
-get(f"https://auctions.yahoo.co.jp/search/search?p={q2}&va={q2}&n=50&s1=new&o1=d&price_type=bidorbuyprice", "search2.html")
-for u, n in [("https://open.er-api.com/v6/latest/JPY", "fx.json")]:
-    get(u, n)
+B = "https://auctions.yahoo.co.jp"
+tests = {
+  "minmax": f"{B}/search/search?p={q}&va={q}&n=100&s1=new&o1=d&min=30000&max=55000",
+  "aucminmax": f"{B}/search/search?p={q}&va={q}&n=100&s1=new&o1=d&aucminprice=30000&aucmaxprice=55000",
+  "closed_end": f"{B}/closedsearch/closedsearch?p={q}&va={q}&n=100&s1=end&o1=d&min=15000",
+  "fixed": f"{B}/search/search?p={q}&va={q}&n=50&s1=new&o1=d&fixed=1",
+}
+res = {k: nd(u) for k, u in tests.items()}
+(OUT / "params.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
