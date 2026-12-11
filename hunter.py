@@ -358,6 +358,37 @@ def bark(title, body, log):
         log(f"Bark 推送失败：{e}")
 
 
+def pushplus(title, body, log):
+    """推送到微信（PushPlus 推送加公众号）。"""
+    token = os.environ.get("PUSHPLUS_TOKEN", "").strip()
+    if not token:
+        log("未设置 PUSHPLUS_TOKEN，跳过微信推送")
+        return
+    import html
+    content = "<br>".join(html.escape(line) for line in body.split("\n"))
+    if page_url():
+        content += f'<br><br><a href="{page_url()}">打开清单 ›</a>'
+    payload = json.dumps({"token": token, "title": title, "content": content,
+                          "template": "html"}).encode("utf-8")
+    req = urllib.request.Request("https://www.pushplus.plus/send", data=payload,
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            res = json.loads(resp.read().decode("utf-8") or "{}")
+        if res.get("code") == 200:
+            log("微信推送完成")
+        else:
+            log(f"微信推送失败：{res.get('code')} {res.get('msg')}")
+    except Exception as e:  # noqa: BLE001
+        log(f"微信推送失败：{e}")
+
+
+def send(title, body, log):
+    """同时推送到 Bark 和微信；哪个没设置就跳过哪个。"""
+    bark(title, body, log)
+    pushplus(title, body, log)
+
+
 def label(rec):
     if rec.get("budget"):
         return "预算内"
@@ -373,12 +404,12 @@ def notify(settings, state, first_run, new_deals, price_drops, errors, ok_querie
         last = state.get("last_fail_push", 0)
         if NOW - last > DAY:
             state["last_fail_push"] = NOW
-            bark("镜头猎手：抓取失败", "煤炉检索全部失败，可能被拦截。打开 GitHub Actions 日志查看。", log)
+            send("镜头猎手：抓取失败", "煤炉检索全部失败，可能被拦截。打开 GitHub Actions 日志查看。", log)
         return
     if first_run:
         total = sum(1 for v in state["items"].values() if v.get("active"))
         deals = sum(1 for v in state["items"].values() if v.get("active") and v.get("deal"))
-        bark("镜头猎手已启动", f"首次收录 {total} 件在售商品，其中 {deals} 件符合条件。点开看清单。", log)
+        send("镜头猎手已启动", f"首次收录 {total} 件在售商品，其中 {deals} 件符合条件。点开看清单。", log)
         return
     lines = [f"{r['name'][:28]}  ¥{r['price']:,}（{label(r)}）" for r in new_deals[:6]]
     lines += [f"降价 {r['name'][:24]}  ¥{a:,}→¥{b:,}" for r, a, b in price_drops[:3]]
@@ -388,7 +419,7 @@ def notify(settings, state, first_run, new_deals, price_drops, errors, ok_querie
     if more > 0:
         lines.append(f"……还有 {more} 件")
     title = f"镜头猎手：{len(new_deals)} 件新好货" if new_deals else "镜头猎手：有降价"
-    bark(title, "\n".join(lines), log)
+    send(title, "\n".join(lines), log)
 
 
 # ---------------------------------------------------------------- 网页
