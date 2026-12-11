@@ -1,0 +1,31 @@
+name: probe-yahoo
+
+on:
+  push:
+    paths: [".github/workflows/probe.yml", "probe/probe.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hunt
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python probe/probe.py
+      - run: |
+          git config user.name "lens-hunter-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A probe
+          git diff --cached --quiet || git commit -m "probe yahoo"
+          git pull --rebase -q || true
+          git push
