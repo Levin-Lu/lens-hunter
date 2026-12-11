@@ -7,10 +7,10 @@ settings:
   deal_threshold: 0.15     # 没设预算的商品：比近期成交中位数低 15% 以上才算「捡漏」并推送
   min_sold_samples: 5      # 成交样本少于 5 件时，不计算中位数
   over_budget_show: 1.15   # 有预算的商品：超出预算 15% 以内也列出来（标「略超预算」，不推送）
-  max_detail_checks: 40    # 每次最多读取多少件新商品的详细描述（防止请求太多被拦）
+  max_detail_checks: 60    # 每次最多读取多少件新商品的详细描述（防止请求太多被拦）
   push: true               # 是否推送（Bark / 微信）
   yahoo: true              # 是否同时检索雅虎日拍（ヤフオク）
-  max_detail_checks_yahoo: 40   # 雅虎每次最多读取多少件新商品的详细描述
+  max_detail_checks_yahoo: 60   # 雅虎每次最多读取多少件新商品的详细描述
   # 网页可切换的币种（汇率每天自动更新）。默认币种也可以在网页上随时改，只记在当前手机上
   currencies: [JPY, USD, TWD, CNY, HKD, AUD]
   default_currency: JPY
@@ -30,6 +30,12 @@ defects:
            幕ヨレ, 幕劣化, 速度不良, 粘り, 不調, 高速不良, 低速不良, ムラ, 距離計ズレ, 二重像ズレ,
            巻き上げ不良, 巻上げ不良, 不良, dent, pinhole, scratch]
   # 注意：相机没有把「貼り革剥がれ」（饰皮脱落）列为问题，按你的要求接受。
+  # 数码相机：只看功能性问题（外观小划痕不排除）
+  digital: [CCD不良, 液晶割れ, 画面割れ, 液晶不良, 液晶焼け, ドット抜け, 電源入らない, 電源が入らない, 起動しない,
+            レンズエラー, エラー表示, 動作不良, 不具合, バッテリー膨張, ズーム不良, 撮影不可, 写らない]
+  # 胶片机身：只看功能性问题
+  film:    [シャッター不良, シャッター不調, 幕穴, ピンホール, 幕ヨレ, 速度不良, 粘り, 露出計不良, 露出計不動,
+            液晶漏れ, 液晶欠け, モルト劣化, 巻き上げ不良, 巻上げ不良, レンズエラー, 動作不良, 不具合, 写らない]
 
 # ---------- 检索目标 ----------
 # queries：在煤炉搜索的词（煤炉是模糊搜索，所以下面用 match 再精确过滤标题）
@@ -84,11 +90,12 @@ targets:
   - id: finder
     name: 外置取景器
     group: 取景器
-    queries: [ライカ ファインダー, Leica ファインダー, VIOOH, SBOOI, SBLOO, ライカ 外付けファインダー]
+    queries: [ライカ ファインダー, Leica ファインダー, VIOOH, VIDOM, ビドム, SBOOI, SBLOO, SLOOZ, ライカ 外付けファインダー,
+              ライカ ユニバーサルファインダー]
     # 型号代码要求前后不是英文字母/数字，避免 wolfsblood、lifesblood 之类误中
-    match: 'ファインダー|finder|(?<![a-z0-9])(viooh|sbooi|sbloo|sbkoo|sgvoo|sgood|tooug|vidom)(?![a-z0-9])'
+    match: 'ファインダー|finder|(?<![a-z0-9])(viooh|sbooi|sbloo|sbkoo|sgvoo|sgood|tooug|vidom|slooz)(?![a-z0-9])'
     exclude: 'visoflex|ビゾフレックス|evf|デジタル|ボディ|ルーペ|説明書|レンジファインダー|フィルムカメラ|nicca|ニッカ|ライカ\s*x|leica\s*x|リコー|ricoh|パーツ'
-    require: 'ライカ(?!ー)|leica|leitz|ライツ|バルナック|viooh|sbooi|sbloo|sbkoo|sgvoo|sgood|tooug|vidom|ビドム'
+    require: 'ライカ(?!ー)|leica|leitz|ライツ|バルナック|viooh|sbooi|sbloo|sbkoo|sgvoo|sgood|tooug|vidom|ビドム|slooz'
     defects: [common, lens]
     max_condition: 4
     price_min: 3000
@@ -96,10 +103,10 @@ targets:
   - id: meter
     name: 测光表
     group: 测光表
-    queries: [ライカメーター, Leicameter, ライカ 露出計]
-    match: 'ライカメーター|leica\s*meter|leicameter|露出計|メーター'
+    queries: [ライカメーター, Leicameter, ライカ 露出計, Leicameter MR, ライカメーター MR, KEKS 露出計]
+    match: 'ライカメーター|leica\s*meter|leicameter|露出計|メーター|keks|ケクス'
     exclude: 'デジタル|スマホ|説明書|バイク|カーボン|スポーツカー|巻尺|測量|器械|ハイトメーター|レーザー|距離計'
-    require: 'ライカ(?!ー)|leica|leitz|ライツ|バルナック'
+    require: 'ライカ(?!ー)|leica|leitz|ライツ|バルナック|keks|ケクス'
     defects: [common]
     max_condition: 4
     price_min: 2000
@@ -107,10 +114,266 @@ targets:
   - id: winder
     name: 过片扳手 / Leicavit
     group: 过片
-    queries: [ライカビット, Leicavit, SCNOO, バルナック 巻き上げ]
-    match: 'ライカビット|leicavit|(?<![a-z0-9])scnoo(?![a-z0-9])|巻き上げ|巻上げ|レバー'
+    queries: [ライカビット, Leicavit, SCNOO, バルナック 巻き上げ, Accurapid]
+    match: 'ライカビット|leicavit|(?<![a-z0-9])scnoo(?![a-z0-9])|accurapid|アキュラピッド|巻き上げ|巻上げ|レバー'
     # 排除 M 机身用的 Leicavit-M
     exclude: 'leicavit\s*-?\s*m|ライカビット\s*-?\s*m|(?<![a-z])m\s*用|(?<![a-z])m[2-7](?![0-9])|(?<![a-z])mp(?![a-z])|説明書'
     defects: [common]
     max_condition: 4
     price_min: 3000
+
+  # ===================== 徕卡：距离计 / 遮光罩 =====================
+
+  - id: leica_rf
+    name: 徕卡距离计（FOKOS 等）
+    group: 距离计
+    queries: [FOKOS, Leitz 距離計, ライカ 距離計, ライツ 距離計]
+    match: 'fokos|フォコス|距離計|rangefinder'
+    require: 'ライカ(?!ー)|leica|leitz|ライツ|バルナック|fokos|フォコス'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|レンジファインダー|カメラ|ボディ|レーザー|ゴルフ|デジタル'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 3000
+
+  - id: leica_hood
+    name: 徕卡遮光罩 12538
+    group: 配件
+    queries: [ライカ 12538, Leica 12538]
+    match: '12538'
+    require: 'ライカ(?!ー)|leica|leitz|ライツ|バルナック'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク'
+    defects: [common]
+    max_condition: 4
+    price_min: 3000
+
+  # ===================== 其他相机（没设预算：比近期成交中位数低 15% 以上算好货） =====================
+
+  - id: ricoh_cx
+    name: 理光 CX1–CX6
+    group: 理光
+    queries: [リコー CX5, RICOH CX4, リコー CX3, RICOH CX2, リコー CX1, RICOH CX6]
+    match: '(?<![a-z0-9])cx\s*-?\s*[1-6](?![0-9])'
+    require: 'リコー|ricoh|richo|理光|caplio|キャプリオ'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 3000
+
+  - id: ricoh_grd
+    name: 理光 GR Digital II / III
+    group: 理光
+    queries: [GR DIGITAL II, GR DIGITAL III, リコー GR デジタル]
+    match: 'gr\s*(digital|デジタル)\s*(ii|iii|2|3)(?![a-z0-9])'
+    require: 'リコー|ricoh|richo|理光|caplio|キャプリオ'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 8000
+
+  - id: ricoh_gr2
+    name: 理光 GR II
+    group: 理光
+    queries: [RICOH GR II, リコー GR2, リコー GR II]
+    match: '(?<![a-z0-9])gr\s*-?\s*(ii|2)(?![a-z0-9])'
+    require: 'リコー|ricoh|richo|理光|caplio|キャプリオ'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|digital|デジタル'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 20000
+
+  - id: ricoh_gr3
+    name: 理光 GR III / IIIx
+    group: 理光
+    queries: [RICOH GR III, リコー GR3, RICOH GR IIIx]
+    match: '(?<![a-z0-9])gr\s*-?\s*(iii|3)\s*x?(?![a-z0-9])'
+    require: 'リコー|ricoh|richo|理光|caplio|キャプリオ'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|digital|デジタル'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 50000
+
+  - id: ricoh_r10
+    name: 理光 R10
+    group: 理光
+    queries: [RICOH R10, リコー R10]
+    match: '(?<![a-z0-9])r\s*-?\s*10(?![0-9])'
+    require: 'リコー|ricoh|richo|理光|caplio|キャプリオ'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 2500
+
+  - id: fuji_mini99
+    name: 富士 instax mini 99
+    group: 拍立得
+    queries: [instax mini 99, チェキ mini99, 富士 mini 99]
+    match: 'mini\s*99'
+    require: 'instax|チェキ|富士|fuji'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|フィルムのみ|専用フィルム|フィルム\s*\d|対応|ケース(?!付|つき)'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 10000
+
+  - id: pana_fx150
+    name: 松下 Lumix FX150
+    group: 数码卡片
+    queries: [LUMIX FX150, パナソニック FX150, DMC-FX150]
+    match: 'fx\s*-?\s*150'
+    require: 'panasonic|パナソニック|lumix|ルミックス|松下|dmc'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 3000
+
+  - id: sony_rx100
+    name: 索尼 RX100（初代 黑卡1）
+    group: 数码卡片
+    queries: [SONY RX100, ソニー RX100 初代, DSC-RX100, サイバーショット RX100]
+    match: 'rx\s*-?\s*100(?![0-9])'
+    require: 'sony|ソニー|サイバーショット|cyber|dsc'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|rx\s*-?\s*100\s*(m|mk|mark)?\s*-?\s*(ii|iii|iv|v|vi|vii|va|[2-7])(?![0-9])'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 8000
+
+  - id: canon_g10
+    name: 佳能 G10 / G11 / G12
+    group: 数码卡片
+    queries: [Canon G10, Canon G11, Canon G12, PowerShot G12]
+    match: '(?<![a-z0-9])g\s*-?\s*1[012](?![0-9])'
+    require: 'canon|キヤノン|キャノン|powershot|パワーショット'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 5000
+
+  - id: canon_g15
+    name: 佳能 G15
+    group: 数码卡片
+    queries: [Canon G15, PowerShot G15, キヤノン G15]
+    match: '(?<![a-z0-9])g\s*-?\s*15(?![0-9])'
+    require: 'canon|キヤノン|キャノン|powershot|パワーショット'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 7000
+
+  - id: kodak_v570
+    name: 柯达 V570
+    group: 数码卡片
+    queries: [KODAK V570, コダック V570]
+    match: 'v\s*-?\s*570'
+    require: 'kodak|コダック'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 4000
+
+  - id: contax_tvsd
+    name: Contax TVS Digital
+    group: 数码卡片
+    queries: [CONTAX TVS DIGITAL, コンタックス TVS デジタル]
+    match: 'tvs\s*(digital|デジタル)'
+    require: 'contax|コンタックス'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 12000
+
+  - id: contax_t2
+    name: Contax T2
+    group: 胶片相机
+    queries: [CONTAX T2, コンタックス T2]
+    match: '(?<![a-z0-9])t\s*-?\s*2(?![0-9a-z])'
+    require: 'contax|コンタックス'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|tvs|t3|フード'
+    defects: [common, lens, film]
+    max_condition: 4
+    price_min: 30000
+
+  - id: contax_t3
+    name: Contax T3
+    group: 胶片相机
+    queries: [CONTAX T3, コンタックス T3]
+    match: '(?<![a-z0-9])t\s*-?\s*3(?![0-9a-z])'
+    require: 'contax|コンタックス'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|tvs|t2|フード'
+    defects: [common, lens, film]
+    max_condition: 4
+    price_min: 60000
+
+  - id: contax_tvs
+    name: Contax TVS 系列（胶片）
+    group: 胶片相机
+    queries: [CONTAX TVS, コンタックス TVS]
+    match: '(?<![a-z])tvs(?![a-z])'
+    require: 'contax|コンタックス'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|digital|デジタル'
+    defects: [common, lens, film]
+    max_condition: 4
+    price_min: 10000
+
+  - id: hassel_500cm
+    name: 哈苏 500C/M
+    group: 胶片相机
+    queries: [Hasselblad 500C/M, ハッセルブラッド 500CM, ハッセル 500C/M]
+    match: '500\s*c\s*/?\s*m(?![a-z])'
+    require: 'hasselblad|ハッセル'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|(マガジン|ファインダー|レンズ|フード|ケース)のみ|ボディキャップ'
+    defects: [common, film]
+    max_condition: 4
+    price_min: 30000
+
+  - id: rollei_35s
+    name: Rollei 35S
+    group: 胶片相机
+    queries: [Rollei 35S, ローライ 35S]
+    match: '35\s*s(?![a-z0-9])'
+    require: 'rollei|ローライ'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク'
+    defects: [common, lens, film]
+    max_condition: 4
+    price_min: 15000
+
+  - id: nikon_fm2
+    name: 尼康 FM2
+    group: 胶片相机
+    queries: [Nikon FM2, ニコン FM2]
+    match: 'fm\s*-?\s*2(?![0-9])'
+    require: 'nikon|ニコン|尼康'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク'
+    defects: [common, film]
+    max_condition: 4
+    price_min: 12000
+
+  - id: nikon_f2
+    name: 尼康 F2
+    group: 胶片相机
+    queries: [Nikon F2, ニコン F2, ニコン F2 フォトミック]
+    match: '(nikon|ニコン|尼康)\s*f\s*-?\s*2(?![0-9.a-z])|f2\s*(フォトミック|photomic|アイレベル|eye\s*level)'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|f\s*2\.|mm\s*f\s*/?\s*2(?![0-9])'
+    defects: [common, film]
+    max_condition: 4
+    price_min: 15000
+
+  - id: canon_ivsb
+    name: 佳能 IVSb（L39 机身）
+    group: 胶片相机
+    queries: [Canon IVSb, キヤノン IVSb, キャノン 4Sb]
+    match: 'iv\s*sb|4\s*sb'
+    require: 'canon|キヤノン|キャノン|powershot|パワーショット'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク'
+    defects: [common, film]
+    max_condition: 4
+    price_min: 8000
+
+  - id: voigt_skopar25
+    name: 福伦达 Snapshot-Skopar 25mm
+    group: 镜头
+    queries: [Snapshot-Skopar 25mm, スナップショットスコパー 25mm, フォクトレンダー 25mm F4]
+    match: 'snapshot\s*-?\s*skopar|スナップショット\s*-?\s*スコパー|25\s*mm\s*f\s*/?\s*4'
+    require: 'voigt|フォクトレンダー|ホクトレンダー|コシナ|cosina|skopar|スコパー'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
