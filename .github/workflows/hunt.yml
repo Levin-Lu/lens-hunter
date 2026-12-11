@@ -39,4 +39,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data docs 2>/dev/null || true
           git diff --cached --quiet || git commit -m "更新清单 $(date -u '+%F %H:%M')"
-          git push
+          # 若期间别的运行先提交了，先合并（以本次结果为准）再推送，最多重试 3 次
+          for i in 1 2 3; do
+            git push && break
+            git fetch origin main
+            git rebase -X theirs origin/main || { git rebase --abort; git reset --soft origin/main; git commit -m "更新清单 $(date -u '+%F %H:%M')"; }
+            sleep 3
+          done
