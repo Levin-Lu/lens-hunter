@@ -424,7 +424,8 @@ async def run(merc, settings, targets, state, log):
 
     # 补读以前没读过描述的商店商品
     tmap = {t.id: t for t in targets}
-    for key, rec in list(items.items()):
+    # 好货优先补读
+    for key, rec in sorted(items.items(), key=lambda kv: not kv[1].get("deal")):
         if shop_budget <= 0:
             break
         if not (rec.get("shop") and rec.get("active") and not rec.get("checked")
