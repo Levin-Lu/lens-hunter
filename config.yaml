@@ -8,7 +8,12 @@ settings:
   min_sold_samples: 5      # 成交样本少于 5 件时，不计算中位数
   over_budget_show: 1.15   # 有预算的商品：超出预算 15% 以内也列出来（标「略超预算」，不推送）
   max_detail_checks: 40    # 每次最多读取多少件新商品的详细描述（防止请求太多被拦）
-  push: true               # 是否用 Bark 推送
+  push: true               # 是否推送（Bark / 微信）
+  yahoo: true              # 是否同时检索雅虎日拍（ヤフオク）
+  max_detail_checks_yahoo: 40   # 雅虎每次最多读取多少件新商品的详细描述
+  # 网页可切换的币种（汇率每天自动更新）。默认币种也可以在网页上随时改，只记在当前手机上
+  currencies: [JPY, USD, TWD, CNY, HKD, AUD]
+  default_currency: JPY
 
 # ---------- 问题词 ----------
 # 标题或描述里出现这些词就排除。

@@ -72,6 +72,18 @@ main{padding:6px 12px}
 .toast.show{opacity:1}
 .ended{opacity:.55}
 footer{text-align:center;font-size:11px;color:var(--mute);padding:16px}
+.bar{display:flex;gap:8px;align-items:center;padding:6px 12px 2px}
+.seg{display:flex;flex:1;background:var(--chip);border-radius:11px;padding:3px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mute);font:inherit;font-size:14px;padding:7px 0;border-radius:9px}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.seg .n{font-size:11px;opacity:.75;margin-left:3px}
+.cur{display:flex;align-items:center;gap:4px;flex:none}
+.cur select{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid var(--line);
+  border-radius:9px;padding:6px 6px}
+.cur button{border:0;background:transparent;color:var(--accent);font:inherit;font-size:12px;padding:4px 2px}
+.cur .isdef{color:var(--mute)}
+.price .alt{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:1px}
+.price .lbl{font-size:11px;font-weight:400;color:var(--mute);margin-right:4px}
 </style>
 </head>
 <body>
@@ -79,6 +91,7 @@ footer{text-align:center;font-size:11px;color:var(--mute);padding:16px}
   <h1 id="title">镜头猎手<small id="sub"></small></h1>
 </header>
 <div id="err"></div>
+<div class="bar"><div class="seg" id="plat"></div><div class="cur" id="cur"></div></div>
 <nav class="tabs" id="tabs"></nav>
 <div class="chips" id="chips"></div>
 <details class="market" id="market"></details>
@@ -98,26 +111,57 @@ let stars = load("lh_star"), hides = load("lh_hide");
 const byId = Object.fromEntries(D.items.map(i=>[i.id,i]));
 const tname = Object.fromEntries(D.targets.map(t=>[t.id,t.name]));
 let tab = "deal", group = "全部";
+const lsGet=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let plat = lsGet("lh_plat","mercari");
 
+// ---------- 币种 ----------
+const RATES = (D.fx && D.fx.rates) || {JPY:1};
+const CURS = (D.currencies||["JPY"]).filter(c=>c==="JPY"||RATES[c]);
+const CUR_NAME = {JPY:"日元",USD:"美元",TWD:"台币",CNY:"人民币",HKD:"港币",AUD:"澳币"};
+const CUR_SYM = {JPY:"¥",USD:"US$",TWD:"NT$",CNY:"RMB ",HKD:"HK$",AUD:"A$"};
+const okCur = c => CURS.includes(c) ? c : "JPY";
+let defCur = okCur(lsGet("lh_cur_default", D.default_currency||"JPY"));
+let cur = defCur;
 const yen = n => n==null ? "—" : "¥" + Number(n).toLocaleString("ja-JP");
+function money(n){
+  if(n==null) return "—";
+  if(cur==="JPY") return yen(n);
+  const v = Number(n) * (RATES[cur]||0);
+  return CUR_SYM[cur] + v.toLocaleString("en-US",{maximumFractionDigits: v<100?2:0, minimumFractionDigits: 0});
+}
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const now = Date.now()/1000;
 
 function pool(){
   if(tab==="star") return Object.keys(stars).map(id=>byId[id] ? byId[id] : Object.assign({}, stars[id], {active:false, _gone:true}));
   if(tab==="hide") return D.items.filter(i=>hides[i.id]);
-  return D.items.filter(i=>i.active && !hides[i.id] && (tab==="all" || i.deal));
+  return D.items.filter(i=>i.active && !hides[i.id] && (i.platform||"mercari")===plat && (tab==="all" || i.deal));
 }
 function visible(){
   return pool().filter(i=>group==="全部" || i.group===group);
 }
 
+function leftText(end){
+  const s=end-Date.now()/1000; if(s<=0) return "已结束";
+  const h=Math.floor(s/3600), m=Math.floor(s%3600/60);
+  return h>=24 ? `剩余 ${Math.floor(h/24)}天${h%24}小时` : `剩余 ${h}小时${m}分`;
+}
 function tags(i){
   const t=[];
+  if((tab==="star"||tab==="hide")) t.push(['', i.platform==="yahoo"?'雅虎':'煤炉']);
   if(i.first_seen && now - i.first_seen < 86400 && i.active) t.push(['new','新']);
+  if(i.platform==="yahoo"){
+    if(i.kind==="auction"){
+      t.push(['', '拍卖 · 出价 '+(i.bids||0)+' 次']);
+      if(i.end && i.active){const s=i.end-Date.now()/1000; t.push([s<6*3600?'bad':(s<86400?'warn':''), leftText(i.end)]);}
+      if(i.buy_now) t.push(['', '即决 '+money(i.buy_now)]);
+      if(i.low_start) t.push(['warn','低价起拍，最终价会更高']);
+    } else t.push(['', '一口价']);
+  }
   if(i.budget){
-    if(i.price<=i.budget) t.push(['good','预算内（'+yen(i.budget)+'）']);
-    else t.push(['warn','略超预算 '+yen(i.price-i.budget)]);
+    if(i.price<=i.budget) t.push(['good','预算内（'+money(i.budget)+'）']);
+    else t.push(['warn','略超预算 '+money(i.price-i.budget)]);
   }
   if(i.discount!=null){
     const p=Math.round(i.discount*100);
@@ -125,22 +169,25 @@ function tags(i){
     else t.push([p<=-15?'bad':'', '比成交价高 '+(-p)+'%']);
   }
   if(i.condition) t.push(['', D.conditions[i.condition]||('成色'+i.condition)]);
-  if(i.shop) t.push(['', '商店']);
+  if(i.shop) t.push(['', i.platform==="yahoo"?'店铺':'商店']);
   if(i.checked===false) t.push(['warn','⚠ 未查描述']);
-  if(!i.active) t.push(['bad', i._gone ? '已移出清单' : '已售出/下架']);
+  if(!i.active) t.push(['bad', i._gone ? '已移出清单' : (i.ended_reason || (i.platform==="yahoo"?'已结束/下架':'已售出/下架'))]);
   return t.map(([c,s])=>`<span class="tag ${c}">${esc(s)}</span>`).join("");
 }
 
 function card(i){
   const h=i.history||[]; const first=h.length?h[0][1]:i.price;
-  const drop = first && i.price < first ? `<s>${yen(first)}</s>` : "";
+  const drop = first && i.price < first && i.kind!=="auction" ? `<s>${money(first)}</s>` : "";
+  const lbl = i.kind==="auction" ? `<span class="lbl">当前价</span>` : "";
+  const alt = cur!=="JPY" ? `<span class="alt">${yen(i.price)}${i.kind==="auction"?' · 更新时的价格':''}</span>`
+            : (i.kind==="auction" ? `<span class="alt">更新时的价格</span>` : "");
   const st = stars[i.id], hd = hides[i.id];
   return `<div class="card ${i.active?'':'ended'}" data-id="${esc(i.id)}">
     <div class="top" data-act="open">
       <div class="thumb" style="background-image:url('${esc(i.thumb||'')}')"></div>
       <div class="info">
         <div class="name">${esc(i.name)}</div>
-        <div class="price">${yen(i.price)}${drop}</div>
+        <div class="price">${lbl}${money(i.price)}${drop}${alt}</div>
         <div class="tags">${tags(i)}</div>
       </div>
     </div>
@@ -161,9 +208,16 @@ function render(){
   document.getElementById("err").innerHTML = D.errors.length ?
     `<details class="err"><summary>⚠ 本次有 ${D.errors.length} 条检索出错（点开看）</summary>${D.errors.map(esc).join("<br>")}</details>` : "";
 
+  const P = i => (i.platform||"mercari")===plat;
+  const pc = p => D.items.filter(i=>i.active&&!hides[i.id]&&i.deal&&(i.platform||"mercari")===p).length;
+  document.getElementById("plat").innerHTML = [["mercari","煤炉"],["yahoo","雅虎日拍"]].map(([k,n])=>
+    `<button data-plat="${k}" class="${plat===k?'on':''}">${n}<span class="n">${pc(k)}</span></button>`).join("");
+  document.getElementById("cur").innerHTML = CURS.length>1 ?
+    `<select id="cursel" aria-label="币种">${CURS.map(c=>`<option value="${c}" ${c===cur?'selected':''}>${CUR_NAME[c]||c}</option>`).join("")}</select>`+
+    (cur===defCur ? `<button class="isdef" disabled>默认</button>` : `<button data-act2="setdef">设为默认</button>`) : "";
   const cnt = {
-    deal: D.items.filter(i=>i.active&&!hides[i.id]&&i.deal).length,
-    all: D.items.filter(i=>i.active&&!hides[i.id]).length,
+    deal: D.items.filter(i=>i.active&&!hides[i.id]&&i.deal&&P(i)).length,
+    all: D.items.filter(i=>i.active&&!hides[i.id]&&P(i)).length,
     star: Object.keys(stars).length,
     hide: D.items.filter(i=>hides[i.id]).length,
   };
@@ -175,15 +229,17 @@ function render(){
   document.getElementById("chips").innerHTML = groups.map(g=>
     `<button data-group="${esc(g)}" class="${group===g?'on':''}">${esc(g)}</button>`).join("");
 
-  document.getElementById("market").innerHTML = `<summary>行情参考（近期煤炉成交中位数）</summary>
-    <table>${D.targets.map(t=>`<tr><td>${esc(t.name)}</td><td>${t.budget?'预算 '+yen(t.budget):''}</td>
-    <td>${t.median?yen(Math.round(t.median)):'样本不足'}<span style="opacity:.6"> · ${t.n}件</span></td></tr>`).join("")}</table>`;
+  const md = (m,n) => `${m?money(Math.round(m)):'样本不足'}<span style="opacity:.6"> · ${n||0}件</span>`;
+  document.getElementById("market").innerHTML = `<summary>行情参考（近期成交中位数）</summary>
+    <table><tr><td></td><td>预算</td><td>煤炉 / 雅虎</td></tr>${D.targets.map(t=>`<tr><td>${esc(t.name)}</td><td>${t.budget?money(t.budget):''}</td>
+    <td>${md(t.median,t.n)}<br>${md(t.y_median,t.y_n)}</td></tr>`).join("")}</table>`;
 
   const v = visible();
-  const tip = {deal:"暂时没有符合条件的好货，新的出现会推送给你。",all:"暂无在售商品。",
+  const tip = {deal:"暂时没有符合条件的好货，新的出现会推送给你。",all: plat==="yahoo"&&!D.items.some(i=>i.platform==="yahoo") ? "雅虎日拍还没有数据，下次自动运行后就会出现。" : "暂无在售商品。",
                star:"还没有收藏。点商品下方的「☆ 收藏」加进来。",hide:"没有隐藏的商品。觉得价格偏高时点「偏高」就会移到这里。"};
   document.getElementById("list").innerHTML = v.length ? v.map(card).join("") : `<div class="empty">${tip[tab]}</div>`;
-  document.getElementById("foot").textContent = "收藏和隐藏只保存在这台设备上。建议在 Safari 里「添加到主屏幕」。";
+  document.getElementById("foot").textContent = "收藏、隐藏和默认币种只保存在这台设备上。建议在 Safari 里「添加到主屏幕」。" +
+    (D.fx && D.fx.updated ? `汇率更新于 ${D.fx.updated}（仅供参考）。` : "");
 }
 
 function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");
@@ -196,24 +252,30 @@ async function copy(text){
 }
 
 document.addEventListener("click", async e=>{
-  const b=e.target.closest("[data-tab],[data-group],[data-act]"); if(!b) return;
+  const b=e.target.closest("[data-tab],[data-group],[data-act],[data-plat],[data-act2]"); if(!b) return;
+  if(b.dataset.plat){plat=b.dataset.plat;lsSet("lh_plat",plat);render();window.scrollTo(0,0);return}
+  if(b.dataset.act2==="setdef"){defCur=cur;lsSet("lh_cur_default",cur);toast("默认币种已设为"+(CUR_NAME[cur]||cur));render();return}
   if(b.dataset.tab){tab=b.dataset.tab;render();window.scrollTo(0,0);return}
   if(b.dataset.group){group=b.dataset.group;render();return}
   const cardEl=b.closest(".card"); const id=cardEl&&cardEl.dataset.id; if(!id) return;
   const i=byId[id]||stars[id];
   const act=b.dataset.act;
   if(act==="open"){cardEl.classList.toggle("open");return}
-  if(act==="copy"){toast(await copy(i.url)?"已复制，去挖煤姬粘贴搜索":"复制失败，请长按「打开」复制");return}
+  if(act==="copy"){toast(await copy(i.url)?"已复制链接":"复制失败，请长按「打开」复制");return}
   if(act==="star"){
     if(stars[id]) delete stars[id];
     else stars[id]={id:i.id,name:i.name,price:i.price,thumb:i.thumb,url:i.url,group:i.group,target:i.target,
-                    condition:i.condition,shop:i.shop,budget:i.budget,discount:i.discount,checked:i.checked,desc:i.desc,history:i.history};
+                    condition:i.condition,shop:i.shop,budget:i.budget,discount:i.discount,checked:i.checked,desc:i.desc,history:i.history,
+                    platform:i.platform,kind:i.kind,buy_now:i.buy_now,bids:i.bids,end:i.end,low_start:i.low_start};
     save("lh_star",stars);toast(stars[id]?"已收藏":"已取消收藏");render();return;
   }
   if(act==="hide"){
     if(hides[id]) delete hides[id]; else hides[id]=Date.now();
     save("lh_hide",hides);toast(hides[id]?"已标记偏高，移到「已隐藏」":"已恢复");render();return;
   }
+});
+document.addEventListener("change", e=>{
+  if(e.target.id==="cursel"){cur=e.target.value;render();}
 });
 render();
 </script>

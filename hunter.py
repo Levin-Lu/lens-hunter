@@ -10,6 +10,7 @@ import statistics
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -99,8 +100,9 @@ class Target:
         self.budget = cfg.get("budget")
         self.defect_words = [w for g in cfg.get("defects", []) for w in defect_groups.get(g, [])]
 
-    def title_reject(self, title, price, condition_id):
-        """标题层面的筛选。返回 None 表示通过，否则返回排除原因。"""
+    def title_reject(self, title, price, condition_id, low_price_ok=False):
+        """标题层面的筛选。返回 None 表示通过，否则返回排除原因。
+        low_price_ok：雅虎低价起拍的拍卖，当前价低于 price_min 也先放行（另行排除配件）。"""
         t = norm(title)
         if not self.match.search(t):
             return "标题不匹配"
@@ -113,7 +115,7 @@ class Target:
             fl = focal_lengths(title)
             if fl and max(fl) > self.max_focal:
                 return f"焦段 {int(max(fl))}mm"
-        if price is None or price < self.price_min:
+        if price is None or (price < self.price_min and not low_price_ok):
             return "价格过低（多为配件/说明书）"
         if condition_id and condition_id > self.max_condition:
             return f"成色：{CONDITION_CN.get(condition_id, condition_id)}"
@@ -180,6 +182,92 @@ class Mercari:
             return None
         return {"description": it.description or "", "status": it.status or "",
                 "price": it.price, "photos": (it.photos or [])[:4]}
+
+
+# ---------------------------------------------------------------- 雅虎日拍访问
+
+# 雅虎成色 → 与煤炉相同的 1~6 等级
+YAHOO_COND = {"NEW": 1, "USED10": 2, "USED20": 3, "USED40": 4, "USED60": 5, "USED80": 6, "JUNK": 6}
+# 低价起拍的拍卖里，标题像配件的就排除
+ACCESSORY = re.compile(r"[^使費利信]用|対応|のみ|単品|ケース(?!付)|キャップ(?!付)|ストラップ(?!付)|"
+                       r"フード(?!付)|フィルター(?!付)|アダプ|リング|説明書|書籍|ムック|カタログ|ポスター|ステッカー")
+
+
+def iso_ts(s):
+    try:
+        return datetime.fromisoformat(s).timestamp() if s else None
+    except ValueError:
+        return None
+
+
+def strip_html(s):
+    import html
+    s = re.sub(r"(?i)<br\s*/?>|</(div|p|tr|li)>", "\n", s or "")
+    s = html.unescape(re.sub(r"<[^>]+>", "", s))
+    return re.sub(r"\n{3,}", "\n\n", s).strip()
+
+
+class Yahoo:
+    BASE = "https://auctions.yahoo.co.jp"
+    UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+          "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+
+    def _get(self, url):
+        req = urllib.request.Request(url, headers={"User-Agent": self.UA, "Accept-Language": "ja,en;q=0.8"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.read().decode("utf-8", "replace")
+
+    @staticmethod
+    def _state(page):
+        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+        if not m:
+            raise ValueError("页面结构变化（找不到 __NEXT_DATA__）")
+        return json.loads(m.group(1))["props"]["pageProps"]["initialState"]
+
+    async def search(self, query, closed=False, price_min=None, price_max=None):
+        await asyncio.sleep(1.5)
+        params = {"p": query, "va": query, "n": 100, "s1": "end" if closed else "new", "o1": "d"}
+        if price_min:
+            params["aucminprice"] = price_min
+        if price_max:
+            params["aucmaxprice"] = price_max
+        path = "closedsearch/closedsearch" if closed else "search/search"
+        page = await asyncio.to_thread(self._get, f"{self.BASE}/{path}?" + urllib.parse.urlencode(params))
+        listing = self._state(page)["search"]["items"]["listing"]
+        out = []
+        for x in listing.get("items") or []:
+            if not x.get("auctionId") or x.get("price") is None:
+                continue
+            out.append({
+                "id": x["auctionId"],
+                "name": x.get("title") or "",
+                "price": int(x["price"]),
+                "buy_now": x.get("buyNowPrice"),
+                "fixed": bool(x.get("isFixedPrice")),
+                "bids": x.get("bidCount") or 0,
+                "end": iso_ts(x.get("endTime")),
+                "created": iso_ts(x.get("startTime")),
+                "condition": YAHOO_COND.get(x.get("itemCondition")),
+                "thumb": x.get("imageUrl"),
+                "store": bool((x.get("seller") or {}).get("isStore")),
+            })
+        return out
+
+    async def detail(self, auction_id):
+        await asyncio.sleep(1.2)
+        try:
+            page = await asyncio.to_thread(self._get, f"{self.BASE}/jp/auction/{auction_id}")
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410):
+                return None
+            raise
+        it = (self._state(page).get("item", {}).get("detail") or {}).get("item")
+        if not it:
+            return None
+        desc = strip_html(it.get("descriptionHtml") or "\n".join(it.get("description") or []))
+        return {"description": desc, "status": it.get("status") or "",
+                "price": it.get("taxinPrice") or it.get("price"), "bids": it.get("bids"),
+                "end": iso_ts(it.get("endTime"))}
 
 
 # ---------------------------------------------------------------- 主流程
@@ -263,7 +351,7 @@ async def run(merc, settings, targets, state, log):
                         rejected[rkey] = {"reason": "描述提到：" + "、".join(bad), "name": r["name"][:60], "ts": NOW}
                         continue
                 rec = {
-                    "id": iid, "target": tg.id, "group": tg.group, "name": r["name"],
+                    "id": iid, "platform": "mercari", "target": tg.id, "group": tg.group, "name": r["name"],
                     "price": r["price"], "thumb": r["thumb"], "shop": r["shop"],
                     "condition": r["condition"], "url": item_url(iid, r["shop"]),
                     "first_seen": NOW, "listed": r["created"], "checked": checked,
@@ -283,23 +371,15 @@ async def run(merc, settings, targets, state, log):
             rec["last_seen"], rec["active"] = NOW, True
 
             # 3) 判断是否「好货」
-            rec["median"] = median
-            rec["discount"] = round(1 - rec["price"] / median, 3) if median else None
-            if tg.budget:
-                rec["budget"] = tg.budget
-                rec["deal"] = rec["price"] <= tg.budget
-                rec["over_budget"] = rec["price"] > tg.budget
-            else:
-                rec["budget"] = None
-                rec["over_budget"] = False
-                rec["deal"] = rec["discount"] is not None and rec["discount"] >= deal_threshold
+            judge(rec, tg, median, deal_threshold)
             if is_new and rec["deal"]:
                 new_deals.append(rec)
 
         # 4) 本次没搜到的旧商品：确认是否已售出/下架
         if target_ok:
             for rec in items.values():
-                if rec["target"] != tg.id or not rec.get("active") or rec["id"] in found:
+                if (rec["target"] != tg.id or rec.get("platform", "mercari") != "mercari"
+                        or not rec.get("active") or rec["id"] in found):
                     continue
                 if rec["shop"]:
                     if NOW - rec.get("last_seen", 0) > 3 * DAY:
@@ -318,6 +398,12 @@ async def run(merc, settings, targets, state, log):
                 except Exception:  # noqa: BLE001
                     pass
 
+    # 雅虎日拍
+    ctx = {"errors": errors, "new_deals": new_deals, "price_drops": price_drops, "ok_queries": ok_queries}
+    if settings.get("yahoo", True):
+        await run_yahoo(Yahoo(), settings, targets, state, log, ctx)
+    ok_queries = ctx["ok_queries"]
+
     # 5) 清理过期记录
     for iid in [k for k, v in items.items() if not v.get("active") and NOW - v.get("last_seen", 0) > 30 * DAY]:
         del items[iid]
@@ -326,8 +412,163 @@ async def run(merc, settings, targets, state, log):
 
     state["runs"] = state.get("runs", 0) + 1
     state["last_run"] = {"ts": NOW, "errors": errors[:30], "ok_queries": ok_queries,
-                         "new_deals": len(new_deals)}
+                         "new_deals": len(new_deals), "yahoo_intro": ctx.get("yahoo_intro")}
     return first_run, new_deals, price_drops, errors, ok_queries
+
+
+def judge(rec, tg, median, deal_threshold):
+    """有预算按预算判断；没预算按成交中位数判断。"""
+    rec["median"] = median
+    rec["discount"] = round(1 - rec["price"] / median, 3) if median else None
+    if tg.budget:
+        rec["budget"] = tg.budget
+        rec["deal"] = rec["price"] <= tg.budget
+        rec["over_budget"] = rec["price"] > tg.budget
+    else:
+        rec["budget"] = None
+        rec["over_budget"] = False
+        rec["deal"] = rec["discount"] is not None and rec["discount"] >= deal_threshold
+
+
+async def run_yahoo(yh, settings, targets, state, log, ctx):
+    """雅虎日拍：流程与煤炉相同，记录的 id 前缀为 y:。"""
+    items, rejected, medians = state["items"], state["rejected"], state["medians"]
+    errors, new_deals, price_drops = ctx["errors"], ctx["new_deals"], ctx["price_drops"]
+    first_yahoo = state.get("yahoo_runs", 0) == 0
+    detail_budget = settings.get("max_detail_checks_yahoo", 40)
+    deal_threshold = settings.get("deal_threshold", 0.15)
+    min_samples = settings.get("min_sold_samples", 5)
+    over_show = settings.get("over_budget_show", 1.15)
+    ok_before = ctx["ok_queries"]
+
+    for tg in targets:
+        # 1) 雅虎落札（成交）中位数，每 24 小时更新
+        mk = "y:" + tg.id
+        med = medians.get(mk)
+        if not med or NOW - med.get("updated", 0) > DAY:
+            prices, seen = [], set()
+            for q in tg.queries[:3]:
+                try:
+                    for r in await yh.search(q, closed=True, price_min=tg.price_min):
+                        if r["id"] in seen or tg.title_reject(r["name"], r["price"], None):
+                            continue
+                        seen.add(r["id"])
+                        prices.append(r["price"])
+                except Exception as e:  # noqa: BLE001
+                    errors.append(f"雅虎 {tg.name} 成交检索「{q}」失败：{type(e).__name__}")
+            if prices or not med:
+                medians[mk] = {"value": statistics.median(prices) if len(prices) >= min_samples else None,
+                               "n": len(prices), "updated": NOW}
+            med = medians[mk]
+            log(f"[雅虎 {tg.name}] 成交样本 {med['n']}，中位数 {med['value']}")
+        median = med.get("value")
+
+        # 2) 在售（拍卖 + 一口价）。拍卖按当前价筛，所以低价起拍的也会被找到
+        price_max = int(tg.budget * over_show) if tg.budget else None
+        found, target_ok = {}, True
+        for q in tg.queries:
+            try:
+                for r in await yh.search(q, price_max=price_max):
+                    found.setdefault("y:" + r["id"], r)
+                ctx["ok_queries"] += 1
+            except Exception as e:  # noqa: BLE001
+                target_ok = False
+                errors.append(f"雅虎 {tg.name} 检索「{q}」失败：{type(e).__name__}: {str(e)[:80]}")
+        log(f"[雅虎 {tg.name}] 在售结果 {len(found)} 件")
+
+        for key, r in found.items():
+            aid = r["id"]
+            rkey = f"y:{tg.id}:{aid}"
+            mine = items.get(key, {}).get("target") == tg.id
+            if rkey in rejected or (key in items and not mine):
+                continue
+            low_start = (not r["fixed"]) and r["price"] < tg.price_min
+            reason = tg.title_reject(r["name"], r["price"], r["condition"], low_price_ok=low_start)
+            if not reason and low_start and ACCESSORY.search(norm(r["name"])):
+                reason = "价格过低（多为配件/说明书）"
+            if reason:
+                if mine:
+                    items.pop(key, None)
+                if reason != "标题不匹配":
+                    rejected[rkey] = {"reason": reason, "name": r["name"][:60], "ts": NOW}
+                continue
+
+            rec = items.get(key)
+            if rec is None:
+                if detail_budget <= 0:
+                    continue
+                detail_budget -= 1
+                try:
+                    d = await yh.detail(aid)
+                except Exception as e:  # noqa: BLE001
+                    errors.append(f"雅虎 读取详情 {aid} 失败：{type(e).__name__}")
+                    continue
+                if d is None:
+                    continue
+                desc = d["description"]
+                bad = find_defects(desc[:2000], tg.defect_words)   # 只看正文前段，避开店铺免责模板
+                if bad:
+                    rejected[rkey] = {"reason": "描述提到：" + "、".join(bad), "name": r["name"][:60], "ts": NOW}
+                    continue
+                rec = {
+                    "id": key, "platform": "yahoo", "target": tg.id, "group": tg.group, "name": r["name"],
+                    "price": r["price"], "thumb": r["thumb"], "shop": r["store"],
+                    "condition": r["condition"], "url": f"{Yahoo.BASE}/jp/auction/{aid}",
+                    "first_seen": NOW, "listed": r["created"], "checked": True,
+                    "desc": desc[:600], "history": [[NOW, r["price"]]],
+                }
+                items[key] = rec
+                is_new = True
+            else:
+                is_new = False
+                if r["price"] != rec["price"]:
+                    if r["fixed"] and r["price"] <= rec["price"] * 0.95:
+                        price_drops.append((rec, rec["price"], r["price"]))
+                    rec["history"].append([NOW, r["price"]])
+                rec["price"] = r["price"]
+            rec.update({"kind": "fixed" if r["fixed"] else "auction", "buy_now": r["buy_now"],
+                        "bids": r["bids"], "end": r["end"], "low_start": low_start,
+                        "last_seen": NOW, "active": True})
+
+            # 3) 判断是否「好货」：拍卖按刷新时的当前价判断
+            judge(rec, tg, median, deal_threshold)
+            if is_new and rec["deal"] and not first_yahoo:
+                new_deals.append(rec)
+
+        # 4) 本次没搜到的：已结束，或价格涨出范围
+        if target_ok:
+            for rec in items.values():
+                if (rec["target"] != tg.id or rec.get("platform") != "yahoo"
+                        or not rec.get("active") or rec["id"] in found):
+                    continue
+                if rec.get("end") and rec["end"] < NOW:
+                    rec["active"], rec["ended"] = False, NOW
+                    continue
+                if detail_budget <= 0:
+                    continue
+                detail_budget -= 1
+                try:
+                    d = await yh.detail(rec["id"][2:])
+                except Exception:  # noqa: BLE001
+                    continue
+                if d is None or d["status"] != "open":
+                    rec["active"], rec["ended"] = False, NOW
+                    continue
+                rec["last_seen"] = NOW
+                if d["price"] and d["price"] != rec["price"]:
+                    rec["history"].append([NOW, d["price"]])
+                    rec["price"] = d["price"]
+                rec["bids"], rec["end"] = d.get("bids", rec.get("bids")), d.get("end") or rec.get("end")
+                if tg.budget and rec["price"] > tg.budget * over_show:
+                    rec["active"], rec["ended"], rec["ended_reason"] = False, NOW, "价格已超出预算"
+                    continue
+                judge(rec, tg, rec.get("median"), deal_threshold)
+
+    if ctx["ok_queries"] > ok_before:
+        state["yahoo_runs"] = state.get("yahoo_runs", 0) + 1
+        if first_yahoo:
+            ys = [v for v in items.values() if v.get("platform") == "yahoo" and v.get("active")]
+            ctx["yahoo_intro"] = (len(ys), sum(1 for v in ys if v.get("deal")))
 
 
 # ---------------------------------------------------------------- 推送
@@ -389,12 +630,31 @@ def send(title, body, log):
     pushplus(title, body, log)
 
 
+def left_text(end):
+    if not end:
+        return ""
+    sec = end - NOW
+    if sec <= 0:
+        return "已结束"
+    h = int(sec // 3600)
+    return f"剩{h // 24}天{h % 24}小时" if h >= 24 else f"剩{h}小时{int(sec % 3600 // 60)}分"
+
+
 def label(rec):
+    parts = []
+    if rec.get("platform") == "yahoo" and rec.get("kind") == "auction":
+        parts.append("拍卖当前价")
+        if rec.get("end"):
+            parts.append(left_text(rec["end"]))
     if rec.get("budget"):
-        return "预算内"
-    if rec.get("discount") is not None:
-        return f"比成交价低{round(rec['discount'] * 100)}%"
-    return ""
+        parts.append("预算内")
+    elif rec.get("discount") is not None:
+        parts.append(f"比成交价低{round(rec['discount'] * 100)}%")
+    return "·".join(parts)
+
+
+def src(rec):
+    return "【雅虎】" if rec.get("platform") == "yahoo" else "【煤炉】"
 
 
 def notify(settings, state, first_run, new_deals, price_drops, errors, ok_queries, log):
@@ -411,18 +671,41 @@ def notify(settings, state, first_run, new_deals, price_drops, errors, ok_querie
         deals = sum(1 for v in state["items"].values() if v.get("active") and v.get("deal"))
         send("镜头猎手已启动", f"首次收录 {total} 件在售商品，其中 {deals} 件符合条件。点开看清单。", log)
         return
-    lines = [f"{r['name'][:28]}  ¥{r['price']:,}（{label(r)}）" for r in new_deals[:6]]
-    lines += [f"降价 {r['name'][:24]}  ¥{a:,}→¥{b:,}" for r, a, b in price_drops[:3]]
+    lines = [f"{src(r)}{r['name'][:24]}  ¥{r['price']:,}（{label(r)}）" for r in new_deals[:6]]
+    lines += [f"{src(r)}降价 {r['name'][:20]}  ¥{a:,}→¥{b:,}" for r, a, b in price_drops[:3]]
+    intro = state.get("last_run", {}).get("yahoo_intro")
+    if intro:
+        lines.insert(0, f"雅虎日拍已加入：收录 {intro[0]} 件在售，其中 {intro[1]} 件符合条件")
     if not lines:
         return
     more = len(new_deals) + len(price_drops) - len(lines)
     if more > 0:
         lines.append(f"……还有 {more} 件")
-    title = f"镜头猎手：{len(new_deals)} 件新好货" if new_deals else "镜头猎手：有降价"
+    title = (f"镜头猎手：{len(new_deals)} 件新好货" if new_deals
+             else "镜头猎手：有降价" if price_drops else "镜头猎手：雅虎日拍已加入")
     send(title, "\n".join(lines), log)
 
 
 # ---------------------------------------------------------------- 网页
+
+def fetch_fx(settings, state, log):
+    """抓取当天汇率（以日元为基准），失败就沿用上次的。"""
+    curs = settings.get("currencies", ["JPY", "USD", "TWD", "CNY", "HKD", "AUD"])
+    old = state.get("fx")
+    if old and NOW - old.get("ts", 0) < 6 * 3600:
+        return
+    try:
+        req = urllib.request.Request("https://open.er-api.com/v6/latest/JPY",
+                                     headers={"User-Agent": "lens-hunter"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            res = json.loads(r.read().decode("utf-8"))
+        rates = res["rates"]
+        state["fx"] = {"rates": {c: rates[c] for c in curs if c in rates}, "ts": NOW,
+                       "updated": datetime.fromtimestamp(NOW, TZ).strftime("%m-%d %H:%M")}
+        log(f"汇率已更新：{state['fx']['rates']}")
+    except Exception as e:  # noqa: BLE001
+        log(f"汇率获取失败，沿用上次：{e}")
+
 
 def render(settings, targets, state):
     from datetime import datetime as _dt
@@ -434,11 +717,18 @@ def render(settings, targets, state):
         "errors": state.get("last_run", {}).get("errors", []),
         "targets": [{"id": t.id, "name": t.name, "group": t.group, "budget": t.budget,
                      "median": (state["medians"].get(t.id) or {}).get("value"),
-                     "n": (state["medians"].get(t.id) or {}).get("n", 0)} for t in targets],
-        "items": [{k: v.get(k) for k in ("id", "target", "group", "name", "price", "thumb", "shop",
-                                         "condition", "url", "first_seen", "checked", "desc",
-                                         "history", "active", "deal", "over_budget", "budget",
-                                         "median", "discount")} for v in items],
+                     "n": (state["medians"].get(t.id) or {}).get("n", 0),
+                     "y_median": (state["medians"].get("y:" + t.id) or {}).get("value"),
+                     "y_n": (state["medians"].get("y:" + t.id) or {}).get("n", 0)} for t in targets],
+        "items": [dict({k: v.get(k) for k in ("id", "target", "group", "name", "price", "thumb", "shop",
+                                              "condition", "url", "first_seen", "checked", "desc",
+                                              "history", "active", "deal", "over_budget", "budget",
+                                              "median", "discount", "kind", "buy_now", "bids", "end",
+                                              "low_start", "ended_reason")},
+                       platform=v.get("platform", "mercari")) for v in items],
+        "fx": state.get("fx"),
+        "currencies": settings.get("currencies", ["JPY", "USD", "TWD", "CNY", "HKD", "AUD"]),
+        "default_currency": settings.get("default_currency", "JPY"),
         "conditions": CONDITION_CN,
         "rejected": len(state["rejected"]),
     }
@@ -460,6 +750,7 @@ def main():
     if state.get("config_hash") != cfg_hash:
         state["rejected"], state["medians"] = {}, {}
         state["config_hash"] = cfg_hash
+    fetch_fx(settings, state, log)
     merc = Mercari()
     result = asyncio.run(run(merc, settings, targets, state, log))
     first_run, new_deals, price_drops, errors, ok_queries = result
