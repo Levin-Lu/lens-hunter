@@ -30,7 +30,7 @@
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);min-height:100vh;
   font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans",sans-serif;
-  padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+  padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
 /* 背景光斑：给玻璃一点可以折射的颜色 */
 .aurora{position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;filter:blur(60px);opacity:.75}
 .aurora i{position:absolute;border-radius:50%;display:block}
@@ -51,7 +51,14 @@ h1{margin:0;font-size:28px;font-weight:700;letter-spacing:.2px;line-height:1.15}
 /* 顶部吸附栏 */
 .top{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 6px) 12px 8px;
   margin-top:6px}
-.topin{display:flex;gap:8px;align-items:center;border-radius:22px;padding:5px}
+.topin{border-radius:24px;padding:5px}
+.r1{display:flex;gap:8px;align-items:center}
+.tabs{display:flex;gap:2px;margin-top:4px;padding-top:4px;border-top:1px solid var(--stroke)}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:600;
+  padding:7px 0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:4px;transition:all .25s}
+.tabs button svg{width:16px;height:16px}
+.tabs button.on{color:var(--accent);background:var(--glass2);box-shadow:inset 0 1px 0 var(--hi)}
+.tabs .n{font-size:11px;opacity:.75;font-variant-numeric:tabular-nums}
 .seg{display:flex;flex:1;gap:2px;position:relative}
 .seg button{flex:1;border:0;background:transparent;color:var(--mute);font:inherit;font-size:14px;font-weight:500;
   padding:8px 0;border-radius:17px;transition:background .25s,color .25s}
@@ -132,7 +139,10 @@ main{padding:4px 12px}
 .card.open .desc .dt{display:block;white-space:pre-line;-webkit-line-clamp:unset}
 .desc mark{background:none;color:var(--good);font-weight:600}
 .desc mark.w{color:var(--warn)}
-.more{display:block;font-size:11.5px;color:var(--accent);margin:-6px 12px 10px;text-align:right}
+.dfoot{display:flex;justify-content:space-between;align-items:center;margin:-6px 12px 10px;font-size:11.5px}
+.dfoot span,.dfoot button{border:0;background:none;font:inherit;padding:0;color:var(--accent)}
+.dfoot .lang{color:var(--faint)}
+.dfoot .lang b{color:var(--mute);font-weight:600}
 .acts{display:flex;gap:6px;padding:0 10px 10px}
 .acts button,.acts a{flex:1;border:0;background:var(--chip);color:var(--mute);font:inherit;font-size:13px;font-weight:500;
   padding:9px 0;border-radius:14px;text-align:center;text-decoration:none;transition:transform .12s}
@@ -143,16 +153,7 @@ main{padding:4px 12px}
 #sentinel{height:40px}
 footer{text-align:center;font-size:11px;color:var(--faint);padding:20px 24px 8px;line-height:1.7}
 
-/* 底部浮动标签栏 */
-nav.dock{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateX(-50%);z-index:30;
-  display:flex;gap:2px;padding:6px;border-radius:30px;width:min(440px,calc(100% - 28px))}
-nav.dock button{flex:1;border:0;background:transparent;color:var(--mute);font:inherit;font-size:11px;font-weight:600;
-  padding:6px 0 5px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;transition:all .25s}
-nav.dock button svg{width:22px;height:22px}
-nav.dock button.on{color:var(--accent);background:var(--glass2);box-shadow:inset 0 1px 0 var(--hi)}
-nav.dock .b{position:absolute;top:1px;left:calc(50% + 8px);font-size:10px;min-width:16px;padding:0 4px;border-radius:99px;
-  background:var(--accent);color:#1d1408;line-height:15px;font-variant-numeric:tabular-nums}
-.totop{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 88px);z-index:29;width:42px;height:42px;
+.totop{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 20px);z-index:29;width:42px;height:42px;
   border-radius:50%;border:0;color:var(--ink);display:none;align-items:center;justify-content:center}
 .totop.show{display:flex}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-20px);z-index:50;
@@ -168,7 +169,10 @@ nav.dock .b{position:absolute;top:1px;left:calc(50% + 8px);font-size:10px;min-wi
   <div class="sub" id="sub"></div>
 </header>
 <div id="err"></div>
-<div class="top"><div class="topin glass"><div class="seg" id="plat"></div><div class="cur" id="cur"></div></div></div>
+<div class="top"><div class="topin glass">
+  <div class="r1"><div class="seg" id="plat"></div><div class="cur" id="cur"></div></div>
+  <div class="tabs" id="tabs"></div>
+</div></div>
 <div class="tools">
   <label class="search glass">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -187,7 +191,6 @@ nav.dock .b{position:absolute;top:1px;left:calc(50% + 8px);font-size:10px;min-wi
 <div id="sentinel"></div>
 <footer id="foot"></footer>
 <button class="totop glass" id="totop" aria-label="回到顶部"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
-<nav class="dock glass" id="dock"></nav>
 <div class="toast glass" id="toast"></div>
 
 <script>
@@ -239,10 +242,15 @@ function leftText(end){
 
 // ---------- 描述里高亮关键词 ----------
 const GOOD_RE = /(極美品|超美品|美品|動作確認済み?|動作品|完動品?|整備済み?|オーバーホール済み?|OH済み?|分解清掃済み?|清掃済み?|光学(系)?(は)?(綺麗|きれい|キレイ|良好|クリア)|カビ(なし|無し|ありません)|クモリ(なし|無し|ありません)|曇り(なし|無し)|返品(保証|可|対応可))/g;
-const WARN_RE = /(小傷|小キズ|スレ|擦れ|使用感|塗装剥げ|打痕|凹み|チリ|ホコリ|埃|薄い?クモリ|現状(品|渡し)?|ノークレーム|ノーリターン|未確認|保証なし)/g;
-function hl(text){
-  return esc(text).replace(GOOD_RE,'<mark>$1</mark>').replace(WARN_RE,'<mark class="w">$1</mark>');
+const WARN_RE = /(動作確認(が)?(でき|出来)て(い)?ません|動作未確認|通電確認のみ|小傷|小キズ|スレ|擦れ|使用感|塗装剥げ|打痕|凹み|チリ|ホコリ|埃|薄い?クモリ|現状(品|渡し)?|ノークレーム|ノーリターン|未確認|保証なし)/g;
+const GOOD_ZH = /(極美品|超美品|美品|(?<!未|無法|沒有|不能|尚未|沒)(?:動作確認|確認動作|確認運作)|(?<!不|無法)(?:運作正常|正常運作|功能正常|完全正常)|已整備|整備完成|整備過|保養過|已保養|大修過|已大修|已清潔|清潔過|無黴|沒有黴|無發黴|無霉|沒有霉|無霧|沒有霧|無起霧|鏡片(很|非常)?(乾淨|清晰|清澈|良好|透亮)|光學(很|非常)?(乾淨|清晰|良好)|可退貨|退貨保證|保證退貨|有保固|保固)/g;
+const WARN_ZH = /((?:未|無法|沒有|不能|尚未|沒)(?:動作確認|確認動作|確認運作|確認)|只確認通電|小刮痕|刮痕|劃痕|細痕|擦傷|擦痕|磨損|磨痕|使用痕跡|使用感|掉漆|凹痕|凹陷|灰塵|微塵|現狀|不退貨|不接受退貨|恕不退|不退不換|未確認|無保證|不保證|不負責)/g;
+function hl(text, zh){
+  const t = esc(text);
+  if(zh) return t.replace(WARN_ZH,'\u0001$1\u0002').replace(GOOD_ZH,'<mark>$1</mark>').replace(/\u0001(.*?)\u0002/g,'<mark class="w">$1</mark>');
+  return t.replace(WARN_RE,'\u0001$1\u0002').replace(GOOD_RE,'<mark>$1</mark>').replace(/\u0001(.*?)\u0002/g,'<mark class="w">$1</mark>');
 }
+let showOrig = {};   // 每张卡片单独切换原文
 
 // ---------- 数据筛选 ----------
 function baseFilter(i){
@@ -250,7 +258,7 @@ function baseFilter(i){
   if(group!=="全部" && i.group!==group) return false;
   if(onlyBudget && !(i.budget && i.price<=i.budget)) return false;
   if(onlyChecked && i.checked===false) return false;
-  if(q){ const t=(i.name+" "+(i.desc||"")).toLowerCase(); if(!q.split(/\s+/).every(w=>t.includes(w))) return false; }
+  if(q){ const t=(i.name+" "+(i.desc||"")+" "+(i.desc_zh||"")).toLowerCase(); if(!q.split(/\s+/).every(w=>t.includes(w))) return false; }
   return true;
 }
 function poolFor(t){
@@ -302,8 +310,12 @@ function card(i){
   const st = stars[i.id], hd = hides[i.id], y = platOf(i)==="yahoo";
   const tname = (tmap[i.target]||{}).name || i.group || "";
   const isNew = i.first_seen && nowS()-i.first_seen < 86400 && i.active;
-  const desc = i.desc ? hl(i.desc.replace(/[ \t\u3000]+\n/g,"\n").replace(/\n{2,}/g,"\n").trim()) : (i.checked===false ? "还没读取描述，下次更新时会补上。" : "（卖家没有写描述）");
-  const long = i.desc && i.desc.replace(/\s+/g,"").length > 70;
+  const zh = i.desc_zh && !showOrig[i.id];
+  const raw = zh ? i.desc_zh : (i.desc||"");
+  const desc = raw ? hl(raw.replace(/[ \t\u3000]+\n/g,"\n").replace(/\n{2,}/g,"\n").trim(), zh) : (i.checked===false ? "还没读取描述，下次更新时会补上。" : "（卖家没有写描述）");
+  const long = raw && raw.replace(/\s+/g,"").length > 70;
+  const lang = i.desc_zh ? `<button class="lang" data-act="lang">${zh?'<b>中文</b> · 原文':'中文 · <b>原文</b>'}</button>`
+             : (i.desc ? `<span class="lang">原文（翻译稍后补上）</span>` : `<span></span>`);
   return `<div class="card ${i.active?'':'ended'}" data-id="${esc(i.id)}">
     <div class="row">
       <a class="thumb" href="${esc(i.url)}" target="_blank" rel="noopener" style="background-image:url('${esc(i.thumb||'')}')">
@@ -317,7 +329,7 @@ function card(i){
     </div>
     <div class="tags">${tags(i)}</div>
     <div class="desc ${i.desc?'':'none'}" data-act="open"><div class="dt">${desc}</div></div>
-    ${long?`<span class="more" data-act="open">展开全文</span>`:''}
+    ${(long||i.desc)?`<div class="dfoot">${lang}${long?'<span class="more" data-act="open">展开全文</span>':''}</div>`:''}
     <div class="acts">
       <button data-act="star" class="${st?'on':''}">${st?'★ 已收藏':'☆ 收藏'}</button>
       <button data-act="hide" class="${hd?'on':''}">${hd?'恢复':'偏高'}</button>
@@ -371,8 +383,8 @@ function renderChrome(){
   const cnt = {deal:poolFor("deal").filter(baseFilter).length, all:poolFor("all").filter(baseFilter).length,
                star:Object.keys(stars).length, hide:D.items.filter(i=>hides[i.id]).length};
   const T=[["deal","好货"],["all","全部"],["star","收藏"],["hide","隐藏"]];
-  document.getElementById("dock").innerHTML = T.map(([k,n])=>
-    `<button data-tab="${k}" class="${tab===k?'on':''}">${ICON[k]}${n}${cnt[k]?`<span class="b">${cnt[k]>999?'999+':cnt[k]}</span>`:''}</button>`).join("");
+  document.getElementById("tabs").innerHTML = T.map(([k,n])=>
+    `<button data-tab="${k}" class="${tab===k?'on':''}">${ICON[k]}${n}<span class="n">${cnt[k]>999?'999+':cnt[k]}</span></button>`).join("");
   const fx = D.fx && D.fx.updated ? `汇率更新于 ${D.fx.updated}，仅供参考。` : "";
   document.getElementById("foot").innerHTML = `收藏、隐藏和默认币种只保存在这台设备上。<br>建议在 Safari 里「添加到主屏幕」。${fx}`;
 }
@@ -405,7 +417,7 @@ async function copy(text){
 function updateCard(id){
   const el=document.querySelector(`.card[data-id="${CSS.escape(id)}"]`); const i=byId[id]||stars[id];
   if(el && i){ const open=el.classList.contains("open"); el.outerHTML=card(i);
-    const n=document.querySelector(`.card[data-id="${CSS.escape(id)}"]`); if(n){n.style.animation="none"; if(open)n.classList.add("open");} }
+    const n=document.querySelector(`.card[data-id="${CSS.escape(id)}"]`); if(n){n.style.animation="none"; if(open){n.classList.add("open"); const m=n.querySelector(".more"); if(m) m.textContent="收起";}} }
 }
 
 document.addEventListener("click", async e=>{
@@ -423,6 +435,7 @@ document.addEventListener("click", async e=>{
   const cardEl=b.closest(".card"); const id=cardEl&&cardEl.dataset.id; if(!id) return;
   const i=byId[id]||stars[id]; const act=b.dataset.act;
   if(act==="open"){cardEl.classList.toggle("open"); const m=cardEl.querySelector(".more"); if(m) m.textContent=cardEl.classList.contains("open")?"收起":"展开全文"; return}
+  if(act==="lang"){showOrig[id]=!showOrig[id]; updateCard(id); return}
   if(act==="copy"){toast(await copy(i.url)?"已复制链接":"复制失败，请长按「打开」复制");return}
   if(act==="star"){
     if(stars[id]) delete stars[id];

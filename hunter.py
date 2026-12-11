@@ -755,6 +755,48 @@ def purge_by_rules(targets, state, log):
         log(f"按新规则移除 {len(drop)} 件旧商品")
 
 
+def clean_desc(t):
+    t = re.sub(r"[ \t\u3000]+\n", "\n", t or "")
+    return re.sub(r"\n{2,}", "\n", t).strip()
+
+
+def translate_descs(settings, state, log):
+    """把商品描述翻译成繁体中文（结果存起来，每件只翻一次）。好货优先。"""
+    if not settings.get("translate", True):
+        return
+    tl = settings.get("translate_to", "zh-TW")
+    budget = settings.get("max_translations", 250)
+    todo = [r for r in state["items"].values()
+            if r.get("active") and r.get("desc") and not r.get("desc_zh")]
+    todo.sort(key=lambda r: (not r.get("deal"), -(r.get("first_seen") or 0)))
+    done = fails = 0
+    for rec in todo[:budget]:
+        src = clean_desc(rec["desc"])
+        if not src:
+            continue
+        url = ("https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl=auto&tl="
+               + urllib.parse.quote(tl) + "&q=" + urllib.parse.quote(src))
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                res = json.loads(r.read().decode("utf-8"))
+            zh = "".join(seg[0] for seg in res[0] if seg and seg[0])
+            if zh.strip():
+                rec["desc_zh"] = zh.strip()
+                done += 1
+                fails = 0
+        except Exception as e:  # noqa: BLE001
+            fails += 1
+            if fails == 1:
+                log(f"翻译失败：{type(e).__name__}: {str(e)[:80]}")
+            if fails >= 5:
+                log("连续翻译失败，本次先停止")
+                break
+        time.sleep(0.4)
+    left = len(todo) - done
+    log(f"翻译描述 {done} 件，还剩 {max(left, 0)} 件")
+
+
 def fetch_fx(settings, state, log):
     """抓取当天汇率（以日元为基准），失败就沿用上次的。"""
     curs = settings.get("currencies", ["JPY", "USD", "TWD", "CNY", "HKD", "AUD"])
@@ -791,7 +833,7 @@ def render(settings, targets, state):
                                               "condition", "url", "first_seen", "checked", "desc",
                                               "history", "active", "deal", "over_budget", "budget",
                                               "median", "discount", "kind", "buy_now", "bids", "end",
-                                              "low_start", "ended_reason")},
+                                              "low_start", "ended_reason", "desc_zh")},
                        platform=v.get("platform", "mercari")) for v in items],
         "fx": state.get("fx"),
         "currencies": settings.get("currencies", ["JPY", "USD", "TWD", "CNY", "HKD", "AUD"]),
@@ -825,6 +867,7 @@ def main():
     for e in errors:
         log("⚠ " + e)
     notify(settings, state, first_run, new_deals, price_drops, errors, ok_queries, log)
+    translate_descs(settings, state, log)
     save_state(state)
     render(settings, targets, state)
     log(f"完成：新好货 {len(new_deals)} 件，降价 {len(price_drops)} 件，成功检索 {ok_queries} 次")
