@@ -1,0 +1,105 @@
+# ===================== 镜头猎手 · 配置文件 =====================
+# 想改关键词、预算、排除词，只改这个文件就行（手机网页上点铅笔图标编辑）。
+# 价格单位：日元。
+
+settings:
+  page_title: 镜头猎手 · 徕卡巴纳克
+  deal_threshold: 0.15     # 没设预算的商品：比近期成交中位数低 15% 以上才算「捡漏」并推送
+  min_sold_samples: 5      # 成交样本少于 5 件时，不计算中位数
+  over_budget_show: 1.15   # 有预算的商品：超出预算 15% 以内也列出来（标「略超预算」，不推送）
+  max_detail_checks: 40    # 每次最多读取多少件新商品的详细描述（防止请求太多被拦）
+  push: true               # 是否用 Bark 推送
+
+# ---------- 问题词 ----------
+# 标题或描述里出现这些词就排除。
+# 程序会识别「カビなし」「クモリ・キズありません」这类否定说法，不会误杀；
+# 但「ほぼなし」「わずかに」这类含糊说法按「有问题」处理。
+defects:
+  common: [ジャンク, 難あり, 訳あり, わけあり, 動作未確認, 未確認, 部品取り, 部品どり, 不動, 故障,
+           要修理, 修理前提, レプリカ, コピー品, 偽物, ソ連, ソビエト, FED, Zorki, ゾルキー, フェド,
+           junk, replica, "for parts", "as is"]
+  lens:   [カビ, かび, クモリ, くもり, 曇り, 白濁, ヘイズ, バルサム, 分離, 剥離, 拭き傷, 拭きキズ, ふき傷,
+           前玉キズ, 前玉傷, 後玉キズ, 後玉傷, レンズキズ, レンズ傷, 絞り粘り, 油滲み, 油染み, 油にじみ,
+           油浮き, 固着, fungus, haze, hazy, separation, balsam, "cleaning mark"]
+  camera: [凹み, へこみ, 打痕, アタリ, 傷, キズ, ガリ, シャッター不良, シャッター不調, 幕穴, ピンホール,
+           幕ヨレ, 幕劣化, 速度不良, 粘り, 不調, 高速不良, 低速不良, ムラ, 距離計ズレ, 二重像ズレ,
+           巻き上げ不良, 巻上げ不良, 不良, dent, pinhole, scratch]
+  # 注意：相机没有把「貼り革剥がれ」（饰皮脱落）列为问题，按你的要求接受。
+
+# ---------- 检索目标 ----------
+# queries：在煤炉搜索的词（煤炉是模糊搜索，所以下面用 match 再精确过滤标题）
+# match：标题必须匹配的正则（会先把全角转半角、Ⅲ 转 III、统一小写）
+# exclude：标题出现就排除的正则
+# defects：用哪几组问题词
+# max_condition：煤炉成色上限 1全新 2近新 3无明显划痕污渍 4略有划痕污渍 5有划痕污渍 6状态差
+# budget：你的心理价（有预算的按预算判断，没有的按成交中位数判断）
+
+targets:
+  - id: iiig
+    name: Leica IIIg
+    group: 相机
+    queries: [ライカ IIIg, Leica IIIg, ライカ Ⅲg, ライカ 3g]
+    match: '(?<![a-z0-9])(iii|3)\s*-?\s*g(?![a-z0-9])'
+    exclude: '説明書|取説|マニュアル|ストラップ|ボディキャップ|部品|パーツ|(iii|3)\s*g\s*用|ケースのみ|元箱のみ'
+    defects: [common, camera]
+    max_condition: 3
+    price_min: 30000
+    budget: 108000
+
+  - id: iiif
+    name: Leica IIIf
+    group: 相机
+    queries: [ライカ IIIf, Leica IIIf, ライカ Ⅲf, ライカ 3f]
+    match: '(?<![a-z0-9])(iii|3)\s*-?\s*f(?![a-z0-9])'
+    exclude: '説明書|取説|マニュアル|ストラップ|ボディキャップ|部品|パーツ|(iii|3)\s*f\s*用|ケースのみ|元箱のみ'
+    defects: [common, camera]
+    max_condition: 3
+    price_min: 15000
+    budget: 48000
+
+  - id: lens
+    name: L39 镜头 ≤50mm
+    group: 镜头
+    queries: [ライカ L39 レンズ, Leica L39, ズマール, ズミター, エルマー L39, ズミクロン L39,
+              ズマロン L39, ヘクトール, クセノン ライカ, ズマリット L39, Elmar 5cm, Summaron 3.5cm]
+    # 必须是徕卡老镜头的名字
+    match: 'summar(?!on|it)|ズマール|summitar|ズミタ|hektor|ヘクトー|xenon|クセノン|summarit|ズマリット|elmar(?!it)|エルマー|summicron|ズミクロン|summaron|ズマロン'
+    # 除了只有螺口版本的老镜头（Summar/Summitar/Hektor/Xenon），其余必须标明 L39/螺口
+    mount_required: 'l\s*-?\s*39|ltm|m39|スクリュー|ねじ込み|ネジ込み|バルナック|lマウント|ライカl'
+    mount_free: 'summar(?!on|it)|ズマール|summitar|ズミタ|hektor|ヘクトー|xenon|クセノン'
+    max_focal: 50
+    exclude: '(用|のみ|専用).{0,4}(フード|キャップ|ケース|フィルター)|(フード|キャップ|フィルター)\s*(のみ|単品)|fison|soopd|iiooa|\bsl\b|-sl|asph|apo|説明書'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 5000
+
+  - id: finder
+    name: 外置取景器
+    group: 取景器
+    queries: [ライカ ファインダー, Leica ファインダー, VIOOH, SBOOI, SBLOO, ライカ 外付けファインダー]
+    match: 'ファインダー|finder|viooh|sbooi|sbloo|sbkoo'
+    exclude: 'visoflex|ビゾフレックス|evf|デジタル|ボディ|ルーペ|説明書'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 3000
+
+  - id: meter
+    name: 测光表
+    group: 测光表
+    queries: [ライカメーター, Leicameter, ライカ 露出計]
+    match: 'ライカメーター|leica\s*meter|leicameter|露出計|メーター'
+    exclude: 'デジタル|スマホ|説明書'
+    defects: [common]
+    max_condition: 4
+    price_min: 2000
+
+  - id: winder
+    name: 过片扳手 / Leicavit
+    group: 过片
+    queries: [ライカビット, Leicavit, SCNOO, バルナック 巻き上げ]
+    match: 'ライカビット|leicavit|scnoo|巻き上げ|巻上げ|レバー'
+    # 排除 M 机身用的 Leicavit-M
+    exclude: 'leicavit\s*-?\s*m|ライカビット\s*-?\s*m|(?<![a-z])m\s*用|(?<![a-z])m[2-7](?![0-9])|(?<![a-z])mp(?![a-z])|説明書'
+    defects: [common]
+    max_condition: 4
+    price_min: 3000
