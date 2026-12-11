@@ -26,6 +26,8 @@ TZ = timezone(timedelta(hours=8))
 NOW = time.time()
 DAY = 86400
 
+MAX_PHOTOS = 10          # 每件商品最多保存几张图
+
 CONDITION_CN = {1: "全新未使用", 2: "近乎未使用", 3: "无明显划痕污渍",
                 4: "略有划痕污渍", 5: "有划痕污渍", 6: "整体状态差"}
 
@@ -182,7 +184,7 @@ class Mercari:
         if it is None:
             return None
         return {"description": it.description or "", "status": it.status or "",
-                "price": it.price, "photos": (it.photos or [])[:4]}
+                "price": it.price, "photos": (it.photos or [])[:MAX_PHOTOS]}
 
     async def product(self, product_id):
         """煤炉商店（Mercari Shops）商品的描述。"""
@@ -190,7 +192,9 @@ class Mercari:
         p = await self.m.product(product_id)
         if p is None:
             return None
-        return {"description": (p.product_detail.description if p.product_detail else "") or ""}
+        pd = p.product_detail
+        return {"description": (pd.description if pd else "") or "",
+                "photos": list((pd.photos if pd else None) or [])[:MAX_PHOTOS]}
 
 
 # ---------------------------------------------------------------- 雅虎日拍访问
@@ -277,7 +281,8 @@ class Yahoo:
         desc = strip_html(it.get("descriptionHtml") or "\n".join(it.get("description") or []))
         return {"description": desc, "status": it.get("status") or "",
                 "price": it.get("taxinPrice") or it.get("price"), "bids": it.get("bids"),
-                "end": iso_ts(it.get("endTime"))}
+                "end": iso_ts(it.get("endTime")),
+                "photos": [x.get("image") for x in (it.get("img") or []) if x.get("image")][:MAX_PHOTOS]}
 
 
 # ---------------------------------------------------------------- 主流程
@@ -345,12 +350,13 @@ async def run(merc, settings, targets, state, log):
                 # 新商品：读取详细描述，检查霉/雾/划痕/快门等问题
                 checked = False
                 desc = ""
+                photos = []
                 if r["shop"] and shop_budget > 0:
                     shop_budget -= 1
                     try:
                         d = await merc.product(iid)
                         if d is not None:
-                            desc, checked = d["description"], True
+                            desc, checked, photos = d["description"], True, d["photos"]
                     except Exception as e:  # noqa: BLE001
                         errors.append(f"读取商店商品 {iid} 失败：{type(e).__name__}")
                     if checked:
@@ -369,7 +375,7 @@ async def run(merc, settings, targets, state, log):
                         continue
                     if d is None:
                         continue
-                    desc, checked = d["description"], True
+                    desc, checked, photos = d["description"], True, d["photos"]
                     bad = find_defects(desc, tg.defect_words)
                     if bad:
                         rejected[rkey] = {"reason": "描述提到：" + "、".join(bad), "name": r["name"][:60], "ts": NOW}
@@ -379,7 +385,7 @@ async def run(merc, settings, targets, state, log):
                     "price": r["price"], "thumb": r["thumb"], "shop": r["shop"],
                     "condition": r["condition"], "url": item_url(iid, r["shop"]),
                     "first_seen": NOW, "listed": r["created"], "checked": checked,
-                    "desc": desc[:600], "history": [[NOW, r["price"]]],
+                    "desc": desc[:600], "history": [[NOW, r["price"]]], "photos": photos,
                 }
                 items[iid] = rec
                 is_new = True
@@ -422,27 +428,41 @@ async def run(merc, settings, targets, state, log):
                 except Exception:  # noqa: BLE001
                     pass
 
-    # 补读以前没读过描述的商店商品
+    # 补读以前没读过描述 / 没存图片的商品（好货优先）
     tmap = {t.id: t for t in targets}
-    # 好货优先补读
+    photo_budget = settings.get("max_photo_checks", 120)
     for key, rec in sorted(items.items(), key=lambda kv: not kv[1].get("deal")):
-        if shop_budget <= 0:
-            break
-        if not (rec.get("shop") and rec.get("active") and not rec.get("checked")
-                and rec.get("platform", "mercari") == "mercari" and rec.get("target") in tmap):
+        if not (rec.get("active") and rec.get("platform", "mercari") == "mercari" and rec.get("target") in tmap):
             continue
-        shop_budget -= 1
-        try:
-            d = await merc.product(rec["id"])
-        except Exception:  # noqa: BLE001
-            continue
-        if d is None:
-            continue
-        rec["desc"], rec["checked"] = d["description"][:600], True
-        bad = find_defects(d["description"][:2000], tmap[rec["target"]].defect_words)
-        if bad:
-            rejected[f"{rec['target']}:{key}"] = {"reason": "描述提到：" + "、".join(bad), "name": rec["name"][:60], "ts": NOW}
-            del items[key]
+        if rec.get("shop"):
+            if (rec.get("checked") and rec.get("photos")) or shop_budget <= 0:
+                continue
+            shop_budget -= 1
+            try:
+                d = await merc.product(rec["id"])
+            except Exception:  # noqa: BLE001
+                continue
+            if d is None:
+                continue
+            rec["photos"] = d["photos"] or rec.get("photos") or []
+            if not rec.get("checked"):
+                rec["desc"], rec["checked"] = d["description"][:600], True
+                bad = find_defects(d["description"][:2000], tmap[rec["target"]].defect_words)
+                if bad:
+                    rejected[f"{rec['target']}:{key}"] = {"reason": "描述提到：" + "、".join(bad), "name": rec["name"][:60], "ts": NOW}
+                    del items[key]
+        else:
+            if rec.get("photos") or photo_budget <= 0:
+                continue
+            photo_budget -= 1
+            try:
+                d = await merc.detail(rec["id"])
+            except Exception:  # noqa: BLE001
+                continue
+            if d is None or "on_sale" not in (d["status"] or "").lower():
+                rec["active"], rec["ended"] = False, NOW
+                continue
+            rec["photos"] = d["photos"] or []
 
     # 雅虎日拍
     ctx = {"errors": errors, "new_deals": new_deals, "price_drops": price_drops, "ok_queries": ok_queries}
@@ -561,7 +581,7 @@ async def run_yahoo(yh, settings, targets, state, log, ctx):
                     "price": r["price"], "thumb": r["thumb"], "shop": r["store"],
                     "condition": r["condition"], "url": f"{Yahoo.BASE}/jp/auction/{aid}",
                     "first_seen": NOW, "listed": r["created"], "checked": True,
-                    "desc": desc[:600], "history": [[NOW, r["price"]]],
+                    "desc": desc[:600], "history": [[NOW, r["price"]]], "photos": d.get("photos") or [],
                 }
                 items[key] = rec
                 is_new = True
@@ -609,6 +629,22 @@ async def run_yahoo(yh, settings, targets, state, log, ctx):
                     rec["active"], rec["ended"], rec["ended_reason"] = False, NOW, "价格已超出预算"
                     continue
                 judge(rec, tg, rec.get("median"), deal_threshold)
+
+    # 补存以前没存图片的雅虎商品（好货优先）
+    photo_budget = settings.get("max_photo_checks_yahoo", 80)
+    for rec in sorted(items.values(), key=lambda r: not r.get("deal")):
+        if photo_budget <= 0:
+            break
+        if rec.get("platform") != "yahoo" or not rec.get("active") or rec.get("photos"):
+            continue
+        photo_budget -= 1
+        try:
+            d = await yh.detail(rec["id"][2:])
+        except Exception:  # noqa: BLE001
+            continue
+        if d is None:
+            continue
+        rec["photos"] = d.get("photos") or []
 
     if ctx["ok_queries"] > ok_before:
         state["yahoo_runs"] = state.get("yahoo_runs", 0) + 1
@@ -833,7 +869,7 @@ def render(settings, targets, state):
                                               "condition", "url", "first_seen", "checked", "desc",
                                               "history", "active", "deal", "over_budget", "budget",
                                               "median", "discount", "kind", "buy_now", "bids", "end",
-                                              "low_start", "ended_reason", "desc_zh")},
+                                              "low_start", "ended_reason", "desc_zh", "photos")},
                        platform=v.get("platform", "mercari")) for v in items],
         "fx": state.get("fx"),
         "currencies": settings.get("currencies", ["JPY", "USD", "TWD", "CNY", "HKD", "AUD"]),

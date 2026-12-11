@@ -121,6 +121,46 @@ main{padding:4px 12px}
 .new{position:absolute;right:6px;top:6px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;
   background:var(--accent);color:#1d1408}
 .info{min-width:0;flex:1}
+/* 大图画廊 */
+.gal{position:relative;margin:10px 10px 0;border-radius:18px;overflow:hidden;background:var(--chip);aspect-ratio:4/3;
+  box-shadow:inset 0 0 0 1px var(--stroke)}
+.gtrack{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always;
+  cursor:zoom-in;background:var(--chip);transition:opacity .3s}
+.gal .plat{left:10px;top:10px;font-size:11.5px;padding:3px 9px}
+.gal .new{right:10px;top:10px;font-size:11.5px;padding:3px 9px}
+.gcount{position:absolute;right:10px;bottom:10px;font-size:11.5px;font-weight:650;padding:3px 9px;border-radius:99px;
+  color:#fff;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-variant-numeric:tabular-nums}
+.gdots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.gdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:all .2s}
+.gdots i.on{background:#fff;width:14px;border-radius:3px}
+.nophoto{display:flex;align-items:center;justify-content:center;height:100%;color:var(--faint);font-size:13px}
+.head{padding:10px 14px 6px}
+.head .name{font-size:15px}
+.thumb{cursor:zoom-in}
+.thumb .gc{position:absolute;right:6px;bottom:6px;font-size:10px;font-weight:650;padding:1px 6px;border-radius:99px;color:#fff;background:rgba(0,0,0,.45)}
+/* 全屏看图 */
+.lb{position:fixed;inset:0;z-index:80;background:#050403;display:none;flex-direction:column}
+.lb.show{display:flex}
+.lbtrack{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lbtrack::-webkit-scrollbar{display:none}
+.lbtrack.lock{overflow-x:hidden}
+.lbs{flex:none;width:100vw;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lbs img{max-width:100%;max-height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:default}
+.lbs.z{display:block;overflow:auto}
+.lbs.z img{max-width:none;max-height:none;width:230%}
+.lbbar{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);display:flex;align-items:center;gap:8px;
+  padding:6px 6px 6px 14px;border-radius:22px;color:#f4efe7}
+.lbbar .t{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbbar .c{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;opacity:.85}
+.lbbar a,.lbbar button{border:0;font:inherit;font-size:13px;font-weight:650;padding:7px 12px;border-radius:16px;
+  background:rgba(255,255,255,.14);color:#f4efe7;text-decoration:none}
+.lbhint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 16px);text-align:center;font-size:12px;color:rgba(255,255,255,.55);pointer-events:none}
+.lbthumbs{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 38px);display:flex;gap:6px;justify-content:center;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+.lbthumbs img{width:42px;height:42px;object-fit:cover;border-radius:9px;opacity:.5;border:1.5px solid transparent;flex:none}
+.lbthumbs img.on{opacity:1;border-color:#fff}
 .name{font-size:14px;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta{font-size:11.5px;color:var(--faint);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .price{font-size:22px;font-weight:750;margin-top:4px;letter-spacing:.2px;font-variant-numeric:tabular-nums;line-height:1.2}
@@ -209,6 +249,12 @@ footer{text-align:center;font-size:11px;color:var(--faint);padding:20px 24px 8px
 <button class="totop glass" id="totop" aria-label="回到顶部"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
 <div class="toast glass" id="toast"></div>
 <div class="mask" id="mask"></div>
+<div class="lb" id="lb">
+  <div class="lbtrack" id="lbtrack"></div>
+  <div class="lbbar glass"><span class="c" id="lbc"></span><span class="t" id="lbt"></span><a id="lbopen" target="_blank" rel="noopener">商品页</a><button id="lbclose" aria-label="关闭">✕</button></div>
+  <div class="lbthumbs" id="lbthumbs"></div>
+  <div class="lbhint">左右滑动切换 · 双击放大，可拖动查看细节</div>
+</div>
 <div class="sheet glass" id="sheet"></div>
 
 <script>
@@ -227,6 +273,7 @@ const REASONS = [["high","💴","价格偏高","比我愿意出的价高"],["bro
 const RNAME = Object.fromEntries(REASONS.map(r=>[r[0],r[2]]));
 for(const k in hides){ if(typeof hides[k]!=="object") hides[k]={r:"high",t:hides[k]}; }
 let hideReason = "all";
+let view = lsGet("lh_view","big");
 
 const byId = Object.fromEntries(D.items.map(i=>[i.id,i]));
 const tmap = Object.fromEntries(D.targets.map(t=>[t.id,t]));
@@ -327,6 +374,10 @@ function tags(i){
   if(!i.active) t.push(['bad', i._gone ? '已移出清单' : (i.ended_reason || (i.platform==="yahoo"?'已结束':'已售出/下架'))]);
   return t.map(([c,s])=>`<span class="tag ${c}">${esc(s)}</span>`).join("");
 }
+function picsOf(i){
+  const p = (i.photos||[]).filter(Boolean);
+  return p.length ? p : (i.thumb ? [i.thumb] : []);
+}
 function card(i){
   const h=i.history||[]; const first=h.length?h[0][1]:i.price;
   const drop = first && i.price < first && i.kind!=="auction" ? `<s>${money(first)}</s>` : "";
@@ -341,17 +392,24 @@ function card(i){
   const long = raw && raw.replace(/\s+/g,"").length > 70;
   const lang = i.desc_zh ? `<button class="lang" data-act="lang">${zh?'<b>中文</b> · 原文':'中文 · <b>原文</b>'}</button>`
              : (i.desc ? `<span class="lang">原文（翻译稍后补上）</span>` : `<span></span>`);
-  return `<div class="card ${i.active?'':'ended'}" data-id="${esc(i.id)}">
-    <div class="row">
-      <a class="thumb" href="${esc(i.url)}" target="_blank" rel="noopener" style="background-image:url('${esc(i.thumb||'')}')">
-        <span class="plat ${y?'y':'m'}">${y?'雅虎':'煤炉'}</span>${isNew?'<span class="new">新</span>':''}
-      </a>
-      <div class="info">
-        <div class="name">${esc(i.name)}</div>
-        <div class="meta">${esc(tname)}${i.first_seen?' · '+ago(i.first_seen)+'发现':''}</div>
-        <div class="price">${lbl}${money(i.price)}${drop}${alt}</div>
-      </div>
+  const pics = picsOf(i);
+  const badges = `<span class="plat ${y?'y':'m'}">${y?'雅虎':'煤炉'}</span>${isNew?'<span class="new">新</span>':''}`;
+  const info = `<div class="name">${esc(i.name)}</div>
+        <div class="meta">${esc(tname)}${i.first_seen?' · '+ago(i.first_seen)+'发现':''}${pics.length>1&&view!=='big'?' · '+pics.length+' 张图':''}</div>
+        <div class="price">${lbl}${money(i.price)}${drop}${alt}</div>`;
+  const top = view==="big" ? `
+    <div class="gal">
+      ${pics.length ? `<div class="gtrack">${pics.map((u,k)=>`<img src="${esc(u)}" ${k?'loading="lazy"':''} decoding="async" referrerpolicy="no-referrer" data-act="zoom" data-k="${k}" alt="" onerror="this.style.opacity=0">`).join("")}</div>`
+                    : `<div class="nophoto">暂无图片</div>`}
+      ${badges}
+      ${pics.length>1?`<span class="gcount">1/${pics.length}</span><div class="gdots">${pics.slice(0,10).map((_,k)=>`<i class="${k?'':'on'}"></i>`).join("")}</div>`:''}
     </div>
+    <div class="head">${info}</div>` : `
+    <div class="row">
+      <div class="thumb" data-act="zoom" data-k="0" style="background-image:url('${esc(pics[0]||i.thumb||'')}')">${badges}${pics.length>1?`<span class="gc">${pics.length}</span>`:''}</div>
+      <div class="info">${info}</div>
+    </div>`;
+  return `<div class="card ${i.active?'':'ended'}" data-id="${esc(i.id)}">${top}
     <div class="tags">${tags(i)}</div>
     <div class="desc ${i.desc?'':'none'}" data-act="open"><div class="dt">${desc}</div></div>
     ${(long||i.desc)?`<div class="dfoot">${lang}${long?'<span class="more" data-act="open">展开全文</span>':''}</div>`:''}
@@ -396,6 +454,7 @@ function renderChrome(){
       return `<button data-hr="${k}" class="${hideReason===k?'on':''}">${n} ${c}</button>`;}).join("") :
     `<button data-tog="budget" class="${onlyBudget?'on':''}">只看预算内</button>`+
     `<button data-tog="checked" class="${onlyChecked?'on':''}">只看已查描述</button>`+
+    `<button data-tog="view" class="${view==='big'?'on':''}">${view==='big'?'大图':'紧凑'}视图</button>`+
     (cur!==defCur?`<button data-tog="setdef">把${CUR_NAME[cur]||cur}设为默认</button>`:"");
 
   const md = (m,n) => `${m?money(Math.round(m)):'样本不足'}<span style="opacity:.55"> · ${n||0}</span>`;
@@ -459,19 +518,22 @@ document.addEventListener("click", async e=>{
   if(b.dataset.tog){
     if(b.dataset.tog==="budget") onlyBudget=!onlyBudget;
     if(b.dataset.tog==="checked") onlyChecked=!onlyChecked;
+    if(b.dataset.tog==="view"){ view = view==="big"?"compact":"big"; lsSet("lh_view",view); }
     if(b.dataset.tog==="setdef"){defCur=cur;lsSet("lh_cur_default",cur);toast("默认币种已设为"+(CUR_NAME[cur]||cur));}
     render(); return;
   }
   const cardEl=b.closest(".card"); const id=cardEl&&cardEl.dataset.id; if(!id) return;
   const i=byId[id]||stars[id]; const act=b.dataset.act;
   if(act==="open"){cardEl.classList.toggle("open"); const m=cardEl.querySelector(".more"); if(m) m.textContent=cardEl.classList.contains("open")?"收起":"展开全文"; return}
+  if(act==="zoom"){ openLB(i, +(b.dataset.k||0)); return }
   if(act==="lang"){showOrig[id]=!showOrig[id]; updateCard(id); return}
   if(act==="copy"){toast(await copy(i.url)?"已复制链接":"复制失败，请长按「打开」复制");return}
   if(act==="star"){
     if(stars[id]) delete stars[id];
     else stars[id]={id:i.id,name:i.name,price:i.price,thumb:i.thumb,url:i.url,group:i.group,target:i.target,
       condition:i.condition,shop:i.shop,budget:i.budget,discount:i.discount,checked:i.checked,desc:i.desc,history:i.history,
-      platform:i.platform,kind:i.kind,buy_now:i.buy_now,bids:i.bids,end:i.end,low_start:i.low_start,first_seen:i.first_seen};
+      platform:i.platform,kind:i.kind,buy_now:i.buy_now,bids:i.bids,end:i.end,low_start:i.low_start,first_seen:i.first_seen,
+      photos:i.photos,desc_zh:i.desc_zh};
     save("lh_star",stars); toast(stars[id]?"已收藏":"已取消收藏");
     if(tab==="star") render(); else { updateCard(id); renderChrome(); } return;
   }
@@ -481,6 +543,62 @@ document.addEventListener("click", async e=>{
     openSheet(id); return;
   }
 });
+// ---------- 卡片画廊：滑动时更新页码 ----------
+document.addEventListener("scroll", e=>{
+  const t=e.target; if(!t.classList || !t.classList.contains("gtrack")) return;
+  const k=Math.round(t.scrollLeft/t.clientWidth), n=t.children.length, g=t.parentNode;
+  const c=g.querySelector(".gcount"); if(c) c.textContent=`${k+1}/${n}`;
+  g.querySelectorAll(".gdots i").forEach((d,j)=>d.classList.toggle("on",j===k));
+}, true);
+
+// ---------- 全屏看图 ----------
+const lb=document.getElementById("lb"), lbt=document.getElementById("lbtrack"), lbth=document.getElementById("lbthumbs");
+let lbN=0;
+function openLB(i, k){
+  const pics=picsOf(i); if(!pics.length) return;
+  lbN=pics.length;
+  lbt.innerHTML = pics.map(u=>`<div class="lbs"><img src="${esc(u)}" referrerpolicy="no-referrer" alt=""></div>`).join("");
+  lbth.innerHTML = pics.length>1 ? pics.map((u,j)=>`<img src="${esc(u)}" referrerpolicy="no-referrer" data-j="${j}" alt="">`).join("") : "";
+  document.getElementById("lbt").textContent = i.name;
+  document.getElementById("lbopen").href = i.url;
+  lb.classList.add("show"); document.body.style.overflow="hidden";
+  requestAnimationFrame(()=>{ lbt.scrollLeft = k*lbt.clientWidth; lbSync(); });
+}
+function closeLB(){ lb.classList.remove("show"); document.body.style.overflow=""; lbt.innerHTML=""; lbt.classList.remove("lock"); }
+function lbIdx(){ return Math.round(lbt.scrollLeft/Math.max(1,lbt.clientWidth)); }
+function lbSync(){
+  const k=lbIdx(); document.getElementById("lbc").textContent = `${k+1}/${lbN}`;
+  lbth.querySelectorAll("img").forEach((m,j)=>m.classList.toggle("on",j===k));
+  const on=lbth.querySelector("img.on"); if(on) on.scrollIntoView({inline:"center",block:"nearest"});
+}
+lbt.addEventListener("scroll", ()=>{ clearTimeout(lbSync._t); lbSync._t=setTimeout(lbSync,60); }, {passive:true});
+lbth.addEventListener("click", e=>{ const j=e.target.dataset && e.target.dataset.j; if(j==null) return;
+  unzoom(); lbt.scrollTo({left:+j*lbt.clientWidth, behavior:"smooth"}); });
+document.getElementById("lbclose").addEventListener("click", closeLB);
+addEventListener("keydown", e=>{ if(!lb.classList.contains("show")) return;
+  if(e.key==="Escape") closeLB();
+  if(e.key==="ArrowRight") lbt.scrollBy({left:lbt.clientWidth,behavior:"smooth"});
+  if(e.key==="ArrowLeft") lbt.scrollBy({left:-lbt.clientWidth,behavior:"smooth"}); });
+function unzoom(){ lbt.querySelectorAll(".lbs.z").forEach(x=>x.classList.remove("z")); lbt.classList.remove("lock"); }
+function toggleZoom(slide, cx, cy){
+  if(slide.classList.contains("z")){ unzoom(); return; }
+  const img=slide.querySelector("img"), r=img.getBoundingClientRect();
+  const fx=Math.min(1,Math.max(0,(cx-r.left)/r.width)), fy=Math.min(1,Math.max(0,(cy-r.top)/r.height));
+  slide.classList.add("z"); lbt.classList.add("lock");
+  requestAnimationFrame(()=>{ slide.scrollLeft = img.offsetWidth*fx - slide.clientWidth/2;
+                              slide.scrollTop  = img.offsetHeight*fy - slide.clientHeight/2; });
+}
+// 双击 / 双指轻点放大（iOS 上自己判断双击）
+let lastTap=0;
+lbt.addEventListener("touchend", e=>{
+  const s=e.target.closest(".lbs"); if(!s || e.changedTouches.length!==1) return;
+  const t=Date.now(), p=e.changedTouches[0];
+  if(t-lastTap<300){ e.preventDefault(); toggleZoom(s,p.clientX,p.clientY); lastTap=0; } else lastTap=t;
+});
+lbt.addEventListener("dblclick", e=>{ const s=e.target.closest(".lbs"); if(s) toggleZoom(s,e.clientX,e.clientY); });
+// 点图片外的黑色区域关闭
+lbt.addEventListener("click", e=>{ if(e.target.classList.contains("lbs") && !e.target.classList.contains("z")) closeLB(); });
+
 // ---------- 「不要」面板 ----------
 let sheetId = null;
 function openSheet(id){
