@@ -87,7 +87,7 @@ targets:
     queries: [ライカ ファインダー, Leica ファインダー, VIOOH, SBOOI, SBLOO, ライカ 外付けファインダー]
     # 型号代码要求前后不是英文字母/数字，避免 wolfsblood、lifesblood 之类误中
     match: 'ファインダー|finder|(?<![a-z0-9])(viooh|sbooi|sbloo|sbkoo|sgvoo|sgood|tooug|vidom)(?![a-z0-9])'
-    exclude: 'visoflex|ビゾフレックス|evf|デジタル|ボディ|ルーペ|説明書|レンジファインダー|フィルムカメラ|nicca|ニッカ'
+    exclude: 'visoflex|ビゾフレックス|evf|デジタル|ボディ|ルーペ|説明書|レンジファインダー|フィルムカメラ|nicca|ニッカ|ライカ\s*x|leica\s*x|リコー|ricoh|パーツ'
     require: 'ライカ(?!ー)|leica|leitz|ライツ|バルナック|viooh|sbooi|sbloo|sbkoo|sgvoo|sgood|tooug|vidom|ビドム'
     defects: [common, lens]
     max_condition: 4
@@ -98,7 +98,7 @@ targets:
     group: 测光表
     queries: [ライカメーター, Leicameter, ライカ 露出計]
     match: 'ライカメーター|leica\s*meter|leicameter|露出計|メーター'
-    exclude: 'デジタル|スマホ|説明書|バイク|カーボン|スポーツカー'
+    exclude: 'デジタル|スマホ|説明書|バイク|カーボン|スポーツカー|巻尺|測量|器械|ハイトメーター|レーザー|距離計'
     require: 'ライカ(?!ー)|leica|leitz|ライツ|バルナック'
     defects: [common]
     max_condition: 4
