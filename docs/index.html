@@ -216,6 +216,52 @@ footer{text-align:center;font-size:11px;color:var(--faint);padding:20px 24px 8px
 .sheet button small{margin-left:auto;font-size:11.5px;color:var(--faint);font-weight:400}
 .sheet button.cancel{justify-content:center;color:var(--accent);font-weight:700;margin-top:10px}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
+/* 物流 */
+body.trk .tools,body.trk .chips,body.trk .toggles,body.trk #market,body.trk #count,body.trk .r1{display:none}
+body.trk .tabs{margin-top:0;padding-top:0;border-top:0}
+.tabs button{font-size:12.5px;gap:3px}
+.tabs button svg{width:15px;height:15px}
+.trkbar{display:flex;justify-content:space-between;align-items:center;padding:14px 6px 2px;font-size:12px;color:var(--faint)}
+.trkbar button{border:0;background:var(--chip);color:var(--mute);font:inherit;font-size:12px;padding:5px 11px;border-radius:99px}
+.lock{padding:22px 18px;text-align:center}
+.lock .ic{font-size:34px}
+.lock h3{margin:8px 0 4px;font-size:17px}
+.lock p{margin:0 0 14px;font-size:13px;color:var(--mute);line-height:1.6}
+.lock input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:16px;border:1px solid var(--stroke);
+  background:var(--glass2);color:var(--ink);outline:none;text-align:center}
+.lock button{margin-top:10px;width:100%;border:0;font:inherit;font-size:15px;font-weight:700;padding:12px;border-radius:16px;
+  background:var(--ink);color:var(--bg)}
+.lock .bad{color:var(--bad);font-size:12.5px;margin-top:8px;min-height:18px}
+.pcard{padding:14px 14px 10px}
+.phead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pname{font-size:16px;font-weight:700}
+.pnum{font-size:12px;color:var(--faint);margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.pstat{flex:none;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--chip);color:var(--mute)}
+.pstat.go{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent)}
+.pstat.done{background:color-mix(in srgb,var(--good) 20%,transparent);color:var(--good)}
+.pstat.warn{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.steps{display:flex;margin:16px 0 6px;position:relative}
+.steps div{flex:1;text-align:center;font-size:10.5px;color:var(--faint);position:relative;padding-top:16px}
+.steps div::before{content:"";position:absolute;top:3px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;
+  background:var(--chip);box-shadow:0 0 0 2px var(--stroke);z-index:1}
+.steps div::after{content:"";position:absolute;top:7px;left:-50%;width:100%;height:2px;background:var(--stroke)}
+.steps div:first-child::after{display:none}
+.steps div.on{color:var(--ink);font-weight:600}
+.steps div.on::before{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.steps div.on::after{background:var(--accent)}
+.steps div.now::before{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 10%,transparent)}}
+.tl{margin-top:10px;border-top:1px solid var(--stroke);padding-top:6px}
+.ev{display:grid;grid-template-columns:78px 1fr;gap:2px 10px;padding:7px 0;font-size:12.5px;border-bottom:1px dashed var(--stroke)}
+.ev:last-child{border-bottom:0}
+.ev .t{color:var(--faint);font-variant-numeric:tabular-nums;font-size:11.5px;line-height:1.5}
+.ev .s{font-weight:600}
+.ev .s small{font-weight:400;color:var(--faint);margin-left:4px;font-size:11px}
+.ev .o{grid-column:2;color:var(--mute);font-size:11.5px}
+.ev.first .s{color:var(--accent)}
+.tl.fold .ev:nth-child(n+4){display:none}
+.tlmore{display:block;margin:4px 0 2px;font-size:12px;color:var(--accent);text-align:right;border:0;background:none;width:100%;padding:2px 0}
+.pcard .acts{padding:8px 0 0}
 </style>
 </head>
 <body>
@@ -280,7 +326,8 @@ const tmap = Object.fromEntries(D.targets.map(t=>[t.id,t]));
 const platOf = i => i.platform==="yahoo" ? "yahoo" : "mercari";
 let tab = lsGet("lh_tab","deal"), group = "全部", q = "", sort = lsGet("lh_sort","new");
 let plat = lsGet("lh_plat2","all"), onlyBudget = false, onlyChecked = false;
-if(!["deal","all","star","hide"].includes(tab)) tab="deal";
+if(location.hash==="#track") tab="track";
+if(!["deal","all","star","hide","track"].includes(tab)) tab="deal";
 
 // ---------- 币种 ----------
 const RATES = (D.fx && D.fx.rates) || {JPY:1};
@@ -427,7 +474,8 @@ const ICON = {
   deal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.4 5.6 6 .6-4.6 4 1.4 5.9L12 16l-5.2 3.1 1.4-5.9-4.6-4 6-.6z"/></svg>',
   all:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
   star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
-  hide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12s3.5-6 9-6c1.6 0 3 .5 4.2 1.2M21 12s-3.5 6-9 6c-1.6 0-3-.5-4.2-1.2"/><path d="M4 4l16 16"/></svg>'};
+  hide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12s3.5-6 9-6c1.6 0 3 .5 4.2 1.2M21 12s-3.5 6-9 6c-1.6 0-3-.5-4.2-1.2"/><path d="M4 4l16 16"/></svg>',
+  track:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>'};
 let shown = 0, current = [];
 const PAGE = 24;
 
@@ -468,16 +516,19 @@ function renderChrome(){
   mk.open = wasOpen;
 
   const cnt = {deal:poolFor("deal").filter(baseFilter).length, all:poolFor("all").filter(baseFilter).length,
-               star:Object.keys(stars).length, hide:D.items.filter(i=>hides[i.id]).length};
-  const T=[["deal","好货"],["all","全部"],["star","收藏"],["hide","隐藏"]];
+               star:Object.keys(stars).length, hide:D.items.filter(i=>hides[i.id]).length,
+               track: TRK.data ? TRK.data.parcels.filter(p=>p.stage<5).length : ""};
+  const T=[["deal","好货"],["all","全部"],["star","收藏"],["hide","隐藏"],["track","物流"]];
   document.getElementById("tabs").innerHTML = T.map(([k,n])=>
-    `<button data-tab="${k}" class="${tab===k?'on':''}">${ICON[k]}${n}<span class="n">${cnt[k]>999?'999+':cnt[k]}</span></button>`).join("");
+    `<button data-tab="${k}" class="${tab===k?'on':''}">${ICON[k]}${n}<span class="n">${cnt[k]===""?"":(cnt[k]>999?'999+':cnt[k])}</span></button>`).join("");
   const fx = D.fx && D.fx.updated ? `汇率更新于 ${D.fx.updated}，仅供参考。` : "";
   document.getElementById("foot").innerHTML = `收藏、隐藏和默认币种只保存在这台设备上。<br>建议在 Safari 里「添加到主屏幕」。${fx}`;
 }
 
 function renderList(reset=true){
   const list = document.getElementById("list");
+  document.body.classList.toggle("trk", tab==="track");
+  if(tab==="track"){ if(reset){ current=[]; shown=0; renderTrack(); } return; }
   if(reset){
     current = sorted(poolFor(tab).filter(baseFilter)); shown = 0; list.innerHTML = "";
     const tip = {deal:"暂时没有符合条件的好货，新的出现会推送给你。",all:"没有符合条件的在售商品。",
@@ -543,6 +594,71 @@ document.addEventListener("click", async e=>{
     openSheet(id); return;
   }
 });
+// ---------- 物流（加密数据，输入密码后在本机解密） ----------
+const TRK = {blob:null, data:null, err:"", loaded:false, folded:{}};
+const STAGES = ["已收寄","已离开日本","到达目的地","清关","派送中","已签收"];
+async function trkLoad(){
+  if(TRK.loaded) return; TRK.loaded = true;
+  try{ const r = await fetch("track.enc.json?t="+Date.now(), {cache:"no-store"}); if(r.ok) TRK.blob = await r.json(); }catch(e){}
+  const pw = lsGet("lh_trkpw",""); if(TRK.blob && pw) await trkUnlock(pw, true);
+}
+async function trkUnlock(pw, silent){
+  try{
+    const b64 = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0)), c = crypto.subtle;
+    const base = await c.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+    const key = await c.deriveKey({name:"PBKDF2", salt:b64(TRK.blob.salt), iterations:TRK.blob.iter, hash:"SHA-256"},
+                                  base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    const pt = await c.decrypt({name:"AES-GCM", iv:b64(TRK.blob.iv)}, key, b64(TRK.blob.ct));
+    TRK.data = JSON.parse(new TextDecoder().decode(pt)); TRK.err = ""; lsSet("lh_trkpw", pw); return true;
+  }catch(e){ TRK.data = null; if(!silent) TRK.err = "密码不对，再试一次"; return false; }
+}
+function shortTime(t){ const m = /(\d{2})\/(\d{2})\/(\d{4}) (\d{2}:\d{2})/.exec(t||""); return m ? `${m[1]}/${m[2]}<br>${m[4]}` : esc(t); }
+function pcard(p){
+  const ev = (p.events||[]).slice().reverse(), last = ev[0];
+  const done = p.stage>=5, st = p.stage;
+  const warn = last && /投递未成功|保管|退回|海关处理中/.test(last.cn||"");
+  const badge = !p.found && !ev.length ? `<span class="pstat">暂未查到</span>`
+    : `<span class="pstat ${done?'done':(warn?'warn':'go')}">${esc(last?last.cn:"—")}</span>`;
+  const folded = TRK.folded[p.num] !== false;
+  const jp = "https://trackings.post.japanpost.jp/services/srv/search/direct?searchKind=S002&locale=ja&reqCodeNo1="+encodeURIComponent(p.num);
+  return `<div class="card pcard">
+    <div class="phead"><div><div class="pname">${esc(p.note||p.masked)}</div>
+      <div class="pnum">${esc(p.num)}${p.kind?' · '+esc(p.kind):''}</div></div>${badge}</div>
+    ${ev.length ? `<div class="steps">${STAGES.map((n,k)=>`<div class="${k<=st?'on':''} ${k===st&&!done?'now':''}">${n}</div>`).join("")}</div>` : ""}
+    ${ev.length ? `<div class="tl ${folded?'fold':''}">${ev.map((e,k)=>`<div class="ev ${k?'':'first'}"><div class="t">${shortTime(e.time)}</div>
+        <div class="s">${esc(e.cn)}${e.cn!==e.status?`<small>${esc(e.status)}</small>`:''}</div>
+        ${(e.office||e.region||e.detail)?`<div class="o">${esc([e.office,e.region,e.detail].filter(Boolean).join(" · "))}</div>`:''}</div>`).join("")}</div>
+        ${ev.length>3?`<button class="tlmore" data-tl="${esc(p.num)}">${folded?'展开全部 '+ev.length+' 条':'收起'}</button>`:''}`
+      : `<p style="margin:12px 0 4px;font-size:13px;color:var(--mute)">日本邮政还没有这个单号的记录。刚寄出的包裹通常要等几个小时到一两天才会出现。</p>`}
+    ${p.error?`<p style="margin:6px 0 0;font-size:12px;color:var(--warn)">上次查询失败，下次会自动重试。</p>`:''}
+    <div class="acts"><button data-num="${esc(p.num)}">复制单号</button><a class="go" href="${esc(jp)}" target="_blank" rel="noopener">日本邮政官网 ›</a></div>
+  </div>`;
+}
+async function renderTrack(){
+  const list = document.getElementById("list");
+  if(!TRK.loaded){ list.innerHTML = `<div class="empty">正在读取物流数据…</div>`; await trkLoad(); renderChrome(); }
+  if(tab!=="track") return;
+  if(!TRK.blob){ list.innerHTML = `<div class="card lock"><div class="ic">📦</div><h3>还没有物流数据</h3>
+      <p>在 GitHub 仓库的 Secrets 里设置好 TRACKING（单号）和 TRACK_PASSWORD（密码）后，<br>每小时会自动查询一次，这里就会出现。</p></div>`; return; }
+  if(!TRK.data){ list.innerHTML = `<div class="card lock glass"><div class="ic">🔒</div><h3>物流信息已加密</h3>
+      <p>输入你在 TRACK_PASSWORD 里设置的密码。<br>只需输入一次，这台设备会记住。</p>
+      <input id="trkpw" type="password" placeholder="密码" autocomplete="current-password">
+      <button data-trk="unlock">解锁</button><div class="bad">${esc(TRK.err)}</div></div>`;
+    const inp=document.getElementById("trkpw"); inp.addEventListener("keydown",e=>{if(e.key==="Enter")doUnlock();}); return; }
+  const ps = TRK.data.parcels.slice().sort((a,b)=>(a.stage>=5)-(b.stage>=5) || (b.updated||0)-(a.updated||0));
+  list.innerHTML = `<div class="trkbar"><span>物流更新于 ${esc(TRK.data.updated)} · 每小时查询一次</span><button data-trk="lock">锁定</button></div>`+
+    (ps.length ? ps.map(pcard).join("") : `<div class="empty">没有正在跟踪的包裹。</div>`);
+}
+async function doUnlock(){ const v=(document.getElementById("trkpw")||{}).value||""; if(!v) return;
+  await trkUnlock(v,false); renderChrome(); renderTrack(); }
+document.addEventListener("click", async e=>{
+  const t=e.target.closest("[data-trk],[data-tl],[data-num]"); if(!t) return;
+  if(t.dataset.trk==="unlock") doUnlock();
+  if(t.dataset.trk==="lock"){ try{localStorage.removeItem("lh_trkpw")}catch(_){}; TRK.data=null; renderChrome(); renderTrack(); }
+  if(t.dataset.tl){ TRK.folded[t.dataset.tl] = !(TRK.folded[t.dataset.tl] !== false) ? true : false; renderTrack(); }
+  if(t.dataset.num){ toast(await copy(t.dataset.num)?"单号已复制":"复制失败"); }
+});
+
 // ---------- 卡片画廊：滑动时更新页码 ----------
 document.addEventListener("scroll", e=>{
   const t=e.target; if(!t.classList || !t.classList.contains("gtrack")) return;
