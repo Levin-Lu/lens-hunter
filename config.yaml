@@ -267,17 +267,6 @@ targets:
     max_condition: 4
     price_min: 7000
 
-  - id: kodak_v570
-    name: 柯达 V570
-    group: 数码卡片
-    queries: [KODAK V570, コダック V570]
-    match: 'v\s*-?\s*570'
-    require: 'kodak|コダック'
-    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示'
-    defects: [common, lens, digital]
-    max_condition: 4
-    price_min: 4000
-
   - id: contax_tvsd
     name: Contax TVS Digital
     group: 数码卡片
@@ -341,27 +330,6 @@ targets:
     require: 'rollei|ローライ'
     exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示'
     defects: [common, lens, film]
-    max_condition: 4
-    price_min: 15000
-
-  - id: nikon_fm2
-    name: 尼康 FM2
-    group: 胶片相机
-    queries: [Nikon FM2, ニコン FM2]
-    match: 'fm\s*-?\s*2(?![0-9])'
-    require: 'nikon|ニコン|尼康'
-    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示'
-    defects: [common, film]
-    max_condition: 4
-    price_min: 12000
-
-  - id: nikon_f2
-    name: 尼康 F2
-    group: 胶片相机
-    queries: [Nikon F2, ニコン F2, ニコン F2 フォトミック]
-    match: '(nikon|ニコン|尼康)\s*f\s*-?\s*2(?![0-9.a-z])|f2\s*(フォトミック|photomic|アイレベル|eye\s*level)'
-    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示|f\s*2\.|mm\s*f\s*/?\s*2(?![0-9])'
-    defects: [common, film]
     max_condition: 4
     price_min: 15000
 
