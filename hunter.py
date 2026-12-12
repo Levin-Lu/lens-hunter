@@ -663,16 +663,17 @@ def page_url():
     return ""
 
 
-def bark(title, body, log):
+def bark(title, body, log, link=None, group="镜头猎手"):
     key = os.environ.get("BARK_KEY", "").strip()
     if not key:
         log("未设置 BARK_KEY，跳过推送")
         return
     q = urllib.parse.quote
     url = f"https://api.day.app/{q(key, safe='')}/{q(title, safe='')}/{q(body, safe='')}"
-    params = {"group": "镜头猎手"}
-    if page_url():
-        params["url"] = page_url()
+    params = {"group": group}
+    link = link or page_url()
+    if link:
+        params["url"] = link
     url += "?" + urllib.parse.urlencode(params)
     try:
         with urllib.request.urlopen(url, timeout=15) as resp:
@@ -681,7 +682,7 @@ def bark(title, body, log):
         log(f"Bark 推送失败：{e}")
 
 
-def pushplus(title, body, log):
+def pushplus(title, body, log, link=None):
     """推送到微信（PushPlus 推送加公众号）。"""
     token = os.environ.get("PUSHPLUS_TOKEN", "").strip()
     if not token:
@@ -689,8 +690,9 @@ def pushplus(title, body, log):
         return
     import html
     content = "<br>".join(html.escape(line) for line in body.split("\n"))
-    if page_url():
-        content += f'<br><br><a href="{page_url()}">打开清单 ›</a>'
+    link = link or page_url()
+    if link:
+        content += f'<br><br><a href="{link}">打开网页 ›</a>'
     payload = json.dumps({"token": token, "title": title, "content": content,
                           "template": "html"}).encode("utf-8")
     req = urllib.request.Request("https://www.pushplus.plus/send", data=payload,

@@ -1,0 +1,50 @@
+name: 物流跟踪
+
+on:
+  schedule:
+    - cron: "41 * * * *"     # 每小时查询一次
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: track
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: pip install pyyaml cryptography
+
+      - name: 查询物流
+        env:
+          TRACKING: ${{ secrets.TRACKING }}
+          TRACK_PASSWORD: ${{ secrets.TRACK_PASSWORD }}
+          BARK_KEY: ${{ secrets.BARK_KEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: python track.py
+
+      - name: 保存结果
+        if: always()
+        run: |
+          git config user.name "lens-hunter-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/track.enc.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "更新物流 $(date -u '+%F %H:%M')"
+          for i in 1 2 3; do
+            git push && break
+            git fetch origin main
+            git rebase -X theirs origin/main || { git rebase --abort; break; }
+            sleep 3
+          done
