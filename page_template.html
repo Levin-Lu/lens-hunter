@@ -339,7 +339,7 @@ let hideReason = "all";
 let view = lsGet("lh_view","big");
 // 检索目标开关：服务器上关掉的 + 本机临时隐藏的
 const serverOff = new Set(D.targets.filter(t=>t.off).map(t=>t.id));
-let toff = (()=>{ try{ const v=JSON.parse(localStorage.getItem("lh_toff")||"null"); if(Array.isArray(v)) return new Set(v); }catch(e){} return new Set(serverOff); })();
+let toff = (()=>{ try{ const v=JSON.parse(localStorage.getItem("lh_toff")||"null"); if(Array.isArray(v)) return new Set(v.filter(x=>D.targets.some(t=>t.id===x))); }catch(e){} return new Set(serverOff); })();
 const sameSet = (a,b) => a.size===b.size && [...a].every(x=>b.has(x));
 const liveTargets = () => D.targets.filter(t=>!toff.has(t.id));
 
@@ -524,7 +524,7 @@ function renderChrome(){
     [["all","全部原因"],...REASONS.map(r=>[r[0],r[2]])].map(([k,n])=>{
       const c = k==="all" ? Object.keys(hides).length : Object.values(hides).filter(h=>h.r===k).length;
       return `<button data-hr="${k}" class="${hideReason===k?'on':''}">${n} ${c}</button>`;}).join("") :
-    `<button data-tog="targets" class="${sameSet(toff,serverOff)?'':'pend'}">检索目标 ${D.targets.length-toff.size}/${D.targets.length}${sameSet(toff,serverOff)?'':' · 未同步'}</button>`+
+    `<button data-tog="targets" class="${toff.size?'pend':''}">检索目标 ${D.targets.length-toff.size}/${D.targets.length}${toff.size?' · 已隐藏 '+toff.size:''}</button>`+
     `<button data-tog="budget" class="${onlyBudget?'on':''}">只看预算内</button>`+
     `<button data-tog="checked" class="${onlyChecked?'on':''}">只看已查描述</button>`+
     `<button data-tog="view" class="${view==='big'?'on':''}">${view==='big'?'大图':'紧凑'}视图</button>`+
@@ -751,15 +751,15 @@ function repoPath(){
 function openTargets(){
   tdraft = new Set(toff);
   const cnt = {}; D.items.forEach(i=>{ if(i.active) cnt[i.target]=(cnt[i.target]||0)+1; });
-  let html = `<h3>选择要检索的目标</h3><div class="tsl">`, lastG = null;
+  let html = `<h3>取消勾选不需要的目标</h3><div class="tsl">`, lastG = null;
   for(const t of D.targets){
     if(t.group!==lastG){ const many = D.targets.filter(x=>x.group===t.group).length>1;
       html += `<div class="tsg">${esc(t.group)}${many?`<span data-tsx="grp" data-g="${esc(t.group)}">全选 / 全不选</span>`:''}</div>`; lastG=t.group; }
     html += `<label class="tsr ${tdraft.has(t.id)?'offr':''}"><input type="checkbox" data-tid="${esc(t.id)}" ${tdraft.has(t.id)?'':'checked'}><span class="bx"></span>
-      <span class="nm2">${esc(t.name)}</span><small>${t.off?'服务器已关 · ':''}${cnt[t.id]||0} 件</small></label>`;
+      <span class="nm2">${esc(t.name)}</span><small>${cnt[t.id]||0} 件</small></label>`;
   }
-  html += `</div><div class="tsbtns"><button data-tsx="local">仅本机隐藏</button><button class="pri" data-tsx="save">保存到服务器</button></div>
-    <div class="tsnote">「仅本机隐藏」只是不显示；「保存到服务器」会打开 GitHub 页面，点 Submit 提交后，后台约一分钟内停止检索和推送没勾选的目标（以后想加回来，勾上再保存一次即可）。</div>`;
+  html += `</div><div class="tsbtns"><button data-tsx="local">仅本机隐藏</button><button class="pri" data-tsx="save">删除未勾选的</button></div>
+    <div class="tsnote">「删除未勾选的」会打开已经填好的 GitHub 页面，你只需点「Submit new issue」确认。约一分钟后这些目标会从配置里删除，不再检索和推送。以后想加回来，告诉 Claude 即可。</div>`;
   const sh = document.getElementById("sheet"); sh.innerHTML = html; sh.classList.add("tsheet");
   document.getElementById("mask").classList.add("show"); sh.classList.add("show");
 }
@@ -779,10 +779,12 @@ document.addEventListener("click", e=>{
   }
   toff = new Set(tdraft); lsSet("lh_toff", JSON.stringify([...toff]));
   if(b.dataset.tsx==="save"){
-    const rp = repoPath(), off = [...toff];
+    const rp = repoPath(), del = [...toff];
     const names = D.targets.filter(t=>toff.has(t.id)).map(t=>t.name);
-    const body = `👉 直接点下方「Submit new issue」提交即可，机器人会在一分钟内更新检索目标并自动关闭这个 issue。\n\nOFF: ${off.join(",")}\n\n（关闭：${names.join("、")||"无，全部恢复"}）`;
-    if(rp) window.open(`https://github.com/${rp}/issues/new?title=${encodeURIComponent("检索目标设置")}&body=${encodeURIComponent(body)}`, "_blank");
+    if(!del.length){ toast("没有要删除的目标"); tdraft=null; closeSheet(); render(); return; }
+    if(del.length>=D.targets.length){ toast("至少要保留一个检索目标"); return; }
+    const body = `👉 确认无误后点下方「Submit new issue」即可，机器人会在一分钟内删除这些检索目标并自动关闭这个 issue。\n\n要删除：${names.join("、")}\n\nDELETE: ${del.join(",")}`;
+    if(rp) window.open(`https://github.com/${rp}/issues/new?title=${encodeURIComponent("检索目标设置：删除 "+del.length+" 个")}&body=${encodeURIComponent(body)}`, "_blank");
     else toast("找不到仓库地址，请在 GitHub 网页上打开");
   } else toast("已在本机隐藏 "+toff.size+" 个目标");
   tdraft = null; closeSheet(); render();
