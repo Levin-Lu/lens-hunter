@@ -215,6 +215,23 @@ footer{text-align:center;font-size:11px;color:var(--faint);padding:20px 24px 8px
 .sheet button .e{font-size:18px;width:24px;text-align:center}
 .sheet button small{margin-left:auto;font-size:11.5px;color:var(--faint);font-weight:400}
 .sheet button.cancel{justify-content:center;color:var(--accent);font-weight:700;margin-top:10px}
+.sheet.tsheet{max-height:82vh;display:flex;flex-direction:column;padding-bottom:12px}
+.tsl{overflow-y:auto;margin:4px -2px 0;padding:0 2px;-webkit-overflow-scrolling:touch}
+.tsg{display:flex;justify-content:space-between;align-items:center;margin:12px 6px 4px;font-size:12px;color:var(--faint);font-weight:600}
+.tsg span{border:0;background:none;color:var(--accent);font-size:12px;font-weight:600;cursor:pointer}
+.tsr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--glass2);margin-top:5px;font-size:14px;cursor:pointer}
+.tsr input{display:none}
+.tsr .bx{flex:none;width:20px;height:20px;border-radius:7px;border:1.5px solid var(--faint);display:flex;align-items:center;justify-content:center;transition:all .15s}
+.tsr input:checked+.bx{background:var(--accent);border-color:var(--accent)}
+.tsr input:checked+.bx::after{content:"";width:5px;height:10px;border:solid #1d1408;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tsr .nm2{flex:1;min-width:0}
+.tsr small{color:var(--faint);font-size:11.5px;font-variant-numeric:tabular-nums}
+.tsr.offr{opacity:.55}
+.tsbtns{display:flex;gap:8px;margin-top:10px}
+.tsbtns button{flex:1;justify-content:center;margin:0;font-size:14px;font-weight:700;text-align:center}
+.tsbtns button.pri{background:var(--ink);color:var(--bg)}
+.tsnote{font-size:11.5px;color:var(--faint);margin:8px 6px 0;line-height:1.55;text-align:center}
+.toggles .pend{border-color:var(--warn);color:var(--warn)}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
 /* 物流 */
 body.trk .tools,body.trk .chips,body.trk .toggles,body.trk #market,body.trk #count,body.trk .r1{display:none}
@@ -320,6 +337,11 @@ const RNAME = Object.fromEntries(REASONS.map(r=>[r[0],r[2]]));
 for(const k in hides){ if(typeof hides[k]!=="object") hides[k]={r:"high",t:hides[k]}; }
 let hideReason = "all";
 let view = lsGet("lh_view","big");
+// 检索目标开关：服务器上关掉的 + 本机临时隐藏的
+const serverOff = new Set(D.targets.filter(t=>t.off).map(t=>t.id));
+let toff = (()=>{ try{ const v=JSON.parse(localStorage.getItem("lh_toff")||"null"); if(Array.isArray(v)) return new Set(v); }catch(e){} return new Set(serverOff); })();
+const sameSet = (a,b) => a.size===b.size && [...a].every(x=>b.has(x));
+const liveTargets = () => D.targets.filter(t=>!toff.has(t.id));
 
 const byId = Object.fromEntries(D.items.map(i=>[i.id,i]));
 const tmap = Object.fromEntries(D.targets.map(t=>[t.id,t]));
@@ -372,6 +394,7 @@ let showOrig = {};   // 每张卡片单独切换原文
 
 // ---------- 数据筛选 ----------
 function baseFilter(i){
+  if(toff.has(i.target)) return false;
   if(plat!=="all" && platOf(i)!==plat) return false;
   if(group!=="全部" && i.group!==group) return false;
   if(onlyBudget && !(i.budget && i.price<=i.budget)) return false;
@@ -493,13 +516,15 @@ function renderChrome(){
   document.getElementById("cur").innerHTML = CURS.length>1 ?
     `<select id="cursel" aria-label="币种">${CURS.map(c=>`<option value="${c}" ${c===cur?'selected':''}>${CUR_NAME[c]||c}${c===defCur?' ·默认':''}</option>`).join("")}</select>` : "";
 
-  const groups=["全部",...new Set(D.targets.map(t=>t.group))];
+  const groups=["全部",...new Set(liveTargets().map(t=>t.group))];
+  if(!groups.includes(group)) group="全部";
   document.getElementById("chips").innerHTML = groups.map(g=>
     `<button data-group="${esc(g)}" class="${group===g?'on':''}">${esc(g)}</button>`).join("");
   document.getElementById("toggles").innerHTML = tab==="hide" ?
     [["all","全部原因"],...REASONS.map(r=>[r[0],r[2]])].map(([k,n])=>{
       const c = k==="all" ? Object.keys(hides).length : Object.values(hides).filter(h=>h.r===k).length;
       return `<button data-hr="${k}" class="${hideReason===k?'on':''}">${n} ${c}</button>`;}).join("") :
+    `<button data-tog="targets" class="${sameSet(toff,serverOff)?'':'pend'}">检索目标 ${D.targets.length-toff.size}/${D.targets.length}${sameSet(toff,serverOff)?'':' · 未同步'}</button>`+
     `<button data-tog="budget" class="${onlyBudget?'on':''}">只看预算内</button>`+
     `<button data-tog="checked" class="${onlyChecked?'on':''}">只看已查描述</button>`+
     `<button data-tog="view" class="${view==='big'?'on':''}">${view==='big'?'大图':'紧凑'}视图</button>`+
@@ -507,7 +532,7 @@ function renderChrome(){
 
   const md = (m,n) => `${m?money(Math.round(m)):'样本不足'}<span style="opacity:.55"> · ${n||0}</span>`;
   let lastG = null, rows = "";
-  for(const t of D.targets){
+  for(const t of liveTargets()){
     if(t.group!==lastG){ rows += `<tr><td class="g" colspan="3">${esc(t.group)}</td></tr>`; lastG=t.group; }
     rows += `<tr><td>${esc(t.name)}</td><td>${t.budget?money(t.budget):'—'}</td><td>${md(t.median,t.n)}<br>${md(t.y_median,t.y_n)}</td></tr>`;
   }
@@ -570,6 +595,7 @@ document.addEventListener("click", async e=>{
     if(b.dataset.tog==="budget") onlyBudget=!onlyBudget;
     if(b.dataset.tog==="checked") onlyChecked=!onlyChecked;
     if(b.dataset.tog==="view"){ view = view==="big"?"compact":"big"; lsSet("lh_view",view); }
+    if(b.dataset.tog==="targets"){ openTargets(); return; }
     if(b.dataset.tog==="setdef"){defCur=cur;lsSet("lh_cur_default",cur);toast("默认币种已设为"+(CUR_NAME[cur]||cur));}
     render(); return;
   }
@@ -715,16 +741,63 @@ lbt.addEventListener("dblclick", e=>{ const s=e.target.closest(".lbs"); if(s) to
 // 点图片外的黑色区域关闭
 lbt.addEventListener("click", e=>{ if(e.target.classList.contains("lbs") && !e.target.classList.contains("z")) closeLB(); });
 
+// ---------- 「检索目标」面板 ----------
+let tdraft = null;
+function repoPath(){
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/), seg = location.pathname.split("/").filter(Boolean)[0];
+  if(m && seg) return m[1]+"/"+seg;
+  return D.repo || "";
+}
+function openTargets(){
+  tdraft = new Set(toff);
+  const cnt = {}; D.items.forEach(i=>{ if(i.active) cnt[i.target]=(cnt[i.target]||0)+1; });
+  let html = `<h3>选择要检索的目标</h3><div class="tsl">`, lastG = null;
+  for(const t of D.targets){
+    if(t.group!==lastG){ const many = D.targets.filter(x=>x.group===t.group).length>1;
+      html += `<div class="tsg">${esc(t.group)}${many?`<span data-tsx="grp" data-g="${esc(t.group)}">全选 / 全不选</span>`:''}</div>`; lastG=t.group; }
+    html += `<label class="tsr ${tdraft.has(t.id)?'offr':''}"><input type="checkbox" data-tid="${esc(t.id)}" ${tdraft.has(t.id)?'':'checked'}><span class="bx"></span>
+      <span class="nm2">${esc(t.name)}</span><small>${t.off?'服务器已关 · ':''}${cnt[t.id]||0} 件</small></label>`;
+  }
+  html += `</div><div class="tsbtns"><button data-tsx="local">仅本机隐藏</button><button class="pri" data-tsx="save">保存到服务器</button></div>
+    <div class="tsnote">「仅本机隐藏」只是不显示；「保存到服务器」会打开 GitHub 页面，点 Submit 提交后，后台约一分钟内停止检索和推送没勾选的目标（以后想加回来，勾上再保存一次即可）。</div>`;
+  const sh = document.getElementById("sheet"); sh.innerHTML = html; sh.classList.add("tsheet");
+  document.getElementById("mask").classList.add("show"); sh.classList.add("show");
+}
+document.addEventListener("change", e=>{
+  const id = e.target.dataset && e.target.dataset.tid; if(!id || !tdraft) return;
+  if(e.target.checked) tdraft.delete(id); else tdraft.add(id);
+  e.target.closest(".tsr").classList.toggle("offr", !e.target.checked);
+});
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-tsx]"); if(!b || !tdraft) return;
+  if(b.dataset.tsx==="grp"){
+    const ids = D.targets.filter(t=>t.group===b.dataset.g).map(t=>t.id);
+    const allOn = ids.every(x=>!tdraft.has(x));
+    ids.forEach(x=> allOn ? tdraft.add(x) : tdraft.delete(x));
+    document.querySelectorAll("#sheet [data-tid]").forEach(c=>{ if(ids.includes(c.dataset.tid)){ c.checked=!tdraft.has(c.dataset.tid); c.closest(".tsr").classList.toggle("offr",!c.checked);} });
+    return;
+  }
+  toff = new Set(tdraft); lsSet("lh_toff", JSON.stringify([...toff]));
+  if(b.dataset.tsx==="save"){
+    const rp = repoPath(), off = [...toff];
+    const names = D.targets.filter(t=>toff.has(t.id)).map(t=>t.name);
+    const body = `👉 直接点下方「Submit new issue」提交即可，机器人会在一分钟内更新检索目标并自动关闭这个 issue。\n\nOFF: ${off.join(",")}\n\n（关闭：${names.join("、")||"无，全部恢复"}）`;
+    if(rp) window.open(`https://github.com/${rp}/issues/new?title=${encodeURIComponent("检索目标设置")}&body=${encodeURIComponent(body)}`, "_blank");
+    else toast("找不到仓库地址，请在 GitHub 网页上打开");
+  } else toast("已在本机隐藏 "+toff.size+" 个目标");
+  tdraft = null; closeSheet(); render();
+});
+
 // ---------- 「不要」面板 ----------
 let sheetId = null;
 function openSheet(id){
-  const i = byId[id]||stars[id]; sheetId = id;
+  const i = byId[id]||stars[id]; sheetId = id; document.getElementById("sheet").classList.remove("tsheet");
   document.getElementById("sheet").innerHTML = `<h3>不想再看到这件？选个原因</h3><div class="nm">${esc(i?i.name:"")}</div>`+
     REASONS.map(([k,e,n,d])=>`<button data-reason="${k}"><span class="e">${e}</span>${n}<small>${d}</small></button>`).join("")+
     `<button class="cancel" data-reason="cancel">取消</button>`;
   document.getElementById("mask").classList.add("show"); document.getElementById("sheet").classList.add("show");
 }
-function closeSheet(){ sheetId=null; document.getElementById("mask").classList.remove("show"); document.getElementById("sheet").classList.remove("show"); }
+function closeSheet(){ sheetId=null; tdraft=null; document.getElementById("mask").classList.remove("show"); const sh=document.getElementById("sheet"); sh.classList.remove("show"); setTimeout(()=>{ if(!sh.classList.contains("show")) sh.classList.remove("tsheet"); },350); }
 document.getElementById("mask").addEventListener("click", closeSheet);
 function fadeOut(el){ if(el){el.style.transition="opacity .2s,transform .2s";el.style.opacity="0";el.style.transform="scale(.97)";} setTimeout(render,200); }
 function doHide(id, r){

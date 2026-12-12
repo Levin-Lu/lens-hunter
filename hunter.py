@@ -20,6 +20,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 STATE_PATH = ROOT / "data" / "state.json"
+OFF_PATH = ROOT / "data" / "targets_off.json"     # 网页上关掉的检索目标
 PAGE_PATH = ROOT / "docs" / "index.html"
 TEMPLATE_PATH = ROOT / "page_template.html"
 TZ = timezone(timedelta(hours=8))
@@ -86,7 +87,7 @@ def item_url(item_id, shop):
 # ---------------------------------------------------------------- 筛选
 
 class Target:
-    def __init__(self, cfg, defect_groups):
+    def __init__(self, cfg, defect_groups, max_price=None):
         self.cfg = cfg
         self.id = cfg["id"]
         self.name = cfg["name"]
@@ -101,9 +102,10 @@ class Target:
         self.max_condition = cfg.get("max_condition", 6)
         self.price_min = cfg.get("price_min", 0)
         self.budget = cfg.get("budget")
+        self.max_price = max_price        # 全局总价上限
         self.defect_words = [w for g in cfg.get("defects", []) for w in defect_groups.get(g, [])]
 
-    def title_reject(self, title, price, condition_id, low_price_ok=False):
+    def title_reject(self, title, price, condition_id, low_price_ok=False, ignore_cap=False):
         """标题层面的筛选。返回 None 表示通过，否则返回排除原因。
         low_price_ok：雅虎低价起拍的拍卖，当前价低于 price_min 也先放行（另行排除配件）。"""
         t = norm(title)
@@ -120,6 +122,8 @@ class Target:
                 return f"焦段 {int(max(fl))}mm"
         if price is None or (price < self.price_min and not low_price_ok):
             return "价格过低（多为配件/说明书）"
+        if self.max_price and price > self.max_price and not ignore_cap:
+            return "超出总价上限"
         if condition_id and condition_id > self.max_condition:
             return f"成色：{CONDITION_CN.get(condition_id, condition_id)}"
         bad = find_defects(title, self.defect_words)
@@ -131,7 +135,23 @@ class Target:
 def load_config():
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
     groups = cfg.get("defects", {})
-    return cfg.get("settings", {}), [Target(t, groups) for t in cfg["targets"]]
+    settings = cfg.get("settings", {})
+    return settings, [Target(t, groups, settings.get("max_price")) for t in cfg["targets"]]
+
+
+def load_off():
+    """网页「检索目标」里关掉的目标 id。"""
+    try:
+        return set(json.loads(OFF_PATH.read_text(encoding="utf-8")).get("off", []))
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def cap(price_max, settings):
+    """搜索时的价格上限：预算上浮范围和全局总价上限，取较小的。"""
+    m = settings.get("max_price")
+    vals = [v for v in (price_max, m) if v]
+    return min(vals) if vals else None
 
 
 def load_state():
@@ -306,7 +326,7 @@ async def run(merc, settings, targets, state, log):
             for q in tg.queries[:3]:
                 try:
                     for r in await merc.search(q, sold=True, price_min=tg.price_min):
-                        if r["id"] in seen or tg.title_reject(r["name"], r["price"], None):
+                        if r["id"] in seen or tg.title_reject(r["name"], r["price"], None, ignore_cap=True):
                             continue
                         seen.add(r["id"])
                         prices.append(r["price"])
@@ -320,7 +340,7 @@ async def run(merc, settings, targets, state, log):
         median = med.get("value")
 
         # 2) 在售商品
-        price_max = int(tg.budget * over_show) if tg.budget else None
+        price_max = cap(int(tg.budget * over_show) if tg.budget else None, settings)
         found, target_ok = {}, True
         for q in tg.queries:
             try:
@@ -425,6 +445,11 @@ async def run(merc, settings, targets, state, log):
                         rec["ended"] = NOW
                     else:
                         rec["last_seen"] = NOW
+                        if d.get("price") and d["price"] != rec["price"]:
+                            rec["history"].append([NOW, d["price"]])
+                            rec["price"] = d["price"]
+                        if tg.max_price and rec["price"] > tg.max_price:
+                            rec["active"], rec["ended"], rec["ended_reason"] = False, NOW, "超出总价上限"
                 except Exception:  # noqa: BLE001
                     pass
 
@@ -516,7 +541,7 @@ async def run_yahoo(yh, settings, targets, state, log, ctx):
             for q in tg.queries[:3]:
                 try:
                     for r in await yh.search(q, closed=True, price_min=tg.price_min):
-                        if r["id"] in seen or tg.title_reject(r["name"], r["price"], None):
+                        if r["id"] in seen or tg.title_reject(r["name"], r["price"], None, ignore_cap=True):
                             continue
                         seen.add(r["id"])
                         prices.append(r["price"])
@@ -530,7 +555,7 @@ async def run_yahoo(yh, settings, targets, state, log, ctx):
         median = med.get("value")
 
         # 2) 在售（拍卖 + 一口价）。拍卖按当前价筛，所以低价起拍的也会被找到
-        price_max = int(tg.budget * over_show) if tg.budget else None
+        price_max = cap(int(tg.budget * over_show) if tg.budget else None, settings)
         found, target_ok = {}, True
         for q in tg.queries:
             try:
@@ -625,7 +650,7 @@ async def run_yahoo(yh, settings, targets, state, log, ctx):
                     rec["history"].append([NOW, d["price"]])
                     rec["price"] = d["price"]
                 rec["bids"], rec["end"] = d.get("bids", rec.get("bids")), d.get("end") or rec.get("end")
-                if tg.budget and rec["price"] > tg.budget * over_show:
+                if (tg.budget and rec["price"] > tg.budget * over_show) or (tg.max_price and rec["price"] > tg.max_price):
                     rec["active"], rec["ended"], rec["ended_reason"] = False, NOW, "价格已超出预算"
                     continue
                 judge(rec, tg, rec.get("median"), deal_threshold)
@@ -854,7 +879,7 @@ def fetch_fx(settings, state, log):
         log(f"汇率获取失败，沿用上次：{e}")
 
 
-def render(settings, targets, state):
+def render(settings, targets, state, off=frozenset()):
     from datetime import datetime as _dt
     items = [v for v in state["items"].values()]
     items.sort(key=lambda v: v.get("first_seen", 0), reverse=True)
@@ -862,7 +887,7 @@ def render(settings, targets, state):
         "title": settings.get("page_title", "镜头猎手"),
         "updated": _dt.fromtimestamp(state.get("last_run", {}).get("ts", NOW), TZ).strftime("%m-%d %H:%M"),
         "errors": state.get("last_run", {}).get("errors", []),
-        "targets": [{"id": t.id, "name": t.name, "group": t.group, "budget": t.budget,
+        "targets": [{"id": t.id, "name": t.name, "group": t.group, "budget": t.budget, "off": t.id in off,
                      "median": (state["medians"].get(t.id) or {}).get("value"),
                      "n": (state["medians"].get(t.id) or {}).get("n", 0),
                      "y_median": (state["medians"].get("y:" + t.id) or {}).get("value"),
@@ -876,6 +901,7 @@ def render(settings, targets, state):
         "fx": state.get("fx"),
         "currencies": settings.get("currencies", ["JPY", "USD", "TWD", "CNY", "HKD", "AUD"]),
         "default_currency": settings.get("default_currency", "JPY"),
+        "repo": os.environ.get("GITHUB_REPOSITORY") or settings.get("repo", ""),
         "conditions": CONDITION_CN,
         "rejected": len(state["rejected"]),
     }
@@ -889,7 +915,11 @@ def main():
     def log(msg):
         print(msg, flush=True)
 
-    settings, targets = load_config()
+    settings, all_targets = load_config()
+    off = load_off()
+    targets = [t for t in all_targets if t.id not in off]
+    if off:
+        log(f"网页上关掉了 {len(off)} 个检索目标，本次跳过")
     state = load_state()
     # 配置改过（比如放宽了规则），就清空排除缓存和成交中位数，按新规则重新判断
     import hashlib
@@ -913,7 +943,7 @@ def main():
     notify(settings, state, first_run, new_deals, price_drops, errors, ok_queries, log)
     translate_descs(settings, state, log)
     save_state(state)
-    render(settings, targets, state)
+    render(settings, all_targets, state, off)
     log(f"完成：新好货 {len(new_deals)} 件，降价 {len(price_drops)} 件，成功检索 {ok_queries} 次")
     if ok_queries == 0:
         sys.exit(1)
