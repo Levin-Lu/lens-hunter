@@ -168,39 +168,6 @@ targets:
     max_condition: 4
     price_min: 3000
 
-  - id: ricoh_grd
-    name: 理光 GR Digital II / III
-    group: 理光
-    queries: [GR DIGITAL II, GR DIGITAL III, リコー GR デジタル]
-    match: 'gr\s*(digital|デジタル)\s*(ii|iii|2|3)(?![a-z0-9])'
-    require: '(?<![ァ-ヶ])リコー(?![ァ-ヶ])|ricoh|richo|理光|caplio|キャプリオ'
-    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示'
-    defects: [common, lens, digital]
-    max_condition: 4
-    price_min: 8000
-
-  - id: ricoh_gr2
-    name: 理光 GR II
-    group: 理光
-    queries: [RICOH GR II, リコー GR2, リコー GR II]
-    match: '(?<![a-z0-9])gr\s*-?\s*(ii|2)(?![a-z0-9])'
-    require: '(?<![ァ-ヶ])リコー(?![ァ-ヶ])|ricoh|richo|理光|caplio|キャプリオ'
-    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示|digital|デジタル'
-    defects: [common, lens, digital]
-    max_condition: 4
-    price_min: 20000
-
-  - id: ricoh_gr3
-    name: 理光 GR III / IIIx
-    group: 理光
-    queries: [RICOH GR III, リコー GR3, RICOH GR IIIx]
-    match: '(?<![a-z0-9])gr\s*-?\s*(iii|3)\s*x?(?![a-z0-9])'
-    require: '(?<![ァ-ヶ])リコー(?![ァ-ヶ])|ricoh|richo|理光|caplio|キャプリオ'
-    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示|digital|デジタル'
-    defects: [common, lens, digital]
-    max_condition: 4
-    price_min: 50000
-
   - id: ricoh_r10
     name: 理光 R10
     group: 理光
@@ -277,28 +244,6 @@ targets:
     defects: [common, lens, digital]
     max_condition: 4
     price_min: 12000
-
-  - id: contax_t2
-    name: Contax T2
-    group: 胶片相机
-    queries: [CONTAX T2, コンタックス T2]
-    match: '(?<![a-z0-9])t\s*-?\s*2(?![0-9a-z])'
-    require: 'contax|コンタックス'
-    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示|tvs|t3|フード'
-    defects: [common, lens, film]
-    max_condition: 4
-    price_min: 30000
-
-  - id: contax_t3
-    name: Contax T3
-    group: 胶片相机
-    queries: [CONTAX T3, コンタックス T3]
-    match: '(?<![a-z0-9])t\s*-?\s*3(?![0-9a-z])'
-    require: 'contax|コンタックス'
-    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示|tvs|t2|フード'
-    defects: [common, lens, film]
-    max_condition: 4
-    price_min: 60000
 
   - id: contax_tvs
     name: Contax TVS 系列（胶片）
