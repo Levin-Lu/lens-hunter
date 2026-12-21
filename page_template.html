@@ -239,6 +239,20 @@ footer{text-align:center;font-size:11px;color:var(--faint);padding:20px 24px 8px
 .tsbtns button.pri{background:var(--ink);color:var(--bg)}
 .tsnote{font-size:11.5px;color:var(--faint);margin:8px 6px 0;line-height:1.55;text-align:center}
 .toggles .pend{border-color:var(--warn);color:var(--warn)}
+.tsadd{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;border:1px dashed var(--accent);
+  background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:inherit;font-size:14px;font-weight:700;padding:11px;border-radius:16px}
+.nf{margin:12px 4px 0}
+.nf label{display:block;font-size:12.5px;font-weight:650;color:var(--mute);margin:0 4px 5px}
+.nf label b{color:var(--bad);font-weight:700}
+.nf input,.nf select{width:100%;font:inherit;font-size:15px;padding:11px 13px;border-radius:14px;border:1px solid var(--stroke);
+  background:var(--glass2);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.nf input:focus,.nf select:focus{border-color:var(--accent)}
+.nf .hint{font-size:11.5px;color:var(--faint);margin:5px 4px 0;line-height:1.5}
+.kinds{display:flex;flex-wrap:wrap;gap:6px}
+.kinds button{flex:none;border:1px solid var(--stroke);background:var(--glass2);color:var(--mute);font:inherit;font-size:13px;
+  padding:7px 12px;border-radius:99px;margin:0;width:auto;box-shadow:none}
+.kinds button.on{border-color:var(--accent);color:var(--ink);background:color-mix(in srgb,var(--accent) 18%,transparent);font-weight:650}
+.nferr{color:var(--bad);font-size:12.5px;text-align:center;min-height:18px;margin-top:8px}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
 /* 物流 */
 body.trk .tools,body.trk .chips,body.trk .toggles,body.trk #market,body.trk #count,body.trk .r1{display:none}
@@ -799,7 +813,7 @@ function repoPath(){
 function openTargets(){
   tdraft = new Set(toff);
   const cnt = {}; D.items.forEach(i=>{ if(i.active) cnt[i.target]=(cnt[i.target]||0)+1; });
-  let html = `<h3>取消勾选不需要的目标</h3><div class="tsl">`, lastG = null;
+  let html = `<h3>取消勾选不需要的目标</h3><div class="tsl"><button class="tsadd" data-nf="open">＋ 新增检索目标</button>`, lastG = null;
   for(const t of D.targets){
     if(t.group!==lastG){ const many = D.targets.filter(x=>x.group===t.group).length>1;
       html += `<div class="tsg">${esc(t.group)}${many?`<span data-tsx="grp" data-g="${esc(t.group)}">全选 / 全不选</span>`:''}</div>`; lastG=t.group; }
@@ -836,6 +850,64 @@ document.addEventListener("click", e=>{
     else toast("找不到仓库地址，请在 GitHub 网页上打开");
   } else toast("已在本机隐藏 "+toff.size+" 个目标");
   tdraft = null; closeSheet(); render();
+});
+
+// ---------- 「＋ 新增检索目标」表单 ----------
+const NKINDS = [["leica","徕卡 / 老式机身","成色要求：无明显划痕；外观有划痕也排除"],["film","胶片相机","只排除功能性问题"],
+                ["digital","数码相机","只排除功能性问题（CCD、屏幕、开机等）"],["lens","镜头","排除霉、雾、划痕等光学问题"],["acc","配件 / 其他","只排除明显的故障和废品"]];
+let nkind = "film";
+function openAddForm(){
+  const groups = [...new Set(D.targets.map(t=>t.group))];
+  const sh = document.getElementById("sheet");
+  sh.innerHTML = `<h3>新增检索目标</h3><div class="tsl">
+    <div class="nf"><label>型号名称 <b>*</b></label><input id="nf_name" placeholder="例：Leica IIIc" maxlength="40" autocomplete="off"></div>
+    <div class="nf"><label>标题关键词 <b>*</b></label><input id="nf_match" placeholder="例：IIIc, 3c" autocomplete="off">
+      <div class="hint">商品标题里必须出现其中之一，多个用逗号隔开。大小写、全角半角、Ⅲ 和 III 会自动识别。</div></div>
+    <div class="nf"><label>品牌词</label><input id="nf_brand" placeholder="例：ライカ, Leica, Leitz" autocomplete="off">
+      <div class="hint">可选。填了以后，标题还必须同时出现其中之一，用来挡掉其他品牌的同名商品。</div></div>
+    <div class="nf"><label>搜索词</label><input id="nf_q" placeholder="例：ライカ IIIc, Leica IIIc" autocomplete="off">
+      <div class="hint">在煤炉和雅虎搜索用的词，建议日文、英文各写一个。不填就用型号名称。</div></div>
+    <div class="nf"><label>类型</label><div class="kinds" id="nf_kind">${NKINDS.map(([k,n])=>`<button type="button" data-nk="${k}" class="${k===nkind?'on':''}">${n}</button>`).join("")}</div>
+      <div class="hint" id="nf_kindhint">${NKINDS.find(x=>x[0]===nkind)[2]}</div></div>
+    <div class="nf"><label>分类</label><select id="nf_group">${groups.map(g=>`<option>${esc(g)}</option>`).join("")}<option value="__new">＋ 新分类…</option></select>
+      <input id="nf_gnew" placeholder="新分类名称" maxlength="12" style="display:none;margin-top:6px"></div>
+    <div class="nf"><label>预算（日元）</label><input id="nf_budget" type="number" inputmode="numeric" placeholder="不填就按近期成交中位数判断">
+      <div class="hint">当前价不超过预算算好货；超出 15% 以内也列出来（不推送）。总价上限 ¥240,000 仍然有效。</div></div>
+    <div class="nf"><label>最低价格（日元）</label><input id="nf_min" type="number" inputmode="numeric" placeholder="不填自动设为预算的 30%">
+      <div class="hint">低于这个价格的多半是配件或说明书，直接排除。</div></div>
+    <div class="nf"><label>排除词</label><input id="nf_ex" placeholder="例：ソ連, FED" autocomplete="off">
+      <div class="hint">可选。标题出现其中任何一个就排除。配件、说明书这类常见的已经默认排除了。</div></div>
+  </div>
+  <div class="nferr" id="nf_err"></div>
+  <div class="tsbtns"><button data-nf="back">返回</button><button class="pri" data-nf="submit">提交</button></div>
+  <div class="tsnote">提交会打开已经填好的 GitHub 页面，点「Submit new issue」确认即可。后台会自动生成规则，并马上开始搜索，大约 30 分钟后出现在网页上。</div>`;
+  sh.classList.add("tsheet");
+  sh.querySelectorAll(".nf input").forEach(x=>x.addEventListener("input", ()=>{ document.getElementById("nf_err").textContent=""; }));
+  document.getElementById("nf_group").addEventListener("change", e=>{
+    document.getElementById("nf_gnew").style.display = e.target.value==="__new" ? "" : "none"; });
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-nf],[data-nk]"); if(!b) return;
+  if(b.dataset.nk){ nkind=b.dataset.nk; document.querySelectorAll("#nf_kind button").forEach(x=>x.classList.toggle("on",x.dataset.nk===nkind));
+    document.getElementById("nf_kindhint").textContent = NKINDS.find(x=>x[0]===nkind)[2]; return; }
+  if(b.dataset.nf==="open"){ openAddForm(); return; }
+  if(b.dataset.nf==="back"){ openTargets(); return; }
+  if(b.dataset.nf==="submit"){
+    const v = id => (document.getElementById(id).value||"").trim();
+    const name=v("nf_name"), match=v("nf_match"), err=document.getElementById("nf_err");
+    if(!name){ err.textContent="请填写型号名称"; return; }
+    if(!match){ err.textContent="请填写标题关键词"; return; }
+    let group=v("nf_group"); if(group==="__new") group=v("nf_gnew")||"其他";
+    const add={name, match, brand:v("nf_brand"), queries:v("nf_q")||name, kind:nkind, group,
+               budget:v("nf_budget"), price_min:v("nf_min"), exclude:v("nf_ex")};
+    const rp=repoPath(); if(!rp){ err.textContent="找不到仓库地址"; return; }
+    const kn=NKINDS.find(x=>x[0]===nkind)[1];
+    const lines=[`型号：${name}`,`标题关键词：${match}`, add.brand?`品牌词：${add.brand}`:"", `搜索词：${add.queries}`,`类型：${kn}`,`分类：${group}`,
+                 add.budget?`预算：¥${Number(add.budget).toLocaleString("ja-JP")}`:"预算：不设（按成交中位数判断）", add.exclude?`排除词：${add.exclude}`:""].filter(Boolean);
+    const body=`👉 确认无误后点下方「Submit new issue」即可，机器人会自动生成规则、开始搜索，并关闭这个 issue。\n\n${lines.join("\n")}\n\n\u0060\u0060\u0060json\n${JSON.stringify({add})}\n\u0060\u0060\u0060`;
+    window.open(`https://github.com/${rp}/issues/new?title=${encodeURIComponent("检索目标设置：新增 "+name)}&body=${encodeURIComponent(body)}`, "_blank");
+    closeSheet(); toast("提交后约 30 分钟出现在网页上");
+  }
 });
 
 // ---------- 「不要」面板 ----------

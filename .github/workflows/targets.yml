@@ -1,7 +1,7 @@
 name: 网页操作同步
 
 # 网页上的两种操作会打开一个预填好的 issue，提交后这里自动处理并关闭 issue：
-#  · 「检索目标」→「删除未勾选的」：标题以「检索目标设置」开头
+#  · 「检索目标」→「删除未勾选的」/「＋ 新增」：标题以「检索目标设置」开头
 #  · 「同步到服务器」（隐藏 / 收藏）：标题以「同步隐藏和收藏」开头
 on:
   issues:
@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write      # 新增目标后立刻启动一轮检索
 
 concurrency:
   group: webops
@@ -33,7 +34,7 @@ jobs:
       - name: 安装依赖
         run: pip install pyyaml
 
-      - name: 删除检索目标
+      - name: 新增 / 删除检索目标
         if: startsWith(github.event.issue.title, '检索目标设置')
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
@@ -62,6 +63,13 @@ jobs:
             git rebase -X theirs origin/main || { git rebase --abort; break; }
             sleep 3
           done
+
+      - name: 新增了目标就马上检索一轮
+        if: hashFiles('config.yaml') != '' && startsWith(github.event.issue.title, '检索目标设置')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f /tmp/result.txt.added ]; then gh workflow run hunt.yml --repo "$GITHUB_REPOSITORY" --ref main; fi
 
       - name: 关闭 issue
         env:
