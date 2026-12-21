@@ -43,12 +43,17 @@ def main():
         if str(iid) in stars:
             stars.discard(str(iid))
             n += 1
+    cur = str(ops.get("currency") or "").upper()
+    if cur in {"JPY", "USD", "TWD", "CNY", "HKD", "AUD"}:
+        user.setdefault("settings", {})["currency"] = cur
+        n += 1
     user["stars"] = sorted(stars)
     hunter.save_user(user)
     settings, all_targets = hunter.load_config()
     state = hunter.load_state()
     hunter.render(settings, all_targets, state, hunter.load_off())
-    msg = f"已同步 {n} 项改动（服务器上现有隐藏 {len(hidden)} 件、收藏 {len(stars)} 件）"
+    dc = user.get("settings", {}).get("currency")
+    msg = f"已同步 {n} 项改动（服务器上现有隐藏 {len(hidden)} 件、收藏 {len(stars)} 件" + (f"，默认币种 {dc}" if dc else "") + "）"
     Path(os.environ.get("RESULT_FILE", "/tmp/result.txt")).write_text(msg, encoding="utf-8")
     print(msg)
     return 0

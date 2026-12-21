@@ -390,7 +390,9 @@ function pendingOps(){
   const hide={}; for(const [id,h] of Object.entries(hides)){ const sv=SU.hidden[id]; if(!sv || sv.r!==h.r) hide[id]=h.r; }
   const star=Object.keys(stars).filter(id=>!SUstars.has(id));
   const o={hide, unhide:[...unhide], star, unstar:[...unstar]};
-  o.n=Object.keys(hide).length+o.unhide.length+star.length+o.unstar.length; return o;
+  const sc = (SU.settings||{}).currency || D.default_currency || "JPY";
+  if(typeof defCur!=="undefined" && defCur!==sc) o.currency = defCur;
+  o.n=Object.keys(hide).length+o.unhide.length+star.length+o.unstar.length+(o.currency?1:0); return o;
 }
 const tmap = Object.fromEntries(D.targets.map(t=>[t.id,t]));
 const platOf = i => i.platform==="yahoo" ? "yahoo" : "mercari";
@@ -405,7 +407,8 @@ const CURS = (D.currencies||["JPY"]).filter(c=>c==="JPY"||RATES[c]);
 const CUR_NAME = {JPY:"日元",USD:"美元",TWD:"台币",CNY:"人民币",HKD:"港币",AUD:"澳币"};
 const CUR_SYM = {JPY:"¥",USD:"US$",TWD:"NT$",CNY:"RMB ",HKD:"HK$",AUD:"A$"};
 const okCur = c => CURS.includes(c) ? c : "JPY";
-let defCur = okCur(lsGet("lh_cur_default", D.default_currency||"JPY"));
+const SRV_CUR = ((D.user||{}).settings||{}).currency;
+let defCur = okCur(lsGet("lh_cur_default", SRV_CUR || D.default_currency || "JPY"));
 let cur = defCur;
 const yen = n => n==null ? "—" : "¥" + Number(n).toLocaleString("ja-JP");
 function money(n){
@@ -596,7 +599,7 @@ function renderChrome(){
   document.getElementById("tabs").innerHTML = T.map(([k,n])=>
     `<button data-tab="${k}" class="${tab===k?'on':''}">${ICON[k]}${n}<span class="n">${cnt[k]===""?"":(cnt[k]>999?'999+':cnt[k])}</span></button>`).join("");
   const fx = D.fx && D.fx.updated ? `汇率更新于 ${D.fx.updated}，仅供参考。` : "";
-  document.getElementById("foot").innerHTML = `隐藏和收藏点「同步」后会存到服务器，换设备或 Safari 清理数据都不会丢；默认币种只保存在这台设备上。<br>建议在 Safari 里「添加到主屏幕」。${fx}`;
+  document.getElementById("foot").innerHTML = `隐藏、收藏和默认币种点「同步」后会存到服务器，换设备或 Safari 清理数据都不会丢。<br>建议在 Safari 里「添加到主屏幕」。${fx}`;
 }
 
 function renderList(reset=true){
@@ -619,7 +622,7 @@ function updateSync(){
   const o=pendingOps(), el=document.getElementById("syncpill");
   if(!el) return;
   const parts=[]; const h=Object.keys(o.hide).length+o.unhide.length, st=o.star.length+o.unstar.length;
-  if(h) parts.push(h+" 项隐藏"); if(st) parts.push(st+" 项收藏");
+  if(h) parts.push(h+" 项隐藏"); if(st) parts.push(st+" 项收藏"); if(o.currency) parts.push("默认币种");
   document.getElementById("synctxt").textContent = "☁︎ "+parts.join("、")+"还没存到服务器";
   el.classList.toggle("show", o.n>0 && !document.getElementById("lb").classList.contains("show"));
 }
@@ -627,6 +630,7 @@ document.getElementById("syncbtn").addEventListener("click", ()=>{
   const o=pendingOps(); if(!o.n) return;
   const rp=repoPath(); if(!rp){ toast("找不到仓库地址"); return; }
   const data={hide:o.hide, unhide:o.unhide, star:o.star, unstar:o.unstar};
+  if(o.currency) data.currency=o.currency;
   const body=`👉 确认后点下方「Submit new issue」即可，机器人会在一分钟内把这些隐藏 / 收藏存到服务器并自动关闭这个 issue。\n\n\u0060\u0060\u0060json\n${JSON.stringify(data)}\n\u0060\u0060\u0060`;
   window.open(`https://github.com/${rp}/issues/new?title=${encodeURIComponent("同步隐藏和收藏（"+o.n+" 项）")}&body=${encodeURIComponent(body)}`, "_blank");
   toast("提交后约 1 分钟生效，刷新网页即可看到");
@@ -661,7 +665,7 @@ document.addEventListener("click", async e=>{
     if(b.dataset.tog==="checked") onlyChecked=!onlyChecked;
     if(b.dataset.tog==="view"){ view = view==="big"?"compact":"big"; lsSet("lh_view",view); }
     if(b.dataset.tog==="targets"){ openTargets(); return; }
-    if(b.dataset.tog==="setdef"){defCur=cur;lsSet("lh_cur_default",cur);toast("默认币种已设为"+(CUR_NAME[cur]||cur));}
+    if(b.dataset.tog==="setdef"){ setDefCur(cur); }
     render(); return;
   }
   const cardEl=b.closest(".card"); const id=cardEl&&cardEl.dataset.id; if(!id) return;
@@ -927,6 +931,16 @@ function doHide(id, r){
   fadeOut(document.querySelector(`.card[data-id="${CSS.escape(id)}"]`));
   toastUndo("已隐藏（"+RNAME[r]+"）", ()=>{ delete hides[id]; save("lh_hide",hides); render(); });
 }
+function setDefCur(c){
+  defCur=c; lsSet("lh_cur_default",c); render();
+  const o=pendingOps();
+  toast("默认币种已设为"+(CUR_NAME[c]||c)+(o.currency?"，点下方「同步」存到服务器":""));
+}
+function toastAction(msg, label, fn){
+  const t=document.getElementById("toast"); t.innerHTML=`<span>${esc(msg)}</span><button class="undo">${esc(label)}</button>`;
+  t.classList.add("show","act"); t.querySelector(".undo").onclick=()=>{ t.classList.remove("show","act"); fn(); };
+  clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show","act"),4500);
+}
 function toastUndo(msg, undo){
   const t=document.getElementById("toast"); t.innerHTML=`<span>${esc(msg)}</span><button class="undo">撤销</button>`;
   t.classList.add("show","act"); t.querySelector(".undo").onclick=()=>{ undo(); t.classList.remove("show","act"); };
@@ -934,7 +948,8 @@ function toastUndo(msg, undo){
 }
 
 document.addEventListener("change", e=>{
-  if(e.target.id==="cursel"){cur=e.target.value;render();}
+  if(e.target.id==="cursel"){ cur=e.target.value; render();
+    if(cur!==defCur) toastAction("已切换到"+(CUR_NAME[cur]||cur), "设为默认", ()=>setDefCur(cur)); }
   if(e.target.id==="sort"){sort=e.target.value;lsSet("lh_sort",sort);renderList(true);}
 });
 const qi=document.getElementById("q"), qc=document.getElementById("qclear");

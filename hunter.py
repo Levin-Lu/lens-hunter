@@ -156,7 +156,7 @@ def load_user():
         u = json.loads(USER_PATH.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         u = {}
-    return {"hidden": u.get("hidden") or {}, "stars": u.get("stars") or []}
+    return {"hidden": u.get("hidden") or {}, "stars": u.get("stars") or [], "settings": u.get("settings") or {}}
 
 
 def save_user(u):
