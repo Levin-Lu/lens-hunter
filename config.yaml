@@ -164,10 +164,10 @@ targets:
   # ===================== 其他相机（没设预算：比近期成交中位数低 15% 以上算好货） =====================
 
   - id: ricoh_cx
-    name: 理光 CX1–CX6
+    name: 理光 CX5 / CX6
     group: 理光
-    queries: [リコー CX5, RICOH CX4, リコー CX3, RICOH CX2, リコー CX1, RICOH CX6]
-    match: '(?<![a-z0-9])cx\s*-?\s*[1-6](?![0-9])'
+    queries: [リコー CX5, RICOH CX5, リコー CX6, RICOH CX6]
+    match: '(?<![a-z0-9])cx\s*-?\s*[56](?![0-9])'
     require: '(?<![ァ-ヶ])リコー(?![ァ-ヶ])|ricoh|richo|理光|caplio|キャプリオ'
     exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|キャリングケース|ハードケース|革ケース|ハウジング|housing|専用|(?<![使費利信業実常愛自])用(?!品)|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示'
     defects: [common, lens, digital]
@@ -217,17 +217,6 @@ targets:
     defects: [common, lens, digital]
     max_condition: 4
     price_min: 8000
-
-  - id: canon_g10
-    name: 佳能 G10 / G11 / G12
-    group: 数码卡片
-    queries: [Canon G10, Canon G11, Canon G12, PowerShot G12]
-    match: '(?<![a-z0-9])g\s*-?\s*1[012](?![0-9])'
-    require: 'canon|キヤノン|キャノン|powershot|パワーショット'
-    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|キャリングケース|ハードケース|革ケース|ハウジング|housing|専用|(?<![使費利信業実常愛自])用(?!品)|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示|ivis|hf\s*g|ビデオ|camcorder'
-    defects: [common, lens, digital]
-    max_condition: 4
-    price_min: 5000
 
   - id: canon_g15
     name: 佳能 G15
