@@ -240,17 +240,6 @@ targets:
     max_condition: 4
     price_min: 7000
 
-  - id: contax_tvsd
-    name: Contax TVS Digital
-    group: 数码卡片
-    queries: [CONTAX TVS DIGITAL, コンタックス TVS デジタル]
-    match: 'tvs\s*(digital|デジタル)'
-    require: 'contax|コンタックス'
-    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|キャリングケース|ハードケース|革ケース|ハウジング|housing|専用|(?<![使費利信業実常愛自])用(?!品)|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示'
-    defects: [common, lens, digital]
-    max_condition: 4
-    price_min: 12000
-
   - id: contax_tvs
     name: Contax TVS 系列（胶片）
     group: 胶片相机
