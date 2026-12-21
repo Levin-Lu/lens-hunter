@@ -21,6 +21,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent
 STATE_PATH = ROOT / "data" / "state.json"
 OFF_PATH = ROOT / "data" / "targets_off.json"     # 网页上关掉的检索目标
+USER_PATH = ROOT / "data" / "user.json"           # 网页同步上来的隐藏 / 收藏
 PAGE_PATH = ROOT / "docs" / "index.html"
 TEMPLATE_PATH = ROOT / "page_template.html"
 TZ = timezone(timedelta(hours=8))
@@ -87,7 +88,7 @@ def item_url(item_id, shop):
 # ---------------------------------------------------------------- 筛选
 
 class Target:
-    def __init__(self, cfg, defect_groups, max_price=None):
+    def __init__(self, cfg, defect_groups, max_price=None, global_exclude=None):
         self.cfg = cfg
         self.id = cfg["id"]
         self.name = cfg["name"]
@@ -103,6 +104,7 @@ class Target:
         self.price_min = cfg.get("price_min", 0)
         self.budget = cfg.get("budget")
         self.max_price = max_price        # 全局总价上限
+        self.global_exclude = re.compile(global_exclude, re.I) if global_exclude else None
         self.defect_words = [w for g in cfg.get("defects", []) for w in defect_groups.get(g, [])]
 
     def title_reject(self, title, price, condition_id, low_price_ok=False, ignore_cap=False):
@@ -113,6 +115,8 @@ class Target:
             return "标题不匹配"
         if self.exclude and self.exclude.search(t):
             return "标题含排除词"
+        if self.global_exclude and self.global_exclude.search(t):
+            return "标题含排除词（书刊资料）"
         if self.mount_required and not self.mount_required.search(t) and not (
                 self.mount_free and self.mount_free.search(t)):
             return "未标明 L39 螺口"
@@ -136,7 +140,7 @@ def load_config():
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
     groups = cfg.get("defects", {})
     settings = cfg.get("settings", {})
-    return settings, [Target(t, groups, settings.get("max_price")) for t in cfg["targets"]]
+    return settings, [Target(t, groups, settings.get("max_price"), settings.get("global_exclude")) for t in cfg["targets"]]
 
 
 def load_off():
@@ -145,6 +149,19 @@ def load_off():
         return set(json.loads(OFF_PATH.read_text(encoding="utf-8")).get("off", []))
     except Exception:  # noqa: BLE001
         return set()
+
+
+def load_user():
+    try:
+        u = json.loads(USER_PATH.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        u = {}
+    return {"hidden": u.get("hidden") or {}, "stars": u.get("stars") or []}
+
+
+def save_user(u):
+    USER_PATH.parent.mkdir(parents=True, exist_ok=True)
+    USER_PATH.write_text(json.dumps(u, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def cap(price_max, settings):
@@ -421,6 +438,7 @@ async def run(merc, settings, targets, state, log):
             rec["last_seen"], rec["active"] = NOW, True
 
             # 3) 判断是否「好货」
+            rec["soft"] = find_defects((rec.get("desc") or "")[:2000], settings.get("soft_defects") or [])
             judge(rec, tg, median, deal_threshold)
             if is_new and rec["deal"]:
                 new_deals.append(rec)
@@ -496,7 +514,8 @@ async def run(merc, settings, targets, state, log):
     ok_queries = ctx["ok_queries"]
 
     # 5) 清理过期记录
-    for iid in [k for k, v in items.items() if not v.get("active") and NOW - v.get("last_seen", 0) > 30 * DAY]:
+    keep = set(load_user()["stars"])
+    for iid in [k for k, v in items.items() if not v.get("active") and NOW - v.get("last_seen", 0) > 30 * DAY and k not in keep]:
         del items[iid]
     for iid in [k for k, v in rejected.items() if NOW - v.get("ts", 0) > 30 * DAY]:
         del rejected[iid]
@@ -505,6 +524,15 @@ async def run(merc, settings, targets, state, log):
     state["last_run"] = {"ts": NOW, "errors": errors[:30], "ok_queries": ok_queries,
                          "new_deals": len(new_deals), "yahoo_intro": ctx.get("yahoo_intro")}
     return first_run, new_deals, price_drops, errors, ok_queries
+
+
+def mark_soft(settings, state):
+    """描述里写了「按现状出售 / 无保证」的：保留，但不算好货。"""
+    words = settings.get("soft_defects") or []
+    for rec in state["items"].values():
+        rec["soft"] = find_defects((rec.get("desc") or "")[:2000], words) if words else []
+        if rec["soft"]:
+            rec["deal"] = False
 
 
 def judge(rec, tg, median, deal_threshold):
@@ -519,6 +547,8 @@ def judge(rec, tg, median, deal_threshold):
         rec["budget"] = None
         rec["over_budget"] = False
         rec["deal"] = rec["discount"] is not None and rec["discount"] >= deal_threshold
+    if rec.get("soft"):
+        rec["deal"] = False
 
 
 async def run_yahoo(yh, settings, targets, state, log, ctx):
@@ -622,6 +652,7 @@ async def run_yahoo(yh, settings, targets, state, log, ctx):
                         "last_seen": NOW, "active": True})
 
             # 3) 判断是否「好货」：拍卖按刷新时的当前价判断
+            rec["soft"] = find_defects((rec.get("desc") or "")[:2000], settings.get("soft_defects") or [])
             judge(rec, tg, median, deal_threshold)
             if is_new and rec["deal"] and not first_yahoo:
                 new_deals.append(rec)
@@ -896,12 +927,13 @@ def render(settings, targets, state, off=frozenset()):
                                               "condition", "url", "first_seen", "checked", "desc",
                                               "history", "active", "deal", "over_budget", "budget",
                                               "median", "discount", "kind", "buy_now", "bids", "end",
-                                              "low_start", "ended_reason", "desc_zh", "photos")},
+                                              "low_start", "ended_reason", "desc_zh", "photos", "soft")},
                        platform=v.get("platform", "mercari")) for v in items],
         "fx": state.get("fx"),
         "currencies": settings.get("currencies", ["JPY", "USD", "TWD", "CNY", "HKD", "AUD"]),
         "default_currency": settings.get("default_currency", "JPY"),
         "repo": os.environ.get("GITHUB_REPOSITORY") or settings.get("repo", ""),
+        "user": load_user(),
         "conditions": CONDITION_CN,
         "rejected": len(state["rejected"]),
     }
@@ -934,10 +966,14 @@ def main():
         state["medians"] = {}
         state["config_hash"], state["defects_hash"] = cfg_hash, dhash
     purge_by_rules(targets, state, log)
+    mark_soft(settings, state)
     fetch_fx(settings, state, log)
     merc = Mercari()
     result = asyncio.run(run(merc, settings, targets, state, log))
     first_run, new_deals, price_drops, errors, ok_queries = result
+    hidden = load_user()["hidden"]
+    new_deals = [r for r in new_deals if r["id"] not in hidden]
+    price_drops = [x for x in price_drops if x[0]["id"] not in hidden]
     for e in errors:
         log("⚠ " + e)
     notify(settings, state, first_run, new_deals, price_drops, errors, ok_queries, log)

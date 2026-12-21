@@ -199,6 +199,13 @@ footer{text-align:center;font-size:11px;color:var(--faint);padding:20px 24px 8px
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-20px);z-index:50;
   padding:9px 18px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.syncpill{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);z-index:40;
+  display:none;align-items:center;gap:10px;padding:7px 7px 7px 16px;border-radius:99px;font-size:13px;white-space:nowrap;
+  max-width:calc(100% - 90px)}
+.syncpill.show{display:flex}
+.syncpill.glass{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.syncpill span{overflow:hidden;text-overflow:ellipsis}
+.syncpill button{flex:none;border:0;font:inherit;font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;background:var(--ink);color:var(--bg)}
 .toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px}
 .toast .undo{border:0;background:none;color:var(--accent);font:inherit;font-weight:700;padding:0}
 .mask{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .25s}
@@ -311,6 +318,7 @@ body.trk .tabs{margin-top:0;padding-top:0;border-top:0}
 <footer id="foot"></footer>
 <button class="totop glass" id="totop" aria-label="回到顶部"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
 <div class="toast glass" id="toast"></div>
+<div class="syncpill glass" id="syncpill"><span id="synctxt"></span><button id="syncbtn">同步</button></div>
 <div class="mask" id="mask"></div>
 <div class="lb" id="lb">
   <div class="lbtrack" id="lbtrack"></div>
@@ -326,7 +334,7 @@ const D = DATA || {title:"镜头猎手",updated:"—",errors:[],targets:[],items
 
 // ---------- 本机存储 ----------
 function load(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return {}}}
-function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){} if(k==="lh_hide"||k==="lh_star") syncTomb();}
 const lsGet=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let stars = load("lh_star"), hides = load("lh_hide");
@@ -344,6 +352,32 @@ const sameSet = (a,b) => a.size===b.size && [...a].every(x=>b.has(x));
 const liveTargets = () => D.targets.filter(t=>!toff.has(t.id));
 
 const byId = Object.fromEntries(D.items.map(i=>[i.id,i]));
+// ---------- 隐藏 / 收藏：和服务器上的副本合并（Safari 会清掉 7 天没打开的网站数据，服务器副本不会丢） ----------
+const SU = D.user || {hidden:{}, stars:[]};
+const SUstars = new Set(SU.stars||[]);
+function lsSetJ(k,v){ try{localStorage.setItem(k,JSON.stringify(v))}catch(e){} }
+function lsGetJ(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)||"null"); return v==null?d:v; }catch(e){ return d; } }
+let unhide = new Set(lsGetJ("lh_unhide",[]).filter(id=>SU.hidden[id]));
+let unstar = new Set(lsGetJ("lh_unstar",[]).filter(id=>SUstars.has(id)));
+function snap(i){ return {id:i.id,name:i.name,price:i.price,thumb:i.thumb,url:i.url,group:i.group,target:i.target,
+  condition:i.condition,shop:i.shop,budget:i.budget,discount:i.discount,checked:i.checked,desc:i.desc,history:i.history,
+  platform:i.platform,kind:i.kind,buy_now:i.buy_now,bids:i.bids,end:i.end,low_start:i.low_start,first_seen:i.first_seen,
+  photos:i.photos,desc_zh:i.desc_zh}; }
+for(const [id,h] of Object.entries(SU.hidden)) if(!hides[id] && !unhide.has(id)) hides[id]={r:h.r||"seen", t:(h.t||0)*1000};
+for(const id of SUstars) if(!stars[id] && !unstar.has(id) && byId[id]) stars[id]=snap(byId[id]);
+lsSetJ("lh_hide",hides); lsSetJ("lh_star",stars);
+function syncTomb(){
+  for(const id of Object.keys(SU.hidden)){ if(hides[id]) unhide.delete(id); else unhide.add(id); }
+  for(const id of SUstars){ if(stars[id]) unstar.delete(id); else unstar.add(id); }
+  lsSetJ("lh_unhide",[...unhide]); lsSetJ("lh_unstar",[...unstar]);
+  if(typeof updateSync==="function") updateSync();
+}
+function pendingOps(){
+  const hide={}; for(const [id,h] of Object.entries(hides)){ const sv=SU.hidden[id]; if(!sv || sv.r!==h.r) hide[id]=h.r; }
+  const star=Object.keys(stars).filter(id=>!SUstars.has(id));
+  const o={hide, unhide:[...unhide], star, unstar:[...unstar]};
+  o.n=Object.keys(hide).length+o.unhide.length+star.length+o.unstar.length; return o;
+}
 const tmap = Object.fromEntries(D.targets.map(t=>[t.id,t]));
 const platOf = i => i.platform==="yahoo" ? "yahoo" : "mercari";
 let tab = lsGet("lh_tab","deal"), group = "全部", q = "", sort = lsGet("lh_sort","new");
@@ -438,6 +472,7 @@ function tags(i){
     if(p>0) t.push([p>=15?'good':'', '比成交价低 '+p+'%']);
     else if(p<0) t.push([p<=-15?'bad':'', '比成交价高 '+(-p)+'%']);
   }
+  if(i.soft && i.soft.length) t.push(['warn', '⚠ 按现状出售 / 无保证（不算好货）']);
   if(i.condition) t.push(['', D.conditions[i.condition]||('成色'+i.condition)]);
   if(i.shop) t.push(['', '店铺']);
   if(hides[i.id]) t.push(['bad', '已隐藏：'+(RNAME[hides[i.id].r]||'价格偏高')]);
@@ -547,7 +582,7 @@ function renderChrome(){
   document.getElementById("tabs").innerHTML = T.map(([k,n])=>
     `<button data-tab="${k}" class="${tab===k?'on':''}">${ICON[k]}${n}<span class="n">${cnt[k]===""?"":(cnt[k]>999?'999+':cnt[k])}</span></button>`).join("");
   const fx = D.fx && D.fx.updated ? `汇率更新于 ${D.fx.updated}，仅供参考。` : "";
-  document.getElementById("foot").innerHTML = `收藏、隐藏和默认币种只保存在这台设备上。<br>建议在 Safari 里「添加到主屏幕」。${fx}`;
+  document.getElementById("foot").innerHTML = `隐藏和收藏点「同步」后会存到服务器，换设备或 Safari 清理数据都不会丢；默认币种只保存在这台设备上。<br>建议在 Safari 里「添加到主屏幕」。${fx}`;
 }
 
 function renderList(reset=true){
@@ -565,7 +600,23 @@ function renderList(reset=true){
   list.insertAdjacentHTML("beforeend", next.map(card).join(""));
   shown += next.length;
 }
-function render(){ renderChrome(); renderList(true); }
+function render(){ renderChrome(); renderList(true); updateSync(); }
+function updateSync(){
+  const o=pendingOps(), el=document.getElementById("syncpill");
+  if(!el) return;
+  const parts=[]; const h=Object.keys(o.hide).length+o.unhide.length, st=o.star.length+o.unstar.length;
+  if(h) parts.push(h+" 项隐藏"); if(st) parts.push(st+" 项收藏");
+  document.getElementById("synctxt").textContent = "☁︎ "+parts.join("、")+"还没存到服务器";
+  el.classList.toggle("show", o.n>0 && !document.getElementById("lb").classList.contains("show"));
+}
+document.getElementById("syncbtn").addEventListener("click", ()=>{
+  const o=pendingOps(); if(!o.n) return;
+  const rp=repoPath(); if(!rp){ toast("找不到仓库地址"); return; }
+  const data={hide:o.hide, unhide:o.unhide, star:o.star, unstar:o.unstar};
+  const body=`👉 确认后点下方「Submit new issue」即可，机器人会在一分钟内把这些隐藏 / 收藏存到服务器并自动关闭这个 issue。\n\n\u0060\u0060\u0060json\n${JSON.stringify(data)}\n\u0060\u0060\u0060`;
+  window.open(`https://github.com/${rp}/issues/new?title=${encodeURIComponent("同步隐藏和收藏（"+o.n+" 项）")}&body=${encodeURIComponent(body)}`, "_blank");
+  toast("提交后约 1 分钟生效，刷新网页即可看到");
+});
 
 new IntersectionObserver(es=>{ if(es[0].isIntersecting && shown < current.length) renderList(false); },
   {rootMargin:"600px"}).observe(document.getElementById("sentinel"));
@@ -607,10 +658,7 @@ document.addEventListener("click", async e=>{
   if(act==="copy"){toast(await copy(i.url)?"已复制链接":"复制失败，请长按「打开」复制");return}
   if(act==="star"){
     if(stars[id]) delete stars[id];
-    else stars[id]={id:i.id,name:i.name,price:i.price,thumb:i.thumb,url:i.url,group:i.group,target:i.target,
-      condition:i.condition,shop:i.shop,budget:i.budget,discount:i.discount,checked:i.checked,desc:i.desc,history:i.history,
-      platform:i.platform,kind:i.kind,buy_now:i.buy_now,bids:i.bids,end:i.end,low_start:i.low_start,first_seen:i.first_seen,
-      photos:i.photos,desc_zh:i.desc_zh};
+    else stars[id]=snap(i);
     save("lh_star",stars); toast(stars[id]?"已收藏":"已取消收藏");
     if(tab==="star") render(); else { updateCard(id); renderChrome(); } return;
   }
