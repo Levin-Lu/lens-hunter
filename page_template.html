@@ -478,6 +478,7 @@ function tags(i){
       if(i.end && i.active){const s=i.end-nowS(); t.push([s<6*3600?'bad':(s<86400?'warn':''), leftText(i.end)]);}
       if(i.buy_now) t.push(['', '即决 '+money(i.buy_now)]);
       if(i.low_start) t.push(['warn','低价起拍']);
+      if(stars[i.id] && i.active && i.end && i.end>nowS()) t.push(SUstars.has(i.id) ? ['good','⏰ 结束前 1 小时、30 分钟提醒'] : ['warn','⏰ 同步后才会提醒']);
     } else t.push(['', '一口价']);
   }
   if(i.budget){
@@ -677,7 +678,8 @@ document.addEventListener("click", async e=>{
   if(act==="star"){
     if(stars[id]) delete stars[id];
     else stars[id]=snap(i);
-    save("lh_star",stars); toast(stars[id]?"已收藏":"已取消收藏");
+    save("lh_star",stars);
+    toast(stars[id] ? (i.kind==="auction" ? "已收藏 · 点「同步」后，结束前 1 小时和 30 分钟会用 Bark 提醒你" : "已收藏") : "已取消收藏");
     if(tab==="star") render(); else { updateCard(id); renderChrome(); } return;
   }
   if(act==="hide"){

@@ -719,7 +719,7 @@ def page_url():
     return ""
 
 
-def bark(title, body, log, link=None, group="镜头猎手"):
+def bark(title, body, log, link=None, group="镜头猎手", level=None):
     key = os.environ.get("BARK_KEY", "").strip()
     if not key:
         log("未设置 BARK_KEY，跳过推送")
@@ -727,6 +727,8 @@ def bark(title, body, log, link=None, group="镜头猎手"):
     q = urllib.parse.quote
     url = f"https://api.day.app/{q(key, safe='')}/{q(title, safe='')}/{q(body, safe='')}"
     params = {"group": group}
+    if level:
+        params["level"] = level          # timeSensitive：专注模式下也会提醒
     link = link or page_url()
     if link:
         params["url"] = link
