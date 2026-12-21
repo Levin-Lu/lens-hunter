@@ -72,6 +72,8 @@ def words(s, limit=12, maxlen=40):
 def kw_regex(kw):
     """把一个关键词变成标题匹配规则：忽略大小写/全半角、空格可有可无，英文数字前后不能紧贴别的字母数字。"""
     k = unicodedata.normalize("NFKC", kw).lower().strip()
+    # 字母和数字交界处允许空格或连字符：typ112 也能匹配「Typ 112」「TYP-112」
+    k = re.sub(r"(?<=[a-z])(?=[0-9])|(?<=[0-9])(?=[a-z])", " ", k)
     pieces = [re.escape(x) for x in k.split(" ") if x]
     body = r"\s*-?\s*".join(pieces)
     if re.match(r"[a-z0-9]", k):
