@@ -207,17 +207,6 @@ targets:
     max_condition: 4
     price_min: 3000
 
-  - id: sony_rx100
-    name: 索尼 RX100（初代 黑卡1）
-    group: 数码卡片
-    queries: [SONY RX100, ソニー RX100 初代, DSC-RX100, サイバーショット RX100]
-    match: 'rx\s*-?\s*100(?![0-9])'
-    require: 'sony|ソニー|サイバーショット|cyber|dsc'
-    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|キャリングケース|ハードケース|革ケース|ハウジング|housing|専用|(?<![使費利信業実常愛自])用(?!品)|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示|rx\s*-?\s*100\s*(m|mk|mark)?\s*-?\s*(ii|iii|iv|v|vi|vii|va|[2-7])(?![0-9])'
-    defects: [common, lens, digital]
-    max_condition: 4
-    price_min: 8000
-
   - id: canon_g15
     name: 佳能 G15
     group: 数码卡片
