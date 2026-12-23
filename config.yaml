@@ -285,3 +285,15 @@ targets:
     defects: [common, lens, digital]
     max_condition: 4
     price_min: 5000
+
+  - id: canon_g15
+    name: 佳能 PowerShot G15
+    group: 数码卡片
+    # 关联词：前 3 个同时用来统计成交中位数，其余用来补漏各种写法
+    queries: [Canon G15, PowerShot G15, キヤノン G15, キャノン G15, パワーショット G15, パワーショットG15, PowerShotG15, CanonG15, キャノンG15, PSG15, Power Shot G15, Canon G-15, Cannon G15, PC1815, G15 デジカメ, G15 デジタルカメラ, G15 コンデジ, G15 オールドデジカメ, 佳能 G15, Canon G15 コンパクトデジタルカメラ]
+    match: '(?<![a-z0-9])(?:ps\s*-?\s*|canon|cannon|(?:power\s*shot))?\s*g\s*-?\s*15(?![0-9])'
+    require: 'cann?on|キ[ヤャ]ノン|power\s*shot|パワー\s*ショット|佳能|デジカメ|デジタルカメラ|コンデジ'
+    exclude: '^(?!.*本体).*(?:バッテリー|充電器|チャージャー)(?!.{0,14}(?:付|つき|有))|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|キャリングケース|ハードケース|革ケース|ハウジング|housing|専用(?!(?:ソフト|レザー|革)?ケース\s*(?:付|つき))|(?<![使費利信業実常愛自])用(?!品|(?:ソフト|レザー|革)?ケース\s*(?:付|つき))|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示|g\s*-?\s*(?:9|10|12|11|16|1\s*x|7\s*x|5\s*x)\s*[/・,、&\s]+(?:canon\s*|powershot\s*)?g?\s*-?\s*15|g\s*-?\s*15\s*[/・,、&\s]+(?:canon\s*|powershot\s*)?g\s*-?\s*(?:9|10|12|11|16|1\s*x|7\s*x|5\s*x)|wp-?dc\s*\d|la-?dc\s*\d+[a-z]?(?![a-z0-9]|\s*(?:付|つき))|ウォータープルーフ|防水ケース|アダプター(?!.{0,14}(?:付|つき|有))|adapt[oe]r|レンズエラー|フードのみ|グリップのみ|リモートスイッチ|バッテリーグリップ|panasonic|パナソニック|lumix|leica|ライカ|epson|エプソン|プリンター|トナー|インク|olympus|オリンパス|sanyo|サンヨー|サンジェルマン|topps|ユニフォーム|カードダス|ガンダム|フィギュア|リモコン|logicool|ロジクール|logitech|キーボード|casio|カシオ|g-?shock|リモートコントローラー'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 5000
