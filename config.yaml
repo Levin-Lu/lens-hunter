@@ -273,3 +273,15 @@ targets:
     defects: ["common", "lens", "digital"]
     max_condition: 4
     price_min: 3000
+
+  - id: canon_g11
+    name: 佳能 PowerShot G11
+    group: 数码卡片
+    # 关联词：前 3 个同时用来统计成交中位数，其余用来补漏各种写法
+    queries: [Canon G11, PowerShot G11, キヤノン G11, キャノン G11, パワーショット G11, パワーショットG11, PowerShotG11, CanonG11, キャノンG11, PSG11, Power Shot G11, Canon G-11, Cannon G11, PC1428, G11 デジカメ, G11 デジタルカメラ, G11 コンデジ, G11 オールドデジカメ, 佳能 G11]
+    match: '(?<![a-z0-9])(?:ps\s*-?\s*|canon|cannon|(?:power\s*shot))?\s*g\s*-?\s*11(?![0-9])|(?<![a-z0-9])pc\s*-?\s*1428(?![0-9])'
+    require: 'cann?on|キ[ヤャ]ノン|power\s*shot|パワー\s*ショット|佳能|(?<![a-z])psg|pc\s*-?\s*1428|デジカメ|デジタルカメラ|コンデジ'
+    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|キャリングケース|ハードケース|革ケース|ハウジング|housing|専用|(?<![使費利信業実常愛自])用(?!品)|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示|g\s*-?\s*(?:9|10|12|15|16)\s*[/・,、&\s]+(?:canon\s*|powershot\s*)?g?\s*-?\s*11|g\s*-?\s*11\s*[/・,、&\s]+(?:canon\s*|powershot\s*)?g\s*-?\s*(?:9|10|12|15|16)|wp-?dc\s*\d|la-?dc\s*\d|ウォータープルーフ|防水ケース|アダプター(?!付|つき)|フードのみ|グリップのみ|リモートスイッチ|バッテリーグリップ|panasonic|パナソニック|lumix|leica|ライカ|epson|エプソン|プリンター|トナー|インク'
+    defects: [common, lens, digital]
+    max_condition: 4
+    price_min: 5000
