@@ -52,9 +52,9 @@
      47000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 52000.0,
+   "median": 52000,
    "discount": 0.096,
    "budget": 48000,
    "deal": true,
@@ -108,9 +108,9 @@
      46197
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 52000.0,
+   "median": 52000,
    "discount": 0.112,
    "budget": 48000,
    "deal": true,
@@ -154,9 +154,9 @@
      46697
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 52000.0,
+   "median": 52000,
    "discount": 0.102,
    "budget": 48000,
    "deal": true,
@@ -200,7 +200,7 @@
      55555
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": -0.157,
@@ -302,7 +302,7 @@
      65000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": -0.354,
@@ -410,7 +410,7 @@
      56999
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": -0.188,
@@ -453,7 +453,7 @@
      53800
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": -0.121,
@@ -495,7 +495,7 @@
      108000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": -1.25,
@@ -534,7 +534,7 @@
      102980
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": -1.145,
@@ -576,7 +576,7 @@
      224980
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": -3.687,
@@ -616,7 +616,7 @@
      88000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": -0.833,
@@ -658,7 +658,7 @@
      84400
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -3.809,
@@ -703,7 +703,7 @@
      41790
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -1.381,
@@ -744,7 +744,7 @@
      34400
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -0.96,
@@ -784,7 +784,7 @@
      29400
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -0.675,
@@ -823,7 +823,7 @@
      34400
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -0.96,
@@ -863,7 +863,7 @@
      34400
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -0.96,
@@ -903,7 +903,7 @@
      84980
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -3.842,
@@ -949,7 +949,7 @@
      45678
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -1.603,
@@ -986,7 +986,7 @@
      57180
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -2.258,
@@ -1023,7 +1023,7 @@
      64020
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -2.648,
@@ -1056,10 +1056,10 @@
      8980
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8300.0,
-   "discount": -0.082,
+   "median": 8600,
+   "discount": -0.044,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -1101,7 +1101,7 @@
      209980
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 74900.0,
    "discount": -1.803,
@@ -1143,7 +1143,7 @@
      100000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": -1.083,
@@ -1193,7 +1193,7 @@
      204000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": -3.25,
@@ -1235,7 +1235,7 @@
      75110
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": -0.565,
@@ -1312,7 +1312,7 @@
      19500
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -0.111,
@@ -1378,7 +1378,7 @@
      95000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -4.413,
@@ -1429,7 +1429,7 @@
      43000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -1.45,
@@ -1468,7 +1468,7 @@
      15200
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": 0.134,
@@ -1546,7 +1546,7 @@
      39300
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -1.239,
@@ -1597,7 +1597,7 @@
      34000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -0.937,
@@ -1639,7 +1639,7 @@
      42400
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -1.416,
@@ -1677,7 +1677,7 @@
      64900
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -2.698,
@@ -1721,7 +1721,7 @@
      32500
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -0.852,
@@ -1763,7 +1763,7 @@
      37800
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -1.154,
@@ -1805,7 +1805,7 @@
      41000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -1.336,
@@ -2010,10 +2010,10 @@
    "bids": 0,
    "end": 1798208108.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 41200.0,
-   "discount": -0.286,
+   "median": 40555.0,
+   "discount": -0.307,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -2183,7 +2183,7 @@
      60000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -2.419,
@@ -2221,7 +2221,7 @@
      16200
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": 0.077,
@@ -2267,7 +2267,7 @@
      9000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": 0.487,
@@ -2310,7 +2310,7 @@
      60000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -2.419,
@@ -2345,7 +2345,7 @@
      26000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -0.481,
@@ -2403,10 +2403,10 @@
    "bids": 0,
    "end": 1798203808.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 41200.0,
-   "discount": -0.112,
+   "median": 40555.0,
+   "discount": -0.129,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -2471,7 +2471,7 @@
      53400
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -2.043,
@@ -2514,7 +2514,7 @@
      47000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -1.678,
@@ -2553,7 +2553,7 @@
      85000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -3.843,
@@ -2592,7 +2592,7 @@
      194000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -10.054,
@@ -2635,10 +2635,10 @@
      3600
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8300.0,
-   "discount": 0.566,
+   "median": 8600,
+   "discount": 0.581,
    "budget": null,
    "over_budget": false,
    "deal": true,
@@ -2676,10 +2676,10 @@
      70000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8300.0,
-   "discount": -7.434,
+   "median": 8600,
+   "discount": -7.14,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -2733,7 +2733,7 @@
      22000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -0.254,
@@ -2776,10 +2776,10 @@
      33000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8300.0,
-   "discount": -2.976,
+   "median": 8600,
+   "discount": -2.837,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -2818,10 +2818,10 @@
      10800
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8300.0,
-   "discount": -0.301,
+   "median": 8600,
+   "discount": -0.256,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -2857,10 +2857,10 @@
      43900
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8300.0,
-   "discount": -4.289,
+   "median": 8600,
+   "discount": -4.105,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -2900,10 +2900,10 @@
      45000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8300.0,
-   "discount": -4.422,
+   "median": 8600,
+   "discount": -4.233,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -2942,10 +2942,10 @@
      47250
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8300.0,
-   "discount": -4.693,
+   "median": 8600,
+   "discount": -4.494,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -2982,10 +2982,10 @@
      30000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8300.0,
-   "discount": -2.614,
+   "median": 8600,
+   "discount": -2.488,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -3023,7 +3023,7 @@
      200000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 74900.0,
    "discount": -1.67,
@@ -3065,7 +3065,7 @@
      164000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 74900.0,
    "discount": -1.19,
@@ -3112,7 +3112,7 @@
      121700
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17200.0,
    "discount": -6.076,
@@ -3153,7 +3153,7 @@
      30000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17200.0,
    "discount": -0.744,
@@ -3205,7 +3205,7 @@
      21755
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17200.0,
    "discount": -0.265,
@@ -3313,7 +3313,7 @@
      8500
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 4740.0,
    "discount": -0.793,
@@ -3350,7 +3350,7 @@
      12000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 4740.0,
    "discount": -1.532,
@@ -3598,9 +3598,9 @@
      24050
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.503,
    "budget": null,
    "over_budget": false,
@@ -3636,9 +3636,9 @@
      15100
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": 0.056,
    "budget": null,
    "over_budget": false,
@@ -3672,9 +3672,9 @@
      16500
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.031,
    "budget": null,
    "over_budget": false,
@@ -3748,9 +3748,9 @@
      55250
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.453,
    "budget": null,
    "over_budget": false,
@@ -3786,9 +3786,9 @@
      51920
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.245,
    "budget": null,
    "over_budget": false,
@@ -3820,9 +3820,9 @@
      17800
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.113,
    "budget": null,
    "over_budget": false,
@@ -3866,9 +3866,9 @@
      21100
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.319,
    "budget": null,
    "over_budget": false,
@@ -3908,9 +3908,9 @@
      36000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -1.25,
    "budget": null,
    "over_budget": false,
@@ -4012,9 +4012,9 @@
      78820
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -3.926,
    "budget": null,
    "over_budget": false,
@@ -4050,9 +4050,9 @@
      74020
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -3.626,
    "budget": null,
    "over_budget": false,
@@ -4088,9 +4088,9 @@
      85469
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -4.342,
    "budget": null,
    "over_budget": false,
@@ -4126,9 +4126,9 @@
      48901
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.056,
    "budget": null,
    "over_budget": false,
@@ -4164,9 +4164,9 @@
      54490
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.406,
    "budget": null,
    "over_budget": false,
@@ -4202,9 +4202,9 @@
      46140
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -1.884,
    "budget": null,
    "over_budget": false,
@@ -4240,9 +4240,9 @@
      51880
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.243,
    "budget": null,
    "over_budget": false,
@@ -4278,9 +4278,9 @@
      94230
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -4.889,
    "budget": null,
    "over_budget": false,
@@ -4316,9 +4316,9 @@
      105190
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -5.574,
    "budget": null,
    "over_budget": false,
@@ -4350,9 +4350,9 @@
      49666
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.104,
    "budget": null,
    "over_budget": false,
@@ -4388,9 +4388,9 @@
      37310
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -1.332,
    "budget": null,
    "over_budget": false,
@@ -4422,9 +4422,9 @@
      32554
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -1.035,
    "budget": null,
    "over_budget": false,
@@ -4456,9 +4456,9 @@
      41042
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -1.565,
    "budget": null,
    "over_budget": false,
@@ -4494,9 +4494,9 @@
      38300
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -1.394,
    "budget": null,
    "over_budget": false,
@@ -4534,9 +4534,9 @@
      21900
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.369,
    "budget": null,
    "over_budget": false,
@@ -4574,9 +4574,9 @@
      59720
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.732,
    "budget": null,
    "over_budget": false,
@@ -4608,9 +4608,9 @@
      24300
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.519,
    "budget": null,
    "over_budget": false,
@@ -4644,9 +4644,9 @@
      49340
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.084,
    "budget": null,
    "over_budget": false,
@@ -4682,9 +4682,9 @@
      81130
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -4.071,
    "budget": null,
    "over_budget": false,
@@ -4720,9 +4720,9 @@
      76480
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -3.78,
    "budget": null,
    "over_budget": false,
@@ -4758,9 +4758,9 @@
      58758
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.672,
    "budget": null,
    "over_budget": false,
@@ -4796,9 +4796,9 @@
      65474
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -3.092,
    "budget": null,
    "over_budget": false,
@@ -4834,9 +4834,9 @@
      39480
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -1.467,
    "budget": null,
    "over_budget": false,
@@ -4872,9 +4872,9 @@
      47150
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -1.947,
    "budget": null,
    "over_budget": false,
@@ -4910,9 +4910,9 @@
      53010
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.313,
    "budget": null,
    "over_budget": false,
@@ -4948,9 +4948,9 @@
      35110
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -1.194,
    "budget": null,
    "over_budget": false,
@@ -4982,9 +4982,9 @@
      72000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -3.5,
    "budget": null,
    "over_budget": false,
@@ -5020,9 +5020,9 @@
      52140
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.259,
    "budget": null,
    "over_budget": false,
@@ -5058,9 +5058,9 @@
      39310
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -1.457,
    "budget": null,
    "over_budget": false,
@@ -5092,9 +5092,9 @@
      77280
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -3.83,
    "budget": null,
    "over_budget": false,
@@ -5126,9 +5126,9 @@
      58685
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.668,
    "budget": null,
    "over_budget": false,
@@ -5160,9 +5160,9 @@
      55233
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.452,
    "budget": null,
    "over_budget": false,
@@ -5194,9 +5194,9 @@
      211694
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -12.231,
    "budget": null,
    "over_budget": false,
@@ -5228,9 +5228,9 @@
      42118
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -1.632,
    "budget": null,
    "over_budget": false,
@@ -5290,7 +5290,7 @@
      10770
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -0.077,
@@ -5332,7 +5332,7 @@
      16100
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -0.61,
@@ -5372,7 +5372,7 @@
      33330
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -2.333,
@@ -5410,7 +5410,7 @@
      47810
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -3.781,
@@ -5448,7 +5448,7 @@
      38780
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -2.878,
@@ -5518,7 +5518,7 @@
      21252
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -1.125,
@@ -5552,7 +5552,7 @@
      23667
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -1.367,
@@ -5590,7 +5590,7 @@
      24750
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -1.475,
@@ -5628,7 +5628,7 @@
      43470
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -3.347,
@@ -5666,7 +5666,7 @@
      81620
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -7.162,
@@ -5704,7 +5704,7 @@
      31824
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -2.182,
@@ -5738,7 +5738,7 @@
      67440
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -5.744,
@@ -5776,7 +5776,7 @@
      34050
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -2.405,
@@ -5814,7 +5814,7 @@
      39620
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -2.962,
@@ -5852,7 +5852,7 @@
      38010
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -2.801,
@@ -5886,7 +5886,7 @@
      13800
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -0.38,
@@ -5929,7 +5929,7 @@
      9800
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": 0.02,
@@ -5976,7 +5976,7 @@
      31890
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -2.189,
@@ -6014,7 +6014,7 @@
      30343
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -2.034,
@@ -6048,7 +6048,7 @@
      39210
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -2.921,
@@ -6102,9 +6102,9 @@
      24680
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": 0.013,
    "budget": null,
    "over_budget": false,
@@ -6140,9 +6140,9 @@
      27579
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.103,
    "budget": null,
    "over_budget": false,
@@ -6272,9 +6272,9 @@
      27989
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.12,
    "budget": null,
    "over_budget": false,
@@ -6367,9 +6367,9 @@
      26345
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.054,
    "budget": null,
    "over_budget": false,
@@ -6605,9 +6605,9 @@
      39900
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.596,
    "budget": null,
    "over_budget": false,
@@ -6647,9 +6647,9 @@
      36700
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.468,
    "budget": null,
    "over_budget": false,
@@ -6688,9 +6688,9 @@
      28450
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.138,
    "budget": null,
    "over_budget": false,
@@ -6722,9 +6722,9 @@
      27800
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.112,
    "budget": null,
    "over_budget": false,
@@ -6761,7 +6761,7 @@
      42310
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 8880,
    "discount": -3.765,
@@ -6799,7 +6799,7 @@
      26760
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 8880,
    "discount": -2.014,
@@ -6837,7 +6837,7 @@
      28910
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 8880,
    "discount": -2.256,
@@ -6875,7 +6875,7 @@
      70710
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 8880,
    "discount": -6.963,
@@ -6913,7 +6913,7 @@
      44640
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 8880,
    "discount": -4.027,
@@ -6951,7 +6951,7 @@
      49980
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 8880,
    "discount": -4.628,
@@ -6985,7 +6985,7 @@
      47817
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 8880,
    "discount": -4.385,
@@ -7057,7 +7057,7 @@
      94800
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -0.975,
@@ -7100,7 +7100,7 @@
      67000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -0.396,
@@ -7143,7 +7143,7 @@
      64980
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -0.354,
@@ -7215,7 +7215,7 @@
      239999
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 44490.0,
    "discount": -4.394,
@@ -7301,7 +7301,7 @@
      59900
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 44490.0,
    "discount": -0.346,
@@ -7339,10 +7339,10 @@
      45980
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16800,
-   "discount": -1.737,
+   "median": 16300.0,
+   "discount": -1.821,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -7381,10 +7381,10 @@
      51600
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16800,
-   "discount": -2.071,
+   "median": 16300.0,
+   "discount": -2.166,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -7415,10 +7415,10 @@
      45980
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16800,
-   "discount": -1.737,
+   "median": 16300.0,
+   "discount": -1.821,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -7458,10 +7458,10 @@
      31360
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16800,
-   "discount": -0.867,
+   "median": 16300.0,
+   "discount": -0.924,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -7506,10 +7506,10 @@
    "bids": 0,
    "end": 1798204523.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 41200.0,
-   "discount": -4.461,
+   "median": 40555.0,
+   "discount": -4.548,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -7553,10 +7553,10 @@
    "bids": 0,
    "end": 1798198473.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 41200.0,
-   "discount": 0.394,
+   "median": 40555.0,
+   "discount": 0.384,
    "budget": null,
    "over_budget": false,
    "deal": true,
@@ -7609,9 +7609,9 @@
      15800
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": 0.012,
    "budget": null,
    "over_budget": false,
@@ -7656,9 +7656,9 @@
      11800
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": 0.262,
    "budget": null,
    "over_budget": false,
@@ -7719,9 +7719,9 @@
      28000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.75,
    "budget": null,
    "over_budget": false,
@@ -7762,9 +7762,9 @@
      16800
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.05,
    "budget": null,
    "over_budget": false,
@@ -7805,9 +7805,9 @@
      19800
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.238,
    "budget": null,
    "over_budget": false,
@@ -7937,9 +7937,9 @@
      14500
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": 0.094,
    "budget": null,
    "over_budget": false,
@@ -7974,9 +7974,9 @@
      55000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -2.438,
    "budget": null,
    "over_budget": false,
@@ -8010,9 +8010,9 @@
      30000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.875,
    "budget": null,
    "over_budget": false,
@@ -8056,7 +8056,7 @@
    "bids": 0,
    "end": 1798154436.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9800,
    "discount": -2.673,
@@ -8292,10 +8292,10 @@
    "bids": 0,
    "end": 1798203704.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8500,
-   "discount": -4.859,
+   "median": 8400.0,
+   "discount": -4.929,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -8404,10 +8404,10 @@
    "bids": 0,
    "end": 1798682952.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8500,
-   "discount": -4.008,
+   "median": 8400.0,
+   "discount": -4.068,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -8446,10 +8446,10 @@
    "bids": 0,
    "end": 1798291460.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8500,
-   "discount": -3.824,
+   "median": 8400.0,
+   "discount": -3.881,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -8494,10 +8494,10 @@
    "bids": 0,
    "end": 1798205833.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8500,
-   "discount": -1.235,
+   "median": 8400.0,
+   "discount": -1.262,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -8592,10 +8592,10 @@
    "bids": 0,
    "end": 1798490995.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8500,
-   "discount": -3.682,
+   "median": 8400.0,
+   "discount": -3.738,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -8634,9 +8634,9 @@
      20000
     ]
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.25,
    "budget": null,
    "over_budget": false,
@@ -8909,7 +8909,7 @@
    "bids": 0,
    "end": 1798203215.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9900.0,
    "discount": -2.535,
@@ -8956,7 +8956,7 @@
    "bids": 0,
    "end": 1798332127.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9900.0,
    "discount": 0.194,
@@ -9006,7 +9006,7 @@
    "bids": 0,
    "end": 1798465781.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9900.0,
    "discount": -0.505,
@@ -9052,7 +9052,7 @@
    "bids": 0,
    "end": 1798279803.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9900.0,
    "discount": 0.143,
@@ -9177,7 +9177,7 @@
    "bids": 0,
    "end": 1798206012.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9900.0,
    "discount": -1.02,
@@ -9392,7 +9392,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m26620845528_7.jpg?1796887078",
     "https://static.mercdn.net/item/detail/orig/photos/m26620845528_8.jpg?1796887078"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -0.98,
@@ -9443,7 +9443,7 @@
    "bids": 0,
    "end": 1798196170.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9900.0,
    "discount": -1.707,
@@ -9491,10 +9491,10 @@
    "bids": 0,
    "end": 1798204493.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 76500.0,
-   "discount": -1.745,
+   "median": 78000,
+   "discount": -1.692,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -9535,10 +9535,10 @@
    "bids": 0,
    "end": 1798634625.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 76500.0,
-   "discount": -0.307,
+   "median": 78000,
+   "discount": -0.282,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -9594,7 +9594,7 @@
    "bids": 0,
    "end": 1798201434.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 16850.0,
    "discount": -0.291,
@@ -9639,7 +9639,7 @@
    "bids": 0,
    "end": 1798629666.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 16850.0,
    "discount": -3.036,
@@ -9682,7 +9682,7 @@
    "bids": 0,
    "end": 1798721673.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 16850.0,
    "discount": -1.136,
@@ -9718,9 +9718,9 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JYE8Mu6qmp5huEKqzpsGQ.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JYE8N69jmxSwA5QMdtK3h.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.488,
    "budget": null,
    "over_budget": false,
@@ -9905,7 +9905,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m94351353553_5.jpg?1794207096",
     "https://static.mercdn.net/item/detail/orig/photos/m94351353553_6.jpg?1794207096"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -0.46,
@@ -10033,7 +10033,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m25801469651_7.jpg?1771031952",
     "https://static.mercdn.net/item/detail/orig/photos/m25801469651_8.jpg?1771031952"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -0.5,
@@ -10070,7 +10070,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m38595834419_3.jpg?1718496589",
     "https://static.mercdn.net/item/detail/orig/photos/m38595834419_4.jpg?1718496589"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -1.0,
@@ -10112,7 +10112,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m74563363209_8.jpg?1724296144",
     "https://static.mercdn.net/item/detail/orig/photos/m74563363209_9.jpg?1724296144"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -0.556,
@@ -10202,9 +10202,9 @@
     "https://static.mercdn.net/item/detail/orig/photos/m59494126493_3.jpg?1796656317",
     "https://static.mercdn.net/item/detail/orig/photos/m59494126493_4.jpg?1796656317"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": 0.111,
    "budget": null,
    "over_budget": false,
@@ -10248,9 +10248,9 @@
    "photos": [
     "https://static.mercdn.net/item/detail/orig/photos/m89183441486_1.jpg?1795744836"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.032,
    "budget": null,
    "over_budget": false,
@@ -10332,9 +10332,9 @@
     "https://static.mercdn.net/item/detail/orig/photos/m48185206848_2.jpg?1795785979",
     "https://static.mercdn.net/item/detail/orig/photos/m48185206848_3.jpg?1795785979"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.12,
    "budget": null,
    "over_budget": false,
@@ -10367,9 +10367,9 @@
     "https://static.mercdn.net/item/detail/orig/photos/m19730830834_1.jpg?1794193277",
     "https://static.mercdn.net/item/detail/orig/photos/m19730830834_2.jpg?1794193277"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.26,
    "budget": null,
    "over_budget": false,
@@ -10403,9 +10403,9 @@
     "https://static.mercdn.net/item/detail/orig/photos/m75993012441_2.jpg?1793151486",
     "https://static.mercdn.net/item/detail/orig/photos/m75993012441_3.jpg?1793151486"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.119,
    "budget": null,
    "over_budget": false,
@@ -10492,9 +10492,9 @@
     "https://static.mercdn.net/item/detail/orig/photos/m51776789102_9.jpg?1769242017",
     "https://static.mercdn.net/item/detail/orig/photos/m51776789102_10.jpg?1769242017"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.188,
    "budget": null,
    "over_budget": false,
@@ -10532,9 +10532,9 @@
     "https://static.mercdn.net/item/detail/orig/photos/m16306712638_6.jpg?1746518062",
     "https://static.mercdn.net/item/detail/orig/photos/m16306712638_7.jpg?1746518062"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.188,
    "budget": null,
    "over_budget": false,
@@ -10583,9 +10583,9 @@
     "https://static.mercdn.net/item/detail/orig/photos/m13386850293_9.jpg?1762522575",
     "https://static.mercdn.net/item/detail/orig/photos/m13386850293_10.jpg?1762522575"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.62,
    "budget": null,
    "over_budget": false,
@@ -10625,9 +10625,9 @@
     "https://static.mercdn.net/item/detail/orig/photos/m30372833169_8.jpg?1758616892",
     "https://static.mercdn.net/item/detail/orig/photos/m30372833169_9.jpg?1758616892"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.624,
    "budget": null,
    "over_budget": false,
@@ -10666,9 +10666,9 @@
     "https://static.mercdn.net/item/detail/orig/photos/m13639430904_7.jpg?1758086399",
     "https://static.mercdn.net/item/detail/orig/photos/m13639430904_8.jpg?1758086399"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.504,
    "budget": null,
    "over_budget": false,
@@ -10700,9 +10700,9 @@
    "photos": [
     "https://static.mercdn.net/item/detail/orig/photos/m27061212879_1.jpg?1721285100"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.462,
    "budget": null,
    "over_budget": false,
@@ -10734,9 +10734,9 @@
    "photos": [
     "https://static.mercdn.net/item/detail/orig/photos/m50175280504_1.jpg?1775492253"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.56,
    "budget": null,
    "over_budget": false,
@@ -10771,9 +10771,9 @@
     "https://static.mercdn.net/item/detail/orig/photos/m42658668636_3.jpg?1726990243",
     "https://static.mercdn.net/item/detail/orig/photos/m42658668636_4.jpg?1726990243"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -1.667,
    "budget": null,
    "over_budget": false,
@@ -10809,9 +10809,9 @@
     "https://static.mercdn.net/item/detail/orig/photos/m27753790786_4.jpg?1726989093",
     "https://static.mercdn.net/item/detail/orig/photos/m27753790786_5.jpg?1726989093"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.244,
    "budget": null,
    "over_budget": false,
@@ -10843,9 +10843,9 @@
    "photos": [
     "https://static.mercdn.net/item/detail/orig/photos/m41375342596_1.jpg?1720628144"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.4,
    "budget": null,
    "over_budget": false,
@@ -10877,9 +10877,9 @@
    "photos": [
     "https://static.mercdn.net/item/detail/orig/photos/m97307257711_1.jpg?1716589596"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.6,
    "budget": null,
    "over_budget": false,
@@ -10911,9 +10911,9 @@
    "photos": [
     "https://static.mercdn.net/item/detail/orig/photos/m16273049903_1.jpg?1712845148"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.52,
    "budget": null,
    "over_budget": false,
@@ -10945,9 +10945,9 @@
    "photos": [
     "https://static.mercdn.net/item/detail/orig/photos/m99879338133_1.jpg?1712801848"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.6,
    "budget": null,
    "over_budget": false,
@@ -10979,9 +10979,9 @@
    "photos": [
     "https://static.mercdn.net/item/detail/orig/photos/m47840777274_1.jpg?1788275506"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 24999,
+   "median": 24999.5,
    "discount": -0.1,
    "budget": null,
    "over_budget": false,
@@ -11069,7 +11069,7 @@
    "bids": 0,
    "end": 1798378288.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9900.0,
    "discount": -1.697,
@@ -11118,7 +11118,7 @@
    "bids": 0,
    "end": 1798655042.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 16850.0,
    "discount": -4.336,
@@ -11166,7 +11166,7 @@
    "bids": 0,
    "end": 1798735312.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 16850.0,
    "discount": -4.336,
@@ -11217,7 +11217,7 @@
    "bids": 0,
    "end": 1798293955.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 16850.0,
    "discount": -6.3,
@@ -11266,7 +11266,7 @@
    "bids": 0,
    "end": 1798697450.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 16850.0,
    "discount": -7.605,
@@ -11353,7 +11353,7 @@
    "bids": 0,
    "end": 1798289824.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 16850.0,
    "discount": -3.273,
@@ -11488,7 +11488,7 @@
    "bids": 0,
    "end": 1798179717.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -0.898,
@@ -11527,9 +11527,9 @@
    "kind": "fixed",
    "buy_now": 14600,
    "bids": 0,
-   "end": 1798149446.0,
+   "end": 1798754246.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -0.514,
@@ -11576,7 +11576,7 @@
    "bids": 0,
    "end": 1798294517.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -0.846,
@@ -11618,7 +11618,7 @@
    "bids": 0,
    "end": 1798193843.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -0.659,
@@ -11659,7 +11659,7 @@
    "bids": 0,
    "end": 1798194663.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -0.514,
@@ -11704,7 +11704,7 @@
    "bids": 0,
    "end": 1798232889.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -0.141,
@@ -11744,7 +11744,7 @@
    "bids": 0,
    "end": 1798722943.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -5.144,
@@ -11793,7 +11793,7 @@
    "bids": 0,
    "end": 1798204460.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -0.431,
@@ -11833,7 +11833,7 @@
    "bids": 0,
    "end": 1798273340.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -4.071,
@@ -12015,7 +12015,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m30420624069_4.jpg?1797065103",
     "https://static.mercdn.net/item/detail/orig/photos/m30420624069_5.jpg?1797065103"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": 0.062,
@@ -12093,9 +12093,9 @@
     "https://static.mercdn.net/item/detail/orig/photos/m60810943769_1.jpg?1797067735",
     "https://static.mercdn.net/item/detail/orig/photos/m60810943769_2.jpg?1797067735"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.491,
    "budget": null,
    "over_budget": false,
@@ -12179,7 +12179,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m13321859021_8.jpg?1796636123",
     "https://static.mercdn.net/item/detail/orig/photos/m13321859021_9.jpg?1796636123"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -1.068,
@@ -12217,7 +12217,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m73605301921_4.jpg?1792326477",
     "https://static.mercdn.net/item/detail/orig/photos/m73605301921_5.jpg?1792326477"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -0.646,
@@ -12259,7 +12259,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m48940058210_8.jpg?1790384161",
     "https://static.mercdn.net/item/detail/orig/photos/m48940058210_9.jpg?1790384161"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -0.698,
@@ -12298,7 +12298,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m41150013864_5.jpg?1789842740",
     "https://static.mercdn.net/item/detail/orig/photos/m41150013864_6.jpg?1789842740"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -0.288,
@@ -12349,7 +12349,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m48962575532_9.jpg?1771429557",
     "https://static.mercdn.net/item/detail/orig/photos/m48962575532_10.jpg?1771429557"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -1.133,
@@ -12400,7 +12400,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m86988850368_9.jpg?1785272689",
     "https://static.mercdn.net/item/detail/orig/photos/m86988850368_10.jpg?1785272689"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -1.029,
@@ -12443,7 +12443,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m98818690797_9.jpg?1782650830",
     "https://static.mercdn.net/item/detail/orig/photos/m98818690797_10.jpg?1782650830"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -1.079,
@@ -12484,7 +12484,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m54432884068_7.jpg?1745234944",
     "https://static.mercdn.net/item/detail/orig/photos/m54432884068_8.jpg?1745234944"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -1.812,
@@ -12561,7 +12561,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m30637243026_3.jpg?1626352585",
     "https://static.mercdn.net/item/detail/orig/photos/m30637243026_4.jpg?1626352585"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -0.406,
@@ -12640,7 +12640,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m90233502266_9.jpg?1763284947",
     "https://static.mercdn.net/item/detail/orig/photos/m90233502266_10.jpg?1763284947"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 227200.0,
    "discount": -0.048,
@@ -12683,7 +12683,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m53999468430_9.jpg?1793025771",
     "https://static.mercdn.net/item/detail/orig/photos/m53999468430_10.jpg?1793025771"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 227200.0,
    "discount": 0.23,
@@ -12726,7 +12726,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m42510772397_9.jpg?1782219360",
     "https://static.mercdn.net/item/detail/orig/photos/m42510772397_10.jpg?1782219360"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 44490.0,
    "discount": 0.051,
@@ -12771,7 +12771,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m55577930251_7.jpg?1768964357",
     "https://static.mercdn.net/item/detail/orig/photos/m55577930251_8.jpg?1769415848"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 44490.0,
    "discount": -0.658,
@@ -12813,10 +12813,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m85739725042_8.jpg?1789005301",
     "https://static.mercdn.net/item/detail/orig/photos/m85739725042_9.jpg?1789005301"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16800,
-   "discount": -0.905,
+   "median": 16300.0,
+   "discount": -0.963,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -12856,10 +12856,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m20002716351_9.jpg?1749102850",
     "https://static.mercdn.net/item/detail/orig/photos/m20002716351_10.jpg?1749102850"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16800,
-   "discount": -0.929,
+   "median": 16300.0,
+   "discount": -0.988,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -12899,10 +12899,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m54269174406_9.jpg?1796980915",
     "https://static.mercdn.net/item/detail/orig/photos/m54269174406_10.jpg?1796980915"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16800,
-   "discount": -0.125,
+   "median": 16300.0,
+   "discount": -0.16,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -12985,10 +12985,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m67377268899_9.jpg?1739964130",
     "https://static.mercdn.net/item/detail/orig/photos/m67377268899_10.jpg?1739964130"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16800,
-   "discount": -0.548,
+   "median": 16300.0,
+   "discount": -0.595,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -13068,7 +13068,7 @@
    "bids": 0,
    "end": 1798352720.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -0.78,
@@ -13109,7 +13109,7 @@
    "bids": 0,
    "end": 1798151053.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -1.219,
@@ -13256,7 +13256,7 @@
    "bids": 0,
    "end": 1798649151.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -1.468,
@@ -13339,7 +13339,7 @@
    "bids": 0,
    "end": 1798191113.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -1.416,
@@ -13378,7 +13378,7 @@
    "bids": 0,
    "end": 1798375443.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -12.232,
@@ -13422,7 +13422,7 @@
    "bids": 0,
    "end": 1798205347.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -1.134,
@@ -13466,7 +13466,7 @@
    "bids": 0,
    "end": 1798377910.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -1.468,
@@ -13513,7 +13513,7 @@
    "bids": 0,
    "end": 1798206596.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -0.938,
@@ -13552,7 +13552,7 @@
    "bids": 0,
    "end": 1798377280.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -5.536,
@@ -13656,10 +13656,10 @@
    "bids": 0,
    "end": 1798203719.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 41200.0,
-   "discount": -0.424,
+   "median": 40555.0,
+   "discount": -0.446,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -13696,7 +13696,7 @@
    "bids": 0,
    "end": 1798227813.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -4.662,
@@ -13735,7 +13735,7 @@
    "bids": 0,
    "end": 1798215566.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": -5.093,
@@ -13988,7 +13988,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m45165444555_7.jpg?1797167362",
     "https://static.mercdn.net/item/detail/orig/photos/m45165444555_8.jpg?1797167362"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -0.458,
@@ -14141,7 +14141,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m40082137130_4.jpg?1797173941",
     "https://static.mercdn.net/item/detail/orig/photos/m40082137130_5.jpg?1797173941"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 4740.0,
    "discount": -0.203,
@@ -14234,10 +14234,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m16691041888_4.jpg?1797199545",
     "https://static.mercdn.net/item/detail/orig/photos/m16691041888_5.jpg?1797199545"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16800,
-   "discount": -0.161,
+   "median": 16300.0,
+   "discount": -0.196,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -14552,9 +14552,9 @@
     "https://static.mercdn.net/item/detail/orig/photos/m89752915161_9.jpg?1797229491",
     "https://static.mercdn.net/item/detail/orig/photos/m89752915161_10.jpg?1797229491"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.062,
    "budget": null,
    "over_budget": false,
@@ -14765,7 +14765,7 @@
    "bids": 0,
    "end": 1798244773.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 7361,
    "discount": -1.032,
@@ -14812,7 +14812,7 @@
    "bids": 0,
    "end": 1798290484.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 7361,
    "discount": -0.957,
@@ -14860,7 +14860,7 @@
    "bids": 0,
    "end": 1798379477.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 7361,
    "discount": -0.957,
@@ -14908,7 +14908,7 @@
    "bids": 0,
    "end": 1798677419.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 7361,
    "discount": -1.103,
@@ -14955,7 +14955,7 @@
    "bids": 0,
    "end": 1798379476.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 7361,
    "discount": -0.957,
@@ -15002,7 +15002,7 @@
    "bids": 0,
    "end": 1798379465.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 7361,
    "discount": -0.943,
@@ -15041,7 +15041,7 @@
    "bids": 0,
    "end": 1798206516.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 16850.0,
    "discount": -1.82,
@@ -15081,7 +15081,7 @@
    "bids": 0,
    "end": 1798375490.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 7361,
    "discount": -8.594,
@@ -15129,7 +15129,7 @@
    "bids": 0,
    "end": 1798587723.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 7361,
    "discount": -0.875,
@@ -15178,7 +15178,7 @@
    "bids": 0,
    "end": 1798587719.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 7361,
    "discount": -0.331,
@@ -15218,7 +15218,7 @@
    "bids": 0,
    "end": 1798258381.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 7361,
    "discount": -3.248,
@@ -15385,7 +15385,7 @@
    "bids": 0,
    "end": 1798703202.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 25800,
    "discount": 0.207,
@@ -15429,7 +15429,7 @@
    "bids": 0,
    "end": 1798154353.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 25800,
    "discount": -0.006,
@@ -15473,7 +15473,7 @@
    "bids": 0,
    "end": 1798511731.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 25800,
    "discount": -0.006,
@@ -15735,7 +15735,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m46565426359_1.jpg?1797310968",
     "https://static.mercdn.net/item/detail/orig/photos/m46565426359_2.jpg?1797310968"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -1.279,
@@ -15789,9 +15789,9 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JawPGaUJefTdrRGANjg9Y.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JawPGaY7ghNx3RTN73k7i.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.811,
    "budget": null,
    "over_budget": false,
@@ -15843,7 +15843,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JawPGmTxnEGfz8JVjzX3b.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JawPGmWVuxKQKk7ACdQ5c.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -4.051,
@@ -15939,10 +15939,10 @@
    "bids": 0,
    "end": 1798533108.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 41200.0,
-   "discount": -4.461,
+   "median": 40555.0,
+   "discount": -4.548,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -16338,7 +16338,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m14703561426_3.jpg?1797345896",
     "https://static.mercdn.net/item/detail/orig/photos/m14703561426_4.jpg?1797345896"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -0.853,
@@ -16408,7 +16408,7 @@
    "bids": 0,
    "end": 1798379086.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 25800,
    "discount": -0.305,
@@ -16454,7 +16454,7 @@
    "bids": 0,
    "end": 1798462870.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9643,
    "discount": 0.38,
@@ -16507,7 +16507,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m33741860939_8.jpg?1797041003",
     "https://static.mercdn.net/item/detail/orig/photos/m33741860939_9.jpg?1797041362"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 227200.0,
    "discount": 0.032,
@@ -16700,7 +16700,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m95438356548_9.jpg?1797408286",
     "https://static.mercdn.net/item/detail/orig/photos/m95438356548_10.jpg?1797408286"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48299.5,
    "discount": 0.131,
@@ -16762,7 +16762,7 @@
    "bids": 0,
    "end": 1798207124.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 25800,
    "discount": -0.309,
@@ -16817,7 +16817,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m72542082748_1.jpg?1797077257",
     "https://static.mercdn.net/item/detail/orig/photos/m72542082748_2.jpg?1797077257"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": 0.25,
@@ -17032,7 +17032,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m38738091601_9.jpg?1797429889",
     "https://static.mercdn.net/item/detail/orig/photos/m38738091601_10.jpg?1797429889"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 48000,
    "discount": -1.406,
@@ -17086,7 +17086,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m32737280823_8.jpg?1797449175",
     "https://static.mercdn.net/item/detail/orig/photos/m32737280823_9.jpg?1797449175"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -6.692,
@@ -17186,7 +17186,7 @@
    "bids": 0,
    "end": 1798719163.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 16850.0,
    "discount": -1.671,
@@ -17283,7 +17283,7 @@
    "bids": 0,
    "end": 1798681851.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 16850.0,
    "discount": -10.217,
@@ -17512,7 +17512,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m44137207663_7.jpg?1794144710",
     "https://static.mercdn.net/item/detail/orig/photos/m44137207663_8.jpg?1794144710"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17800,
    "discount": -0.685,
@@ -17690,7 +17690,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m39720453423_9.jpg?1797660406",
     "https://static.mercdn.net/item/detail/orig/photos/m39720453423_10.jpg?1797660406"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": -0.604,
@@ -17737,7 +17737,7 @@
    "bids": 0,
    "end": 1798286723.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 9900.0,
    "discount": 0.293,
@@ -17779,7 +17779,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m69969521747_8.jpg?1797668212",
     "https://static.mercdn.net/item/detail/orig/photos/m69969521747_9.jpg?1797668212"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -0.9,
@@ -17822,7 +17822,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m28578780669_9.jpg?1789458269",
     "https://static.mercdn.net/item/detail/orig/photos/m28578780669_10.jpg?1789458269"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 47999,
    "discount": -0.146,
@@ -17905,7 +17905,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m77149105936_9.jpg?1797678204",
     "https://static.mercdn.net/item/detail/orig/photos/m77149105936_10.jpg?1797678204"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -0.548,
@@ -17953,10 +17953,10 @@
    "bids": 0,
    "end": 1798374599.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 76500.0,
-   "discount": -0.986,
+   "median": 78000,
+   "discount": -0.947,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -18007,7 +18007,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m89181802367_4.jpg?1797735836",
     "https://static.mercdn.net/item/detail/orig/photos/m89181802367_5.jpg?1797735836"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 17550,
    "discount": -0.168,
@@ -18091,7 +18091,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m63571199948_9.jpg?1797749301",
     "https://static.mercdn.net/item/detail/orig/photos/m63571199948_10.jpg?1797749301"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 10000.0,
    "discount": -0.198,
@@ -18182,10 +18182,10 @@
    "bids": 0,
    "end": 1798337850.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8500,
-   "discount": -4.271,
+   "median": 8400.0,
+   "discount": -4.333,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -18229,10 +18229,10 @@
    "bids": 0,
    "end": 1798369429.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 50900.0,
-   "discount": 0.028,
+   "median": 52000,
+   "discount": 0.048,
    "budget": 48000,
    "deal": false,
    "over_budget": true,
@@ -18275,10 +18275,10 @@
    "bids": 0,
    "end": 1798370821.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
-   "median": 8500,
-   "discount": -10.492,
+   "median": 8400.0,
+   "discount": -10.629,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -18366,7 +18366,7 @@
    "bids": 0,
    "end": 1798469063.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 25800,
    "discount": -0.333,
@@ -18424,7 +18424,7 @@
    "bids": 0,
    "end": 1798463616.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "median": 25800,
    "discount": -0.364,
@@ -18518,10 +18518,10 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JUtiMzaBojTYNf5HH4pZA.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JUtiMzsabK4mYTdEpKdDC.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": 0.02,
    "budget": null,
    "over_budget": false,
@@ -18561,10 +18561,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m79171158404_9.jpg?1777464444",
     "https://static.mercdn.net/item/detail/orig/photos/m79171158404_10.jpg?1777464444"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": -0.538,
    "budget": null,
    "over_budget": false,
@@ -18604,10 +18604,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m35759940600_9.jpg?1779788453",
     "https://static.mercdn.net/item/detail/orig/photos/m35759940600_10.jpg?1779788453"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": 0.118,
    "budget": null,
    "over_budget": false,
@@ -18649,10 +18649,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m17856694444_7.jpg?1794535164",
     "https://static.mercdn.net/item/detail/orig/photos/m17856694444_8.jpg?1794535164"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": -0.377,
    "budget": null,
    "over_budget": false,
@@ -18683,10 +18683,10 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JXqFM2Fo8YQJZjwtZMkEj.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": -1.402,
    "budget": null,
    "over_budget": false,
@@ -18765,10 +18765,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m46672902509_5.jpg?1793276387",
     "https://static.mercdn.net/item/detail/orig/photos/m46672902509_6.jpg?1793276387"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": -0.382,
    "budget": null,
    "over_budget": false,
@@ -18804,10 +18804,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m58218185793_5.jpg?1793901639",
     "https://static.mercdn.net/item/detail/orig/photos/m58218185793_6.jpg?1793901639"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": -0.315,
    "budget": null,
    "over_budget": false,
@@ -18845,10 +18845,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m60199779598_7.jpg?1790856089",
     "https://static.mercdn.net/item/detail/orig/photos/m60199779598_8.jpg?1790856089"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": -0.798,
    "budget": null,
    "over_budget": false,
@@ -18879,10 +18879,10 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JS85GvsVNYdEDxxYcxHGg.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": -1.519,
    "budget": null,
    "over_budget": false,
@@ -18913,10 +18913,10 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/tA3fEVKdbR7dogTW8qmpn5.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": -1.588,
    "budget": null,
    "over_budget": false,
@@ -18947,10 +18947,10 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/eDdwimzfSjDiZgfyBjVzzK.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": -1.311,
    "budget": null,
    "over_budget": false,
@@ -18985,10 +18985,10 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JMxwD3sdkZCJ59bBnYwjQ.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": -0.94,
    "budget": null,
    "over_budget": false,
@@ -19019,10 +19019,10 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/NfLM5gaDLxhVY7bfBjVfk.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": -1.389,
    "budget": null,
    "over_budget": false,
@@ -19060,10 +19060,10 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JZikC2b6QZeCSvchSH4GS.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JZikC2QxEFBMpYr3M3c9e.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 24999,
+   "median": 24999.5,
    "discount": 0.048,
    "budget": null,
    "over_budget": false,
@@ -19102,10 +19102,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m61191678488_8.jpg?1785757100",
     "https://static.mercdn.net/item/detail/orig/photos/m61191678488_9.jpg?1785757100"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": -0.446,
    "budget": null,
    "over_budget": false,
@@ -19145,10 +19145,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m66690126166_9.jpg?1785746005",
     "https://static.mercdn.net/item/detail/orig/photos/m66690126166_10.jpg?1785746005"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": 0.108,
    "budget": null,
    "over_budget": false,
@@ -19184,10 +19184,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m48138164024_5.jpg?1774174169",
     "https://static.mercdn.net/item/detail/orig/photos/m48138164024_6.jpg?1774174169"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 65000,
+   "median": 65000.0,
    "discount": -0.026,
    "budget": null,
    "over_budget": false,
@@ -19295,11 +19295,11 @@
    "bids": 13,
    "end": 1798468767.0,
    "low_start": true,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 50900.0,
-   "discount": 0.799,
+   "median": 52000,
+   "discount": 0.804,
    "budget": 48000,
    "deal": true,
    "over_budget": false,
@@ -19342,11 +19342,11 @@
    "bids": 0,
    "end": 1798289552.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 8500,
-   "discount": -1.353,
+   "median": 8400.0,
+   "discount": -1.381,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -19427,7 +19427,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m83238423121_9.jpg?1797846445",
     "https://static.mercdn.net/item/detail/orig/photos/m83238423121_10.jpg?1797846445"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 47999,
@@ -19546,11 +19546,11 @@
    "bids": 0,
    "end": 1798379017.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 6779.5,
-   "discount": -1.54,
+   "median": 6700,
+   "discount": -1.57,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -19594,11 +19594,11 @@
    "bids": 0,
    "end": 1798375682.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 6779.5,
-   "discount": -2.953,
+   "median": 6700,
+   "discount": -3.0,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -19714,7 +19714,7 @@
    "bids": 0,
    "end": 1798203627.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 48450.0,
@@ -19761,7 +19761,7 @@
    "bids": 0,
    "end": 1798366962.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 48450.0,
@@ -19806,7 +19806,7 @@
    "bids": 0,
    "end": 1798180799.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 48450.0,
@@ -19854,7 +19854,7 @@
    "bids": 0,
    "end": 1798206698.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 48450.0,
@@ -19903,7 +19903,7 @@
    "bids": 0,
    "end": 1798207379.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 48450.0,
@@ -19950,7 +19950,7 @@
    "bids": 0,
    "end": 1798268781.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 48450.0,
@@ -19998,7 +19998,7 @@
    "bids": 0,
    "end": 1798368911.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 48450.0,
@@ -20044,7 +20044,7 @@
    "bids": 0,
    "end": 1798359641.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 162340.0,
@@ -20087,7 +20087,7 @@
    "bids": 0,
    "end": 1798201802.0,
    "low_start": true,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 162340.0,
@@ -20127,7 +20127,7 @@
    "bids": 0,
    "end": 1798379767.0,
    "low_start": true,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 162340.0,
@@ -20167,7 +20167,7 @@
    "bids": 0,
    "end": 1798379680.0,
    "low_start": true,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 162340.0,
@@ -20215,7 +20215,7 @@
    "bids": 0,
    "end": 1798448530.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 162340.0,
@@ -20263,7 +20263,7 @@
    "bids": 0,
    "end": 1798289798.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 162340.0,
@@ -20368,7 +20368,7 @@
    "bids": 19,
    "end": 1798376479.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 40000,
@@ -20412,7 +20412,7 @@
    "bids": 0,
    "end": 1798546317.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 40000,
@@ -20508,11 +20508,11 @@
    "bids": 48,
    "end": 1798376357.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 41200.0,
-   "discount": -0.238,
+   "median": 40555.0,
+   "discount": -0.258,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -20649,7 +20649,7 @@
    "bids": 0,
    "end": 1798462523.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 40000,
@@ -20754,11 +20754,11 @@
    "bids": 0,
    "end": 1798204707.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 15525.0,
-   "discount": -0.121,
+   "median": 15500,
+   "discount": -0.123,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -20890,13 +20890,13 @@
    "bids": 0,
    "end": 1798203692.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [
     "現状渡し"
    ],
-   "median": 15525.0,
-   "discount": -0.082,
+   "median": 15500,
+   "discount": -0.084,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -20977,7 +20977,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m62997015206_4.jpg?1795326704",
     "https://static.mercdn.net/item/detail/orig/photos/m62997015206_5.jpg?1795326704"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 17550,
@@ -21015,10 +21015,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m87173549277_4.jpg?1797945018",
     "https://static.mercdn.net/item/detail/orig/photos/m87173549277_5.jpg?1797945018"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 24999,
+   "median": 24999.5,
    "discount": 0.248,
    "budget": null,
    "over_budget": false,
@@ -21051,12 +21051,12 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JbGqzeRqXc8i4x2mGWcrm.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JbGqzeSnSAFVKEpGsymh7.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [
     "現状渡し"
    ],
-   "median": 24999,
+   "median": 24999.5,
    "discount": 0.216,
    "budget": null,
    "over_budget": false,
@@ -21097,11 +21097,11 @@
    "bids": 0,
    "end": 1798469010.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 8500,
-   "discount": 0.435,
+   "median": 8400.0,
+   "discount": 0.429,
    "budget": null,
    "over_budget": false,
    "deal": true,
@@ -21144,11 +21144,11 @@
    "bids": 2,
    "end": 1798464155.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 8500,
-   "discount": -1.647,
+   "median": 8400.0,
+   "discount": -1.679,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -21237,7 +21237,7 @@
    "bids": 64,
    "end": 1798378174.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 55700.5,
@@ -21281,7 +21281,7 @@
    "bids": 0,
    "end": 1798197107.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 55700.5,
@@ -21325,7 +21325,7 @@
    "bids": 0,
    "end": 1798197090.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 55700.5,
@@ -21372,7 +21372,7 @@
    "bids": 0,
    "end": 1798575852.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 7361,
@@ -21413,7 +21413,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m72806020334_3.jpg?1798008030",
     "https://static.mercdn.net/item/detail/orig/photos/m72806020334_4.jpg?1798008030"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 17550,
@@ -21460,10 +21460,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m50840832423_9.jpg?1798007544",
     "https://static.mercdn.net/item/detail/orig/photos/m50840832423_10.jpg?1798007544"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.594,
    "budget": null,
    "over_budget": false,
@@ -21499,7 +21499,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m81668136858_5.jpg?1798007818",
     "https://static.mercdn.net/item/detail/orig/photos/m81668136858_6.jpg?1798007818"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 10000.0,
@@ -21547,7 +21547,7 @@
    "bids": 0,
    "end": 1798205034.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 48450.0,
@@ -21586,10 +21586,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m30729722760_5.jpg?1797979191",
     "https://static.mercdn.net/item/detail/orig/photos/m30729722760_6.jpg?1797979191"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.019,
    "budget": null,
    "over_budget": false,
@@ -21629,10 +21629,10 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JbDySkTJR4VitxMAEdSJm.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JbDySifSo8GyjubVutnNQ.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.113,
    "budget": null,
    "over_budget": false,
@@ -21672,10 +21672,10 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JZE35W4CgHrxtvG9hmcjd.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JZE35WFaUoRa72iq4Luwt.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.03,
    "budget": null,
    "over_budget": false,
@@ -21715,10 +21715,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m62295791762_9.jpg?1797281776",
     "https://static.mercdn.net/item/detail/orig/photos/m62295791762_10.jpg?1797281776"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.08,
    "budget": null,
    "over_budget": false,
@@ -21754,10 +21754,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m56937041845_5.jpg?1797151783",
     "https://static.mercdn.net/item/detail/orig/photos/m56937041845_6.jpg?1797151783"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.2,
    "budget": null,
    "over_budget": false,
@@ -21797,10 +21797,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m54760074012_9.jpg?1793905615",
     "https://static.mercdn.net/item/detail/orig/photos/m54760074012_10.jpg?1793905615"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": 0.088,
    "budget": null,
    "over_budget": false,
@@ -21837,10 +21837,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m18817274845_6.jpg?1796798333",
     "https://static.mercdn.net/item/detail/orig/photos/m18817274845_7.jpg?1796798333"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.2,
    "budget": null,
    "over_budget": false,
@@ -21873,10 +21873,10 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JadHMD5LqHMXN2ZUeiyyt.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JadHMFMf9im54zkzf52qD.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.163,
    "budget": null,
    "over_budget": false,
@@ -21916,10 +21916,10 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JaaBSiRsDhLeoxw9zJ9Mw.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JaaBSh3nWW3puGrGiJxPn.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.08,
    "budget": null,
    "over_budget": false,
@@ -21950,10 +21950,10 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JXpMqLuYiDLBnYekoqZc6.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -2.037,
    "budget": null,
    "over_budget": false,
@@ -21986,10 +21986,10 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2Ja8kxTwkUky8CBgVpRLt3.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2Ja8kxU2Ezi7VonhTevcds.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.153,
    "budget": null,
    "over_budget": false,
@@ -22029,10 +22029,10 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JZyW9z9pEQqGUDiATF5ZY.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JZyW9yywUFJcNFMZfyHdc.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": 0.07,
    "budget": null,
    "over_budget": false,
@@ -22072,10 +22072,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m31710228143_9.jpg?1795237277",
     "https://static.mercdn.net/item/detail/orig/photos/m31710228143_10.jpg?1795237277"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.2,
    "budget": null,
    "over_budget": false,
@@ -22112,10 +22112,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m33607638208_6.jpg?1794894055",
     "https://static.mercdn.net/item/detail/orig/photos/m33607638208_7.jpg?1794894055"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": 0.0,
    "budget": null,
    "over_budget": false,
@@ -22155,10 +22155,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m91567621726_9.jpg?1795001210",
     "https://static.mercdn.net/item/detail/orig/photos/m91567621726_10.jpg?1795501585"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.147,
    "budget": null,
    "over_budget": false,
@@ -22191,10 +22191,10 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JZBQpYfHE7AHbMsT2UCma.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JZBQpYycPXcJ8ni9snREk.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.092,
    "budget": null,
    "over_budget": false,
@@ -22234,10 +22234,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m62832400098_9.jpg?1794153519",
     "https://static.mercdn.net/item/detail/orig/photos/m62832400098_10.jpg?1794153519"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.339,
    "budget": null,
    "over_budget": false,
@@ -22277,10 +22277,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m31315481710_9.jpg?1791527077",
     "https://static.mercdn.net/item/detail/orig/photos/m31315481710_10.jpg?1791527077"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.456,
    "budget": null,
    "over_budget": false,
@@ -22320,10 +22320,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m83129026394_9.jpg?1790122574",
     "https://static.mercdn.net/item/detail/orig/photos/m83129026394_10.jpg?1790122574"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.3,
    "budget": null,
    "over_budget": false,
@@ -22354,10 +22354,10 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JZ3678yav2GaywonyF2t2.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -1.829,
    "budget": null,
    "over_budget": false,
@@ -22388,10 +22388,10 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JPrdJmkzSMUQzZsdvyQDM.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.746,
    "budget": null,
    "over_budget": false,
@@ -22422,10 +22422,10 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JNxqgTLJH3VnjoXzFa59M.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.946,
    "budget": null,
    "over_budget": false,
@@ -22456,10 +22456,10 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/ojuAXqbeZe4DSkcgiTss2R.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -2.011,
    "budget": null,
    "over_budget": false,
@@ -22490,10 +22490,10 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JYmJ7KsojSgpu6ADbSnU4.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -2.15,
    "budget": null,
    "over_budget": false,
@@ -22524,10 +22524,10 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/4J2nBPUFzLj2cY88fMtzy5.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -1.39,
    "budget": null,
    "over_budget": false,
@@ -22618,10 +22618,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m85625204452_9.jpg?1797693672",
     "https://static.mercdn.net/item/detail/orig/photos/m85625204452_10.jpg?1797693672"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -1.133,
    "budget": null,
    "over_budget": false,
@@ -22656,10 +22656,10 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JZb9wSUEQN8RQa5Dh2DfR.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JZb9wSUYC66mer2rfFC2V.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.083,
    "budget": null,
    "over_budget": false,
@@ -22699,10 +22699,10 @@
     "https://static.mercdn.net/item/detail/orig/photos/m72190188669_9.jpg?1790160039",
     "https://static.mercdn.net/item/detail/orig/photos/m72190188669_10.jpg?1790160039"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.083,
    "budget": null,
    "over_budget": false,
@@ -22745,7 +22745,7 @@
    "bids": 0,
    "end": 1798184429.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 55700.5,
@@ -22793,7 +22793,7 @@
    "bids": 0,
    "end": 1798636309.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 55700.5,
@@ -22841,7 +22841,7 @@
    "bids": 0,
    "end": 1798226448.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 55700.5,
@@ -22880,7 +22880,7 @@
    "bids": 0,
    "end": 1798291951.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 55700.5,
@@ -22959,7 +22959,7 @@
    "bids": 0,
    "end": 1798361232.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 55700.5,
@@ -22998,7 +22998,7 @@
    "bids": 0,
    "end": 1798369012.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 55700.5,
@@ -23046,10 +23046,10 @@
    "bids": 0,
    "end": 1798549306.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
+   "median": 48501,
    "discount": -0.089,
    "budget": null,
    "over_budget": false,
@@ -23094,10 +23094,10 @@
    "bids": 0,
    "end": 1798207343.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
+   "median": 48501,
    "discount": -0.377,
    "budget": null,
    "over_budget": false,
@@ -23151,12 +23151,12 @@
    "bids": 51,
    "end": 1798288226.0,
    "low_start": true,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [
     "現状渡し"
    ],
-   "median": 48500.5,
+   "median": 48501,
    "discount": 0.956,
    "budget": null,
    "over_budget": false,
@@ -23194,10 +23194,10 @@
    "bids": 0,
    "end": 1798163328.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
+   "median": 48501,
    "discount": -0.429,
    "budget": null,
    "over_budget": false,
@@ -23242,10 +23242,10 @@
    "bids": 0,
    "end": 1798179106.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
+   "median": 48501,
    "discount": -0.336,
    "budget": null,
    "over_budget": false,
@@ -23284,10 +23284,10 @@
    "bids": 0,
    "end": 1798737279.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
+   "median": 48501,
    "discount": -0.416,
    "budget": null,
    "over_budget": false,
@@ -23332,11 +23332,11 @@
    "bids": 0,
    "end": 1798180015.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
-   "discount": -0.151,
+   "median": 48501,
+   "discount": -0.15,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -23384,10 +23384,10 @@
    "bids": 0,
    "end": 1798313887.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
+   "median": 48501,
    "discount": -0.127,
    "budget": null,
    "over_budget": false,
@@ -23427,10 +23427,10 @@
    "bids": 0,
    "end": 1798723496.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
+   "median": 48501,
    "discount": -0.356,
    "budget": null,
    "over_budget": false,
@@ -23475,10 +23475,10 @@
    "bids": 0,
    "end": 1798296241.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
+   "median": 48501,
    "discount": -0.274,
    "budget": null,
    "over_budget": false,
@@ -23516,10 +23516,10 @@
    "bids": 0,
    "end": 1798162094.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
+   "median": 48501,
    "discount": -0.34,
    "budget": null,
    "over_budget": false,
@@ -23555,10 +23555,10 @@
    "bids": 0,
    "end": 1798373942.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
+   "median": 48501,
    "discount": -1.424,
    "budget": null,
    "over_budget": false,
@@ -23643,10 +23643,10 @@
    "bids": 0,
    "end": 1798206602.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
+   "median": 48501,
    "discount": -1.131,
    "budget": null,
    "over_budget": false,
@@ -23682,10 +23682,10 @@
    "bids": 0,
    "end": 1798426834.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
+   "median": 48501,
    "discount": -0.982,
    "budget": null,
    "over_budget": false,
@@ -23718,7 +23718,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JbKCAD7RMKNAV8GvzJCTB.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JbKCADhtjeHeg2Kx5JymU.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 10000.0,
@@ -23797,7 +23797,7 @@
    "bids": 0,
    "end": 1798623283.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 7361,
@@ -23838,7 +23838,7 @@
    "bids": 0,
    "end": 1798656258.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 7361,
@@ -23883,7 +23883,7 @@
    "bids": 0,
    "end": 1798283751.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 16850.0,
@@ -23930,7 +23930,7 @@
    "bids": 0,
    "end": 1798200191.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 48450.0,
@@ -23974,11 +23974,11 @@
    "bids": 0,
    "end": 1798287479.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 15525.0,
-   "discount": -0.192,
+   "median": 15500,
+   "discount": -0.194,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -24022,11 +24022,11 @@
    "bids": 0,
    "end": 1798201640.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 41200.0,
-   "discount": -1.402,
+   "median": 40555.0,
+   "discount": -1.441,
    "budget": null,
    "over_budget": false,
    "deal": false,
@@ -24069,7 +24069,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m67449928841_9.jpg?1792770184",
     "https://static.mercdn.net/item/detail/orig/photos/m67449928841_10.jpg?1792770184"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24105,7 +24105,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JbJnnDL5nAJJtwidz5d9K.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JbJnnDDkNxFn6ucxBQJj8.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [
     "現状渡し"
@@ -24154,7 +24154,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2Jaf4fmyhKSoZEGza5PkBD.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2Jaf4fuMAwnAkJRW8bEnZP.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24190,7 +24190,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JbGis5vfDcjW6kbz8CdwH.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JbGis5yCKWWvNFJBFgWjG.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [
     "現状渡し"
@@ -24235,7 +24235,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JbGNLZM7SFe9bTfUMSbsW.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JbGNLZLA86M4nWof239RY.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24277,7 +24277,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JbCECJ3jd9W84WEcELgSu.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JbCECHqg7ib4EmUka5y4a.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24320,7 +24320,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m76381612791_9.jpg?1797577449",
     "https://static.mercdn.net/item/detail/orig/photos/m76381612791_10.jpg?1797577449"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24359,7 +24359,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m60201361306_5.jpg?1797377662",
     "https://static.mercdn.net/item/detail/orig/photos/m60201361306_6.jpg?1797377662"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24395,7 +24395,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m62965076627_2.jpg?1783386553",
     "https://static.mercdn.net/item/detail/orig/photos/m62965076627_3.jpg?1783386553"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24442,7 +24442,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m55176548680_9.jpg?1795329198",
     "https://static.mercdn.net/item/detail/orig/photos/m55176548680_10.jpg?1795329198"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24485,7 +24485,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JYmAAyUFJJh5YtUD97Tkc.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JYmAAxoHc2vjcW2b7qjTP.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24519,7 +24519,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JXptVefpLETjLHzjBNoe5.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24562,7 +24562,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JWB3QdmeMwZf7VUNghUXL.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JWB3QdADwvKj5rupxsBRA.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24605,7 +24605,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JYPnUYCjkANaMhj5LCLXm.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JYPnUYDhCMAaLRadURtBn.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24646,7 +24646,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m73725055847_7.jpg?1787110186",
     "https://static.mercdn.net/item/detail/orig/photos/m73725055847_8.jpg?1787110186"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24693,7 +24693,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m21951511618_9.jpg?1791552144",
     "https://static.mercdn.net/item/detail/orig/photos/m21951511618_10.jpg?1791552144"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24732,7 +24732,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JXm3H6b2H7SJKHaLsdbec.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JXm3H6YBAwrxXXuFMXtvU.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24766,7 +24766,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JNyz6iHbwxd77HLGr3zRK.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24800,7 +24800,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/ZtnacShGwS6VWF7wM7G7dS.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24834,7 +24834,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/MCe8cRo95nFJLTQNUTukcG.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24877,7 +24877,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m67931373339_9.jpg?1758272560",
     "https://static.mercdn.net/item/detail/orig/photos/m67931373339_10.jpg?1758272560"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24911,7 +24911,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JNfdGEjfEmyJr27XoY7vD.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24945,7 +24945,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JRqtix9MDhFAsQtPrC5AE.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -24979,7 +24979,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/CyXLkoTQcsedFGLZRPhkVU.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -25013,7 +25013,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/McW6Ky3MFouJwWp5doS4ni.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -25047,7 +25047,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/NhPoXpTsEkvmPReKx7WT4b.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -25081,7 +25081,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/LrC3HHJZGkYWmuZtmSdJtn.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -25129,7 +25129,7 @@
    "bids": 0,
    "end": 1798552405.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 52800,
@@ -25176,7 +25176,7 @@
    "bids": 0,
    "end": 1798351295.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 52800,
@@ -25223,7 +25223,7 @@
    "bids": 0,
    "end": 1798206456.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 52800,
@@ -25267,7 +25267,7 @@
    "bids": 0,
    "end": 1798197997.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 52800,
@@ -25309,7 +25309,7 @@
    "bids": 0,
    "end": 1798378619.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 52800,
@@ -25354,7 +25354,7 @@
    "bids": 0,
    "end": 1798398704.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 52800,
@@ -25393,7 +25393,7 @@
    "bids": 0,
    "end": 1798289870.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 52800,
@@ -25441,7 +25441,7 @@
    "bids": 0,
    "end": 1798179952.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 52800,
@@ -25480,7 +25480,7 @@
    "bids": 0,
    "end": 1798376637.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 52800,
@@ -25519,7 +25519,7 @@
    "bids": 0,
    "end": 1798270513.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 52800,
@@ -25566,7 +25566,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m26934808434_9.jpg?1793878175",
     "https://static.mercdn.net/item/detail/orig/photos/m26934808434_10.jpg?1793878175"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -25613,7 +25613,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m28381214505_9.jpg?1797778156",
     "https://static.mercdn.net/item/detail/orig/photos/m28381214505_10.jpg?1797778156"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -25656,7 +25656,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JXE2wwYPZJuSteEsu5fQY.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JXE2wxd5cUg8bs8Lbxeay.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -25703,7 +25703,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m53624328795_9.jpg?1797158725",
     "https://static.mercdn.net/item/detail/orig/photos/m53624328795_10.jpg?1797158725"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -25758,7 +25758,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JbJcpCUstbWFUiZ6pEDxK.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JbJcpCZL5FHDp2gsVT9DD.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -25796,7 +25796,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m84780795888_4.jpg?1796260769",
     "https://static.mercdn.net/item/detail/orig/photos/m84780795888_5.jpg?1796260769"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -25836,7 +25836,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m42235902314_6.jpg?1797372124",
     "https://static.mercdn.net/item/detail/orig/photos/m42235902314_7.jpg?1797372124"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -25879,7 +25879,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2Jb3rDwDT6EgeAc3YbbszL.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2Jb3rDvsAKtZHfqQ2qcxx5.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -25922,7 +25922,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m89968071372_9.jpg?1795648839",
     "https://static.mercdn.net/item/detail/orig/photos/m89968071372_10.jpg?1795648839"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -25961,7 +25961,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m96095863720_5.jpg?1797377606",
     "https://static.mercdn.net/item/detail/orig/photos/m96095863720_6.jpg?1797377606"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26004,7 +26004,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m56005471067_9.jpg?1797044372",
     "https://static.mercdn.net/item/detail/orig/photos/m56005471067_10.jpg?1797044372"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26044,7 +26044,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m77180969022_6.jpg?1781094575",
     "https://static.mercdn.net/item/detail/orig/photos/m77180969022_7.jpg?1781094575"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26091,7 +26091,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m82204599146_9.jpg?1795834631",
     "https://static.mercdn.net/item/detail/orig/photos/m82204599146_10.jpg?1795834631"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26138,7 +26138,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m16184846182_9.jpg?1796798121",
     "https://static.mercdn.net/item/detail/orig/photos/m16184846182_10.jpg?1796798121"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26177,7 +26177,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m68478572640_5.jpg?1796741607",
     "https://static.mercdn.net/item/detail/orig/photos/m68478572640_6.jpg?1796741607"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26224,7 +26224,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m35881294642_9.jpg?1790178756",
     "https://static.mercdn.net/item/detail/orig/photos/m35881294642_10.jpg?1790178756"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26267,7 +26267,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m74044868758_9.jpg?1795792237",
     "https://static.mercdn.net/item/detail/orig/photos/m74044868758_10.jpg?1795792237"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26306,7 +26306,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JaCBB4t8yQQwfXr7JZbWi.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JaCBB4zU3j2QTtSkc2NUR.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26349,7 +26349,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JZxAm7Eb2E9LCG2Rjsb6Z.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JZxAmAvavtcRRjwpmzExe.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26391,7 +26391,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JVkwArHAEJ8RtDsF8tjHr.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JVkwApZ6rj3sAgiYCytAX.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26427,7 +26427,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JYokKZ9B43y2Teaq5YvUW.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JYokKZgAq838BJN82NMcU.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26474,7 +26474,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JYKzgkiqCWfrRnHbsCFW9.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JYKzgktf7UrK4Hwxk9hE4.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26515,7 +26515,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JWVrz2FToU7vxTwkqyou4.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JWVs8Py5Ytbmno5Dgagzh.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26552,7 +26552,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m46956395903_3.jpg?1774189189",
     "https://static.mercdn.net/item/detail/orig/photos/m46956395903_4.jpg?1774189189"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26586,7 +26586,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JNyUWFdJdrQTegjvqYWsH.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26620,7 +26620,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JP24k6dHJFAiiwfA7GsnG.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26654,7 +26654,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JNegqbj5T85m8N8gfqjTz.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26688,7 +26688,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JPomXc2wAhtNyKk3ACrFs.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26722,7 +26722,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/6sLnTFV3niBoR444oijX6K.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26756,7 +26756,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/TEcKfKqveZUb6sqbgkCwYG.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26792,7 +26792,7 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JQGpWzt4bSmvNF5EztB7D.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JQGpX37xas5GVazDoWZUV.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26826,7 +26826,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JYmVD4ocT4qzXwPaS8n8c.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26860,7 +26860,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/2JYwoeFQjfuLAr3SdNeAHZ.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26894,7 +26894,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/PgZg7Ntvskhidx3fVtohQZ.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26928,7 +26928,7 @@
    "photos": [
     "https://assets.mercari-shops-static.com/-/large/plain/jbGjfDaGA9JwGdyaaVGGRR.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 39650.0,
@@ -26976,7 +26976,7 @@
    "bids": 0,
    "end": 1798455840.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27029,7 +27029,7 @@
    "bids": 9,
    "end": 1798373173.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27077,7 +27077,7 @@
    "bids": 0,
    "end": 1798725140.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27121,7 +27121,7 @@
    "bids": 0,
    "end": 1798197996.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27165,7 +27165,7 @@
    "bids": 0,
    "end": 1798184976.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27210,7 +27210,7 @@
    "bids": 0,
    "end": 1798204740.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27258,7 +27258,7 @@
    "bids": 0,
    "end": 1798492443.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27299,7 +27299,7 @@
    "bids": 0,
    "end": 1798182001.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27338,7 +27338,7 @@
    "bids": 0,
    "end": 1798373445.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27385,7 +27385,7 @@
    "bids": 0,
    "end": 1798678456.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27432,7 +27432,7 @@
    "bids": 0,
    "end": 1798364749.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27471,7 +27471,7 @@
    "bids": 0,
    "end": 1798379798.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27510,7 +27510,7 @@
    "bids": 0,
    "end": 1798218123.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27551,7 +27551,7 @@
    "bids": 0,
    "end": 1798744372.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 35000.0,
@@ -27614,11 +27614,11 @@
    "bids": 10,
    "end": 1798465090.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 41200.0,
-   "discount": 0.753,
+   "median": 40555.0,
+   "discount": 0.749,
    "budget": null,
    "over_budget": false,
    "deal": true,
@@ -27657,7 +27657,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m11075951038_9.jpg?1798084633",
     "https://static.mercdn.net/item/detail/orig/photos/m11075951038_10.jpg?1798084633"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 17550,
@@ -27701,7 +27701,7 @@
    "bids": 0,
    "end": 1798204874.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 52800,
@@ -27744,7 +27744,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m73341020098_9.jpg?1798094081",
     "https://static.mercdn.net/item/detail/orig/photos/m73341020098_10.jpg?1798094081"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 48000,
@@ -27784,7 +27784,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m44571639654_6.jpg?1798086357",
     "https://static.mercdn.net/item/detail/orig/photos/m44571639654_7.jpg?1798086357"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 50000,
@@ -27836,7 +27836,7 @@
    "bids": 2,
    "end": 1798378827.0,
    "low_start": true,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [
     "現状渡し"
@@ -27876,10 +27876,10 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JbMhoN2kMW3ZBTibC3LXr.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JbMhoMzB6C7T56oNiBvMb.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 16000,
+   "median": 16000.0,
    "discount": -0.709,
    "budget": null,
    "over_budget": false,
@@ -27918,10 +27918,10 @@
     "https://assets.mercari-shops-static.com/-/large/plain/2JbMvpsW6AjuMi5N5PQ7aY.jpg@jpg",
     "https://assets.mercari-shops-static.com/-/large/plain/2JbMvps9WsryBHfmKc3kDS.jpg@jpg"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 60000.0,
+   "median": 60000,
    "discount": -0.547,
    "budget": null,
    "over_budget": false,
@@ -27965,10 +27965,10 @@
    "bids": 0,
    "end": 1798684472.0,
    "low_start": false,
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
-   "median": 48500.5,
+   "median": 48501,
    "discount": -0.913,
    "budget": null,
    "over_budget": false,
@@ -27981,7 +27981,7 @@
    "target": "hassel_500cm",
    "group": "胶片相机",
    "name": "Hasselblad ハッセルブラッド 500C/M ボディ PME",
-   "price": 148000,
+   "price": 147000,
    "thumb": "https://static.mercdn.net/thumb/item/webp/m40026826569_1.jpg?1798117684",
    "shop": false,
    "condition": 3,
@@ -27998,6 +27998,10 @@
     [
      1798138778.8114688,
      148000
+    ],
+    [
+     1798148994.083752,
+     147000
     ]
    ],
    "photos": [
@@ -28012,11 +28016,11 @@
     "https://static.mercdn.net/item/detail/orig/photos/m40026826569_9.jpg?1798117684",
     "https://static.mercdn.net/item/detail/orig/photos/m40026826569_10.jpg?1798117684"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 227200.0,
-   "discount": 0.349,
+   "discount": 0.353,
    "budget": null,
    "over_budget": false,
    "deal": true,
@@ -28052,7 +28056,7 @@
     "https://static.mercdn.net/item/detail/orig/photos/m68874981809_6.jpg?1798103606",
     "https://static.mercdn.net/item/detail/orig/photos/m68874981809_7.jpg?1798120771"
    ],
-   "last_seen": 1798138778.8114688,
+   "last_seen": 1798148994.083752,
    "active": true,
    "soft": [],
    "median": 47999,
@@ -28067,212 +28071,212 @@
   "iiig": {
    "value": 116676,
    "n": 23,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "iiif": {
-   "value": 52000.0,
-   "n": 74,
-   "updated": 1798052744.0218089
+   "value": 52000,
+   "n": 73,
+   "updated": 1798148994.083752
   },
   "lens": {
    "value": 47999,
    "n": 77,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "finder": {
    "value": 17550,
    "n": 21,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "meter": {
-   "value": 8300.0,
-   "n": 32,
-   "updated": 1798052744.0218089
+   "value": 8600,
+   "n": 31,
+   "updated": 1798148994.083752
   },
   "winder": {
    "value": 74900.0,
    "n": 6,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "leica_rf": {
    "value": 17200.0,
    "n": 10,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "leica_hood": {
    "value": 4740.0,
    "n": 10,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "ricoh_cx": {
-   "value": 16000,
-   "n": 165,
-   "updated": 1798052744.0218089
+   "value": 16000.0,
+   "n": 166,
+   "updated": 1798148994.083752
   },
   "ricoh_r10": {
    "value": 10000.0,
    "n": 70,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "fuji_mini99": {
-   "value": 24999,
-   "n": 119,
-   "updated": 1798052744.0218089
+   "value": 24999.5,
+   "n": 118,
+   "updated": 1798148994.083752
   },
   "pana_fx150": {
    "value": 8880,
    "n": 41,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "contax_tvs": {
    "value": 48000,
-   "n": 69,
-   "updated": 1798052744.0218089
+   "n": 67,
+   "updated": 1798148994.083752
   },
   "hassel_500cm": {
    "value": 227200.0,
    "n": 94,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "rollei_35s": {
    "value": 44490.0,
    "n": 78,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "canon_ivsb": {
-   "value": 16800,
-   "n": 59,
-   "updated": 1798052744.0218089
+   "value": 16300.0,
+   "n": 58,
+   "updated": 1798148994.083752
   },
   "voigt_skopar25": {
    "value": 32700,
    "n": 19,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "typ112": {
-   "value": 65000,
-   "n": 49,
-   "updated": 1798052744.0218089
+   "value": 65000.0,
+   "n": 48,
+   "updated": 1798148994.083752
   },
   "canon_g11": {
-   "value": 60000.0,
-   "n": 92,
-   "updated": 1798052744.0218089
+   "value": 60000,
+   "n": 91,
+   "updated": 1798148994.083752
   },
   "canon_g15": {
    "value": 50000,
    "n": 75,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "canon_g10": {
    "value": 39650.0,
    "n": 94,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:iiig": {
-   "value": 97950.0,
-   "n": 44,
-   "updated": 1798052744.0218089
+   "value": 100004.5,
+   "n": 42,
+   "updated": 1798148994.083752
   },
   "y:iiif": {
-   "value": 50900.0,
-   "n": 68,
-   "updated": 1798052744.0218089
+   "value": 52000,
+   "n": 69,
+   "updated": 1798148994.083752
   },
   "y:lens": {
-   "value": 41200.0,
+   "value": 40555.0,
    "n": 84,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:finder": {
-   "value": 8500,
-   "n": 27,
-   "updated": 1798052744.0218089
+   "value": 8400.0,
+   "n": 28,
+   "updated": 1798148994.083752
   },
   "y:meter": {
    "value": 9900.0,
    "n": 72,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:winder": {
-   "value": 76500.0,
-   "n": 10,
-   "updated": 1798052744.0218089
+   "value": 78000,
+   "n": 9,
+   "updated": 1798148994.083752
   },
   "y:leica_rf": {
    "value": 16850.0,
    "n": 32,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:leica_hood": {
    "value": 5800.0,
    "n": 6,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:ricoh_cx": {
    "value": 9643,
    "n": 113,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:ricoh_r10": {
    "value": 7361,
    "n": 67,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:fuji_mini99": {
    "value": 25800,
    "n": 55,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:pana_fx150": {
-   "value": 6779.5,
-   "n": 28,
-   "updated": 1798052744.0218089
+   "value": 6700,
+   "n": 29,
+   "updated": 1798148994.083752
   },
   "y:contax_tvs": {
    "value": 48450.0,
    "n": 56,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:hassel_500cm": {
    "value": 162340.0,
    "n": 100,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:rollei_35s": {
    "value": 40000,
    "n": 73,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:canon_ivsb": {
-   "value": 15525.0,
-   "n": 78,
-   "updated": 1798052744.0218089
+   "value": 15500,
+   "n": 79,
+   "updated": 1798148994.083752
   },
   "y:voigt_skopar25": {
    "value": 30298.5,
    "n": 40,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:typ112": {
    "value": 55700.5,
    "n": 10,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:canon_g11": {
-   "value": 48500.5,
-   "n": 68,
-   "updated": 1798052744.0218089
+   "value": 48501,
+   "n": 69,
+   "updated": 1798148994.083752
   },
   "y:canon_g15": {
    "value": 52800,
    "n": 69,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   },
   "y:canon_g10": {
    "value": 35000.0,
    "n": 72,
-   "updated": 1798052744.0218089
+   "updated": 1798148994.083752
   }
  },
  "rejected": {
@@ -38992,12 +38996,14 @@
    "ts": 1798138778.8114688
   }
  },
- "runs": 123,
+ "runs": 124,
  "config_hash": "902b17a27179",
  "last_run": {
-  "ts": 1798138778.8114688,
-  "errors": [],
-  "ok_queries": 270,
+  "ts": 1798148994.083752,
+  "errors": [
+   "雅虎 佳能 PowerShot G15 检索「G15 デジカメ」失败：HTTPError: HTTP Error 503: Service Unavailable"
+  ],
+  "ok_queries": 269,
   "new_deals": 0,
   "yahoo_intro": null
  },
@@ -39013,6 +39019,6 @@
   "ts": 1798127896.5691426,
   "updated": "12-24 23:58"
  },
- "yahoo_runs": 121,
+ "yahoo_runs": 122,
  "defects_hash": "dcb0233b2c4e"
 }
