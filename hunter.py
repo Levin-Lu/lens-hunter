@@ -329,6 +329,7 @@ async def run(merc, settings, targets, state, log):
     first_run = state.get("runs", 0) == 0
     errors, new_deals, price_drops = [], [], []
     detail_budget = settings.get("max_detail_checks", 40)
+    recheck_budget = settings.get("max_rechecks", 60)     # 复查旧商品单独计数，免得挤掉新商品
     shop_budget = settings.get("max_shop_checks", 80)
     deal_threshold = settings.get("deal_threshold", 0.15)
     min_samples = settings.get("min_sold_samples", 5)
@@ -453,9 +454,9 @@ async def run(merc, settings, targets, state, log):
                     if NOW - rec.get("last_seen", 0) > 3 * DAY:
                         rec["active"] = False
                     continue
-                if detail_budget <= 0:
+                if recheck_budget <= 0 or NOW - rec.get("last_seen", 0) < 5 * 3600:
                     continue
-                detail_budget -= 1
+                recheck_budget -= 1
                 try:
                     d = await merc.detail(rec["id"])
                     if d is None or "on_sale" not in (d["status"] or "").lower():
@@ -557,6 +558,7 @@ async def run_yahoo(yh, settings, targets, state, log, ctx):
     errors, new_deals, price_drops = ctx["errors"], ctx["new_deals"], ctx["price_drops"]
     first_yahoo = state.get("yahoo_runs", 0) == 0
     detail_budget = settings.get("max_detail_checks_yahoo", 40)
+    recheck_budget = settings.get("max_rechecks_yahoo", 80)
     deal_threshold = settings.get("deal_threshold", 0.15)
     min_samples = settings.get("min_sold_samples", 5)
     over_show = settings.get("over_budget_show", 1.15)
@@ -666,9 +668,9 @@ async def run_yahoo(yh, settings, targets, state, log, ctx):
                 if rec.get("end") and rec["end"] < NOW:
                     rec["active"], rec["ended"] = False, NOW
                     continue
-                if detail_budget <= 0:
+                if recheck_budget <= 0 or NOW - rec.get("last_seen", 0) < 5 * 3600:
                     continue
-                detail_budget -= 1
+                recheck_budget -= 1
                 try:
                     d = await yh.detail(rec["id"][2:])
                 except Exception:  # noqa: BLE001
