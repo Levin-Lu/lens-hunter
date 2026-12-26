@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """行情走势：每天读取雅虎日拍的真实成交（每笔都有成交时间），算出每个机型的走势。
 - 快速上涨 / 下跌：最近 7 天的成交中位数，比之前 8–35 天变化 20% 以上
-- 缓慢上涨 / 下跌：三个 30 天区间连续同方向变化，累计 8% 以上
+- 缓慢上涨 / 下跌：三个 30 天区间持续同方向变化，累计 8% 以上
 结果写到 docs/trends.json（网页「行情」标签读取），新出现的信号推送 Bark / 微信。
 """
 import json, os, re, statistics, sys, time, urllib.parse
@@ -17,7 +17,7 @@ STORE = ROOT / "data" / "trends.json"        # 成交明细（只存时间和价
 OUT = ROOT / "docs" / "trends.json"
 DAY = 86400
 KEEP = 200
-SURGE, SLOW = 0.20, 0.08
+SURGE, SLOW, ZMIN = 0.20, 0.08, 1.8
 PAGES = 5
 
 
@@ -45,10 +45,11 @@ def closed(yh, query, price_min, since):
             return
 
 
-def prob_up(new, old):
-    """随机抽一笔新成交，高于随机一笔旧成交的概率；0.5 = 没变化。用来挡掉样本少造成的假波动。"""
-    w = sum((a > b) + 0.5 * (a == b) for a in new for b in old)
-    return w / (len(new) * len(old))
+def z_up(new, old):
+    """秩和检验的 z 值：新成交整体高于旧成交为正。样本越少越难达标，用来挡掉偶然波动。"""
+    n, m = len(new), len(old)
+    pu = sum((a > b) + 0.5 * (a == b) for a in new for b in old) / (n * m)
+    return (pu - 0.5) / ((n + m + 1) / (12 * n * m)) ** 0.5
 
 
 def analyse(sales, now):
@@ -60,21 +61,21 @@ def analyse(sales, now):
     out = {"n30": len(m[0]), "now": med(m[0]), "chg7": None, "chg30": None, "chg90": None, "signal": None}
     if len(d7) >= 5 and len(prev) >= 8:
         out["chg7"] = med(d7) / med(prev) - 1
-        pu = prob_up(d7, prev)
-        if out["chg7"] >= SURGE and pu >= 0.68:
+        z = z_up(d7, prev) * 0.86         # 急涨急跌样本少，要求更严（约等于 z ≥ 2.1）
+        if out["chg7"] >= SURGE and z >= ZMIN:
             out["signal"] = "surge"
-        elif out["chg7"] <= -SURGE and pu <= 0.32:
+        elif out["chg7"] <= -SURGE and z <= -ZMIN:
             out["signal"] = "drop"
     if len(m[0]) >= 6 and len(m[1]) >= 6:
         out["chg30"] = med(m[0]) / med(m[1]) - 1
     if all(len(x) >= 6 for x in m):
         a, b, c = med(m[2]), med(m[1]), med(m[0])
         out["chg90"] = c / a - 1
-        pu = prob_up(m[0], m[2])
+        z = z_up(m[0], m[2])
         if not out["signal"]:
-            if b >= a * 1.02 and c >= b * 1.02 and c >= a * (1 + SLOW) and pu >= 0.6:
+            if a * 0.98 <= b <= c * 1.01 and c >= a * (1 + SLOW) and z >= ZMIN:
                 out["signal"] = "rise"
-            elif b <= a * 0.98 and c <= b * 0.98 and c <= a * (1 - SLOW) and pu <= 0.4:
+            elif a * 1.02 >= b >= c * 0.99 and c <= a * (1 - SLOW) and z <= -ZMIN:
                 out["signal"] = "fall"
     # 每周中位数，画走势线
     weeks = []
@@ -91,11 +92,12 @@ def analyse(sales, now):
 def specs():
     settings, targets = hunter.load_config()
     off = hunter.load_off()
+    cfg = yaml.safe_load((ROOT / "trends.yaml").read_text(encoding="utf-8"))
+    off = set(off) | set(cfg.get("skip") or [])
     for t in targets:
         if t.id not in off:
             yield (t.id, t.name, t.queries[:2], t.price_min, True,
                    lambda title, price, cond, t=t: t.title_reject(title, price, cond, ignore_cap=True) is None)
-    cfg = yaml.safe_load((ROOT / "trends.yaml").read_text(encoding="utf-8"))
     com = re.compile(cfg["common_exclude"], re.I)
     for w in cfg["models"]:
         mt, ex = re.compile(w["m"], re.I), re.compile(w["x"], re.I) if w.get("x") else None

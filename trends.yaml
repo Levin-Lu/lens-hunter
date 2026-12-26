@@ -1,6 +1,8 @@
 # 行情监测：除了 config.yaml 里的检索目标，再额外跟踪这些在国内热门的机型（只算成交价走势，不推荐商品）
 # q 检索词（1–2 个）；m 标题必须匹配；x 额外排除；min 最低价（日元，挡掉配件）
 common_exclude: 'ジャンク|部品|パーツ|難あり|訳あり|不動|故障|動作未確認|未確認|現状|ケースのみ|専用ケース|本革ケース|レザーケース|用\s*(ケース|フード|バッテリー|充電器|フィルム)|互換|保護フィルム|説明書のみ|取扱説明書$|箱のみ|元箱のみ|空箱|フード$|レンズキャップ|ハウジング|防水ケース|ストラップ$|(?:2|3|4|5|二|三|四|五)\s*台|まとめ|セット売り|レンズエラー'
+# 检索目标里商品种类混杂的（镜头、取景器、测光表等），算涨跌没有意义，跳过
+skip: [lens, finder, meter, winder, leica_rf, leica_hood]
 models:
   - {id: w_g12, name: 佳能 G12, q: [PowerShot G12], m: 'g\s*-?12(?!\d)', x: 'g1[0156]', min: 5000}
   - {id: w_ixus130, name: 佳能 IXUS 130（日版 IXY 400F）, q: [IXY 400F, IXUS 130], m: 'ixy\s*400f|ixus\s*130', min: 2000}
@@ -29,7 +31,7 @@ models:
   - {id: w_mju2, name: 奥林巴斯 μ-II（胶片）, q: [オリンパス μ-II], m: 'μ\s*-?\s*(?:ii|2)|mju\s*-?\s*(?:ii|2)', x: '110|zoom|ズーム|80|115|170|digital', min: 6000}
   - {id: w_t2, name: Contax T2, q: [CONTAX T2], m: 't2(?!\d)', min: 50000}
   - {id: w_t3, name: Contax T3, q: [CONTAX T3], m: 't3(?!\d)', min: 80000}
-  - {id: w_g2, name: Contax G2, q: [CONTAX G2 ボディ, CONTAX G2], m: 'g2(?!\d)', x: 'tla|フラッシュ|レンズ単品', min: 40000}
+  - {id: w_g2b, name: Contax G2 机身, q: [CONTAX G2 ボディ], m: 'g2(?!\d)', x: 'tla|フラッシュ|レンズ|planar|biogon|sonnar|プラナー|ビオゴン|ゾナー|mm|セット', min: 40000}
   - {id: w_gr1s, name: 理光 GR1s（胶片）, q: [RICOH GR1s], m: 'gr\s*-?1s', min: 30000}
   - {id: w_tc1, name: 美能达 TC-1, q: [MINOLTA TC-1], m: 'tc\s*-?1(?!\d)', min: 50000}
   - {id: w_t4, name: 京瓷 / Yashica T4·Slim T, q: [KYOCERA Slim T, YASHICA T4], m: 'slim\s*-?t|t4(?!\d)', min: 10000}
