@@ -177,17 +177,6 @@ targets:
     max_condition: 4
     price_min: 3000
 
-  - id: ricoh_r10
-    name: 理光 R10
-    group: 理光
-    queries: [RICOH R10, リコー R10]
-    match: '(?<![a-z0-9])r\s*-?\s*10(?![0-9])'
-    require: '(?<![ァ-ヶ])リコー(?![ァ-ヶ])|ricoh|richo|理光|caplio|キャプリオ'
-    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|キャリングケース|ハードケース|革ケース|ハウジング|housing|専用|(?<![使費利信業実常愛自])用(?!品)|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示'
-    defects: [common, lens, digital]
-    max_condition: 4
-    price_min: 2500
-
   - id: fuji_mini99
     name: 富士 instax mini 99
     group: 拍立得
