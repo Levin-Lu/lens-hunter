@@ -1,0 +1,36 @@
+# 行情监测：除了 config.yaml 里的检索目标，再额外跟踪这些在国内热门的机型（只算成交价走势，不推荐商品）
+# q 检索词（1–2 个）；m 标题必须匹配；x 额外排除；min 最低价（日元，挡掉配件）
+common_exclude: 'ジャンク|部品|パーツ|難あり|訳あり|不動|故障|動作未確認|未確認|現状|ケースのみ|専用ケース|本革ケース|レザーケース|用\s*(ケース|フード|バッテリー|充電器|フィルム)|互換|保護フィルム|説明書のみ|取扱説明書$|箱のみ|元箱のみ|空箱|フード$|レンズキャップ|ハウジング|防水ケース|ストラップ$|(?:2|3|4|5|二|三|四|五)\s*台|まとめ|セット売り|レンズエラー'
+models:
+  - {id: w_g12, name: 佳能 G12, q: [PowerShot G12], m: 'g\s*-?12(?!\d)', x: 'g1[0156]', min: 5000}
+  - {id: w_ixus130, name: 佳能 IXUS 130（日版 IXY 400F）, q: [IXY 400F, IXUS 130], m: 'ixy\s*400f|ixus\s*130', min: 2000}
+  - {id: w_ixus210, name: 佳能 IXUS 210（日版 IXY 10S）, q: [IXY 10S, IXUS 210], m: 'ixy\s*10s|ixus\s*210', min: 2000}
+  - {id: w_ixus95, name: 佳能 IXUS 95 IS（日版 IXY 210 IS）, q: [IXY 210 IS, IXUS 95 IS], m: 'ixy\s*(?:digital\s*)?210\s*is|ixus\s*95', min: 2000}
+  - {id: w_ixus310, name: 佳能 IXUS 310 HS（日版 IXY 31S）, q: [IXY 31S, IXUS 310], m: 'ixy\s*31s|ixus\s*310', min: 2000}
+  - {id: w_ixus220, name: 佳能 IXUS 220 HS（日版 IXY 410F）, q: [IXY 410F, IXUS 220], m: 'ixy\s*410f|ixus\s*220', min: 2000}
+  - {id: w_ixy650, name: 佳能 IXY 650（IXUS 285）, q: [IXY 650], m: 'ixy\s*650', min: 8000}
+  - {id: w_s95, name: 佳能 S95, q: [PowerShot S95], m: 's\s*95(?!\d)', x: 's90|s100', min: 4000}
+  - {id: w_g7x2, name: 佳能 G7 X Mark II, q: [PowerShot G7X Mark II], m: 'g7\s*x\s*(?:mark|mk)\s*(?:ii|2)(?!i)', min: 20000}
+  - {id: w_g7x3, name: 佳能 G7 X Mark III, q: [PowerShot G7X Mark III], m: 'g7\s*x\s*(?:mark|mk)\s*(?:iii|3)', min: 30000}
+  - {id: w_gr3, name: 理光 GR III, q: [RICOH GR III], m: 'gr\s*-?\s*(?:iii|3)(?!\s*x|\d)', x: 'grd|digital\s*(?:iii|3)|iiix', min: 50000}
+  - {id: w_gr3x, name: 理光 GR IIIx, q: [RICOH GR IIIx], m: 'gr\s*(?:iii|3)\s*x', min: 50000}
+  - {id: w_gr2, name: 理光 GR II, q: [RICOH GR II], m: 'gr\s*-?\s*(?:ii|2)(?!i|\d|1)', x: 'grd|digital|gr1|gr21', min: 25000}
+  - {id: w_x100v, name: 富士 X100V, q: [FUJIFILM X100V], m: 'x100\s*v(?!i)', min: 60000}
+  - {id: w_x100f, name: 富士 X100F, q: [FUJIFILM X100F], m: 'x100\s*f(?![a-z])', min: 40000}
+  - {id: w_xf10, name: 富士 XF10, q: [FUJIFILM XF10], m: 'xf\s*-?10(?!\d|-)', min: 20000}
+  - {id: w_t700, name: 索尼 T700, q: [DSC-T700], m: 't\s*-?700', min: 3000}
+  - {id: w_tx5, name: 索尼 TX5, q: [DSC-TX5], m: 'tx\s*-?5(?!\d)', min: 3000}
+  - {id: w_rx100m3, name: 索尼 RX100 III, q: [DSC-RX100M3], m: 'rx100\s*(?:m3|iii|mark\s*(?:3|iii))', min: 15000}
+  - {id: w_p7100, name: 尼康 P7100, q: [COOLPIX P7100], m: 'p\s*7100', min: 5000}
+  - {id: w_d40x, name: 尼康 D40X, q: [Nikon D40X], m: 'd40x', min: 3000}
+  - {id: w_lx5, name: 松下 LX5, q: [LUMIX LX5], m: 'lx\s*-?5(?!\d)', min: 5000}
+  - {id: w_lx3, name: 松下 LX3, q: [LUMIX LX3], m: 'lx\s*-?3(?!\d)', min: 5000}
+  - {id: w_dlux109, name: 徕卡 D-LUX Typ109, q: [Leica D-LUX Typ109], m: 'd\s*-?\s*lux.*109|109.*d\s*-?\s*lux', min: 40000}
+  - {id: w_mju2, name: 奥林巴斯 μ-II（胶片）, q: [オリンパス μ-II], m: 'μ\s*-?\s*(?:ii|2)|mju\s*-?\s*(?:ii|2)', x: '110|zoom|ズーム|80|115|170|digital', min: 6000}
+  - {id: w_t2, name: Contax T2, q: [CONTAX T2], m: 't2(?!\d)', min: 50000}
+  - {id: w_t3, name: Contax T3, q: [CONTAX T3], m: 't3(?!\d)', min: 80000}
+  - {id: w_g2, name: Contax G2, q: [CONTAX G2 ボディ, CONTAX G2], m: 'g2(?!\d)', x: 'tla|フラッシュ|レンズ単品', min: 40000}
+  - {id: w_gr1s, name: 理光 GR1s（胶片）, q: [RICOH GR1s], m: 'gr\s*-?1s', min: 30000}
+  - {id: w_tc1, name: 美能达 TC-1, q: [MINOLTA TC-1], m: 'tc\s*-?1(?!\d)', min: 50000}
+  - {id: w_t4, name: 京瓷 / Yashica T4·Slim T, q: [KYOCERA Slim T, YASHICA T4], m: 'slim\s*-?t|t4(?!\d)', min: 10000}
+  - {id: w_bigmini, name: 柯尼卡 BIG mini, q: [KONICA BIG mini], m: 'big\s*mini|bigmini', min: 4000}

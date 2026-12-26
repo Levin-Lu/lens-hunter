@@ -1,0 +1,50 @@
+name: 国内热度推送
+
+# docs/cn_news.json 更新后，把新消息推送到 Bark / 微信。
+on:
+  push:
+    branches: [main]
+    paths: [docs/cn_news.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cnnews
+  cancel-in-progress: false
+
+jobs:
+  cnnews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: pip install pyyaml
+
+      - name: 推送新消息
+        env:
+          BARK_KEY: ${{ secrets.BARK_KEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: python cnnews.py
+
+      - name: 保存结果
+        if: always()
+        run: |
+          git config user.name "lens-hunter-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/cn_sent.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "记录已推送的热度消息 $(date -u '+%F %H:%M')"
+          for i in 1 2 3; do
+            git push && break
+            git fetch origin main
+            git rebase -X theirs origin/main || { git rebase --abort; break; }
+            sleep 3
+          done

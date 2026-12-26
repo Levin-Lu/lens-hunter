@@ -1,0 +1,55 @@
+name: 行情走势
+
+# 每天用雅虎成交记录计算各机型价格走势，发现明显涨跌就推送。
+on:
+  schedule:
+    - cron: "23 1 * * *"      # 台北时间每天 9:23
+  workflow_dispatch:
+    inputs:
+      quiet:
+        description: 只计算不推送
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trends
+  cancel-in-progress: false
+
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: pip install pyyaml
+
+      - name: 计算成交价走势
+        env:
+          QUIET: ${{ inputs.quiet && '1' || '' }}
+          BARK_KEY: ${{ secrets.BARK_KEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: python trends.py
+
+      - name: 保存结果
+        if: always()
+        run: |
+          git config user.name "lens-hunter-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/trends.json docs/trends.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "更新行情 $(date -u '+%F %H:%M')"
+          for i in 1 2 3; do
+            git push && break
+            git fetch origin main
+            git rebase -X theirs origin/main || { git rebase --abort; break; }
+            sleep 3
+          done
