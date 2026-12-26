@@ -312,6 +312,8 @@ body.trk .tabs{margin-top:0;padding-top:0;border-top:0}
 .nb{font-size:12px;font-weight:700;padding:1px 7px;border-radius:7px;background:color-mix(in srgb,var(--accent) 22%,transparent)}.nb.up{background:color-mix(in srgb,var(--bad) 24%,transparent)}.nb.dn{background:color-mix(in srgb,var(--good) 24%,transparent)}
 .mall{width:100%;min-height:42px;border:0;border-radius:12px;background:var(--glass2);color:var(--accent);font:inherit;font-weight:600}
 .mfoot{font-size:12px;color:var(--mute);line-height:1.6;padding:0 6px}
+.tabs button{white-space:nowrap}
+@media(max-width:520px){.tabs button svg{display:none}.tabs button{padding-left:4px;padding-right:4px}}
 </style>
 </head>
 <body>
@@ -776,7 +778,7 @@ async function renderMkt(){
   list.innerHTML = sec("国内热度", MKT.n&&MKT.n.updated?`更新于 ${esc(MKT.n.updated)}`:"", N.length?N.slice(0,MKT.all?30:6).map(ncard).join("")+(N.length>6&&!MKT.all?`<button class="mall" data-mall>查看全部 ${N.length} 条</button>`:""):`<p class="np">还没有新消息。</p>`)
     + sec("快速上涨","近 7 天涨 20% 以上",by("surge",(a,b)=>b.chg7-a.chg7)) + sec("缓慢上涨","连续 3 个月上涨",by("rise",(a,b)=>b.chg90-a.chg90))
     + sec("快速下跌","近 7 天跌 20% 以上",by("drop",(a,b)=>a.chg7-b.chg7)) + sec("缓慢下跌","连续 3 个月下跌",by("fall",(a,b)=>a.chg90-b.chg90))
-    + (R.length ? sec("其他机型","没有明显趋势",rest.map(mrow).join("")) + `<p class="mfoot">走势按雅虎日拍的真实成交价计算（日本市场），更新于 ${esc(MKT.t.updated)}，每天一次。国内价格来自公开文章，仅供参考。</p>` : `<div class="empty">行情数据还没生成。</div>`);
+    + (R.length ? sec("其他机型","走势平稳，或成交少、波动大，还不能算趋势",rest.map(mrow).join("")) + `<p class="mfoot">走势按雅虎日拍的真实成交价计算（日本市场），更新于 ${esc(MKT.t.updated)}，每天一次。国内价格来自公开文章，仅供参考。</p>` : `<div class="empty">行情数据还没生成。</div>`);
 }
 document.addEventListener("click",e=>{ if(e.target.closest("[data-mall]")){ MKT.all=true; renderMkt(); } });
 async function renderTrack(){

@@ -300,6 +300,20 @@ body.trk .tabs{margin-top:0;padding-top:0;border-top:0}
 .tl.fold .ev:nth-child(n+4){display:none}
 .tlmore{display:block;margin:4px 0 2px;font-size:12px;color:var(--accent);text-align:right;border:0;background:none;width:100%;padding:2px 0}
 .pcard .acts{padding:8px 0 0}
+.mk{padding:14px 16px;margin-bottom:14px;display:block}
+.mk h3{margin:0 0 4px;font-size:17px;display:flex;align-items:baseline;gap:8px}.mk h3 small{font-size:12px;font-weight:400;color:var(--mute)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:4px 12px;align-items:center;padding:11px 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.mn b{font-size:15px;font-weight:600;overflow-wrap:anywhere}.mn small,.nosp{display:block;font-size:12px;color:var(--mute)}
+.nosp{text-align:right}.spk{width:84px;height:32px}.spk polyline{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mp{grid-column:1/-1;display:flex;gap:18px;font-size:12px;color:var(--mute)}.mp b{margin-left:5px;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mp b.up{color:var(--bad)}.mp b.dn{color:var(--good)}
+.nrow{padding:11px 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:14px}.nrow>div{display:flex;align-items:center;gap:8px}.nrow b{font-size:15px}.nrow small{margin-left:auto;font-size:12px;color:var(--mute)}
+.nrow p{margin:5px 0 0;line-height:1.55}.nrow .np,.mk>.np{color:var(--mute);font-size:13px}.nrow a{display:inline-block;margin-top:6px;font-size:13px;color:var(--accent);text-decoration:none}
+.nb{font-size:12px;font-weight:700;padding:1px 7px;border-radius:7px;background:color-mix(in srgb,var(--accent) 22%,transparent)}.nb.up{background:color-mix(in srgb,var(--bad) 24%,transparent)}.nb.dn{background:color-mix(in srgb,var(--good) 24%,transparent)}
+.mall{width:100%;min-height:42px;border:0;border-radius:12px;background:var(--glass2);color:var(--accent);font:inherit;font-weight:600}
+.mfoot{font-size:12px;color:var(--mute);line-height:1.6;padding:0 6px}
+.tabs button{white-space:nowrap}
+@media(max-width:520px){.tabs button svg{display:none}.tabs button{padding-left:4px;padding-right:4px}}
 </style>
 </head>
 <body>
@@ -399,7 +413,8 @@ const platOf = i => i.platform==="yahoo" ? "yahoo" : "mercari";
 let tab = lsGet("lh_tab","deal"), group = "全部", q = "", sort = lsGet("lh_sort","new");
 let plat = lsGet("lh_plat2","all"), onlyBudget = false, onlyChecked = false;
 if(location.hash==="#track") tab="track";
-if(!["deal","all","star","hide","track"].includes(tab)) tab="deal";
+if(location.hash==="#market") tab="mkt";
+if(!["deal","all","star","hide","track","mkt"].includes(tab)) tab="deal";
 
 // ---------- 币种 ----------
 const RATES = (D.fx && D.fx.rates) || {JPY:1};
@@ -551,6 +566,7 @@ const ICON = {
   all:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
   star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
   hide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12s3.5-6 9-6c1.6 0 3 .5 4.2 1.2M21 12s-3.5 6-9 6c-1.6 0-3-.5-4.2-1.2"/><path d="M4 4l16 16"/></svg>',
+  mkt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg>',
   track:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>'};
 let shown = 0, current = [];
 const PAGE = 24;
@@ -595,8 +611,8 @@ function renderChrome(){
 
   const cnt = {deal:poolFor("deal").filter(baseFilter).length, all:poolFor("all").filter(baseFilter).length,
                star:Object.keys(stars).length, hide:D.items.filter(i=>hides[i.id]).length,
-               track: TRK.data ? TRK.data.parcels.filter(p=>p.stage<5).length : ""};
-  const T=[["deal","好货"],["all","全部"],["star","收藏"],["hide","隐藏"],["track","物流"]];
+               mkt: MKT.sig(), track: TRK.data ? TRK.data.parcels.filter(p=>p.stage<5).length : ""};
+  const T=[["deal","好货"],["all","全部"],["star","收藏"],["hide","隐藏"],["track","物流"],["mkt","行情"]];
   document.getElementById("tabs").innerHTML = T.map(([k,n])=>
     `<button data-tab="${k}" class="${tab===k?'on':''}">${ICON[k]}${n}<span class="n">${cnt[k]===""?"":(cnt[k]>999?'999+':cnt[k])}</span></button>`).join("");
   const fx = D.fx && D.fx.updated ? `汇率更新于 ${D.fx.updated}，仅供参考。` : "";
@@ -605,7 +621,8 @@ function renderChrome(){
 
 function renderList(reset=true){
   const list = document.getElementById("list");
-  document.body.classList.toggle("trk", tab==="track");
+  document.body.classList.toggle("trk", tab==="track"||tab==="mkt");
+  if(tab==="mkt"){ if(reset){ current=[]; shown=0; renderMkt(); } return; }
   if(tab==="track"){ if(reset){ current=[]; shown=0; renderTrack(); } return; }
   if(reset){
     current = sorted(poolFor(tab).filter(baseFilter)); shown = 0; list.innerHTML = "";
@@ -728,6 +745,42 @@ function pcard(p){
     <div class="acts"><button data-num="${esc(p.num)}">复制单号</button><a class="go" href="${esc(jp)}" target="_blank" rel="noopener">日本邮政官网 ›</a></div>
   </div>`;
 }
+// ---------- 行情 ----------
+var MKT = {loaded:false, t:null, n:null, all:false, sig(){ return this.t ? this.t.rows.filter(r=>r.signal).length : ""; }};
+async function mktLoad(){
+  const get = async u => { try{ const r=await fetch(u+"?t="+Math.floor(Date.now()/6e5)); return r.ok ? await r.json() : null; }catch(_){ return null; } };
+  [MKT.t, MKT.n] = await Promise.all([get("trends.json"), get("cn_news.json")]); MKT.loaded = true;
+}
+const pc = v => v==null ? "—" : (v>0?"+":"")+Math.round(v*100)+"%";
+const pcls = v => v==null||Math.abs(v)<.03 ? "" : v>0 ? "up" : "dn";
+function spark(w){
+  const p=w.map((v,i)=>[i,v]).filter(x=>x[1]!=null); if(p.length<3) return `<span class="nosp">成交太少</span>`;
+  const lo=Math.min(...p.map(x=>x[1])), hi=Math.max(...p.map(x=>x[1])), X=i=>2+i/(w.length-1)*96, Y=v=>hi===lo?16:28-(v-lo)/(hi-lo)*24, l=p[p.length-1];
+  return `<svg class="spk" viewBox="0 0 100 32" preserveAspectRatio="none"><polyline points="${p.map(x=>X(x[0]).toFixed(1)+","+Y(x[1]).toFixed(1)).join(" ")}" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function mrow(r){
+  return `<div class="mrow"><div class="mn"><b>${esc(r.name)}</b><small>${r.now?`成交价约 ${money(r.now)} · 近 30 天 ${+r.n30} 笔`:"近 30 天没有成交"}</small></div>${spark(r.weeks||[])}
+    <div class="mp"><span>7 天<b class="${pcls(r.chg7)}">${pc(r.chg7)}</b></span><span>30 天<b class="${pcls(r.chg30)}">${pc(r.chg30)}</b></span><span>90 天<b class="${pcls(r.chg90)}">${pc(r.chg90)}</b></span></div></div>`;
+}
+function ncard(i){
+  const d={up:["up","涨"],down:["dn","跌"]}[i.dir]||["","热"], u=/^https:\/\//.test(i.url||"")?i.url:"";
+  return `<div class="nrow"><div><span class="nb ${d[0]}">${d[1]}</span><b>${esc(i.model)}</b><small>${esc(i.date||"")}</small></div>
+    <p>${esc(i.reason||"")}</p>${i.price?`<p class="np">国内参考价：${esc(i.price)}</p>`:""}${i.tip?`<p class="np">${esc(i.tip)}</p>`:""}${u?`<a href="${esc(u)}" target="_blank" rel="noopener">来源：${esc(i.source||"查看原文")} ›</a>`:""}</div>`;
+}
+async function renderMkt(){
+  const list=document.getElementById("list");
+  if(!MKT.loaded){ list.innerHTML=`<div class="empty">正在读取行情…</div>`; await mktLoad(); renderChrome(); }
+  if(tab!=="mkt") return;
+  const N=((MKT.n&&MKT.n.items)||[]), R=(MKT.t&&MKT.t.rows)||[];
+  const sec=(t,sub,h)=>h?`<section class="card mk"><h3>${t}<small>${sub}</small></h3>${h}</section>`:"";
+  const by=(k,f)=>R.filter(r=>r.signal===k).sort(f).map(mrow).join("");
+  const rest=R.filter(r=>!r.signal).sort((a,b)=>(b.chg90??b.chg30??-9)-(a.chg90??a.chg30??-9));
+  list.innerHTML = sec("国内热度", MKT.n&&MKT.n.updated?`更新于 ${esc(MKT.n.updated)}`:"", N.length?N.slice(0,MKT.all?30:6).map(ncard).join("")+(N.length>6&&!MKT.all?`<button class="mall" data-mall>查看全部 ${N.length} 条</button>`:""):`<p class="np">还没有新消息。</p>`)
+    + sec("快速上涨","近 7 天涨 20% 以上",by("surge",(a,b)=>b.chg7-a.chg7)) + sec("缓慢上涨","连续 3 个月上涨",by("rise",(a,b)=>b.chg90-a.chg90))
+    + sec("快速下跌","近 7 天跌 20% 以上",by("drop",(a,b)=>a.chg7-b.chg7)) + sec("缓慢下跌","连续 3 个月下跌",by("fall",(a,b)=>a.chg90-b.chg90))
+    + (R.length ? sec("其他机型","走势平稳，或成交少、波动大，还不能算趋势",rest.map(mrow).join("")) + `<p class="mfoot">走势按雅虎日拍的真实成交价计算（日本市场），更新于 ${esc(MKT.t.updated)}，每天一次。国内价格来自公开文章，仅供参考。</p>` : `<div class="empty">行情数据还没生成。</div>`);
+}
+document.addEventListener("click",e=>{ if(e.target.closest("[data-mall]")){ MKT.all=true; renderMkt(); } });
 async function renderTrack(){
   const list = document.getElementById("list");
   if(!TRK.loaded){ list.innerHTML = `<div class="empty">正在读取物流数据…</div>`; await trkLoad(); renderChrome(); }
