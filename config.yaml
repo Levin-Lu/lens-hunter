@@ -249,7 +249,7 @@ targets:
     queries: [Snapshot-Skopar 25mm, スナップショットスコパー 25mm, フォクトレンダー 25mm F4]
     match: 'snapshot\s*-?\s*skopar|スナップショット\s*-?\s*スコパー|25\s*mm\s*f\s*/?\s*4'
     require: 'voigt|フォクトレンダー|ホクトレンダー|コシナ|cosina|skopar|スコパー'
-    exclude: 'バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|キャリングケース|ハードケース|革ケース|ハウジング|housing|専用|(?<![使費利信業実常愛自])用(?!品)|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|バッテリー(?!付|つき)|充電器(?!付|つき)|チャージャー|ケースのみ|ソフトケース|ストラップ(?!付|つき)|説明書|取説|保護フィルム|液晶保護|互換|部品|パーツ|ジャンク|ジャケットケース|カメラケース|キャリングケース|ハードケース|革ケース|ハウジング|housing|専用|(?<![使費利信業実常愛自])用(?!品)|exterior|parts|化粧箱(?!付|つき)|箱のみ|データバック|ミニチュア|usb|メモリー(?!カード)|展示'
     defects: [common, lens]
     max_condition: 4
     price_min: 12000
@@ -349,3 +349,151 @@ targets:
     defects: [common, lens, digital]
     max_condition: 4
     price_min: 5000
+
+  # ---- 福伦达 L39（螺口）50mm 及以下，每个型号单独一个目标；25mm 见上面的 voigt_skopar25 ----
+  - id: vl_12_56
+    name: 福伦达 Ultra Wide-Heliar 12mm F5.6（L39）
+    group: 镜头
+    queries: [Ultra Wide Heliar 12mm, Voigtlander 12mm F5.6, フォクトレンダー 12mm F5.6, ウルトラワイドヘリアー 12mm, Voigtlander 12mm L39, Heliar 12mm]
+    match: '^(?=.*(?:(?<![\d.])12(?:\s*mm|\s*/)|/\s*12(?!\d|\.\d)))(?=.*(?:heliar|ヘリア|(?<![\d.])5[.]6(?!\d|\s*cm)))'
+    require: 'voigt|フォクト|ホクト|コシナ|cosina|heliar|ヘリア|nokton|ノクトン|ultron|ウルトロン|skopar|スコパ'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|フード(?!.{0,14}(?:付|つき|有))|キャップ(?!.{0,14}(?:付|つき|有))|フィルター(?!.{0,14}(?:付|つき|有))|(?<!ソフト)ケース(?!.{0,14}(?:付|つき|有))|(?:ファインダー|フード|キャップ|ケース|フィルター)\s*(?:のみ|だけ|単品)|用\s*(?:レンズ)?(?:フード|キャップ|ケース|フィルター|ファインダー)|アダプターのみ|説明書のみ|カタログ|部品|パーツ|ミニチュア|bessa\s*-?\s*[rt]\d?[ams]?(?![a-z]).*(?:セット|\+)'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
+
+  - id: vl_15_45
+    name: 福伦达 Super Wide-Heliar 15mm F4.5（L39）
+    group: 镜头
+    queries: [Super Wide Heliar 15mm, Voigtlander 15mm F4.5, フォクトレンダー 15mm F4.5, スーパーワイドヘリアー 15mm, Voigtlander 15mm L39, Heliar 15mm]
+    match: '^(?=.*(?:(?<![\d.])15(?:\s*mm|\s*/)|/\s*15(?!\d|\.\d)))(?=.*(?:heliar|ヘリア|(?<![\d.])4[.]5(?!\d|\s*cm)))'
+    require: 'voigt|フォクト|ホクト|コシナ|cosina|heliar|ヘリア|nokton|ノクトン|ultron|ウルトロン|skopar|スコパ'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|フード(?!.{0,14}(?:付|つき|有))|キャップ(?!.{0,14}(?:付|つき|有))|フィルター(?!.{0,14}(?:付|つき|有))|(?<!ソフト)ケース(?!.{0,14}(?:付|つき|有))|(?:ファインダー|フード|キャップ|ケース|フィルター)\s*(?:のみ|だけ|単品)|用\s*(?:レンズ)?(?:フード|キャップ|ケース|フィルター|ファインダー)|アダプターのみ|説明書のみ|カタログ|部品|パーツ|ミニチュア|bessa\s*-?\s*[rt]\d?[ams]?(?![a-z]).*(?:セット|\+)'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
+
+  - id: vl_21_4
+    name: 福伦达 Color-Skopar 21mm F4（L39）
+    group: 镜头
+    queries: [Color Skopar 21mm F4, Voigtlander 21mm F4, フォクトレンダー 21mm F4, カラースコパー 21mm, Voigtlander 21mm L39]
+    match: '^(?=.*(?:(?<![\d.])21(?:\s*mm|\s*/)|/\s*21(?!\d|\.\d)))(?=.*(?:skopar|スコパ|(?:f\s*/?\s*|1\s*:\s*|/\s*)4(?![\d.])))'
+    require: 'voigt|フォクト|ホクト|コシナ|cosina|heliar|ヘリア|nokton|ノクトン|ultron|ウルトロン|skopar|スコパ'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|フード(?!.{0,14}(?:付|つき|有))|キャップ(?!.{0,14}(?:付|つき|有))|フィルター(?!.{0,14}(?:付|つき|有))|(?<!ソフト)ケース(?!.{0,14}(?:付|つき|有))|(?:ファインダー|フード|キャップ|ケース|フィルター)\s*(?:のみ|だけ|単品)|用\s*(?:レンズ)?(?:フード|キャップ|ケース|フィルター|ファインダー)|アダプターのみ|説明書のみ|カタログ|部品|パーツ|ミニチュア|bessa\s*-?\s*[rt]\d?[ams]?(?![a-z]).*(?:セット|\+)|(?<![\d.])3[.]5(?!\d|\s*cm)|(?<![\d.])1[.]8(?!\d|\s*cm)|(?<![\d.])1[.]4(?!\d|\s*cm)|f\s*4\s*p(?![a-z])'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
+
+  - id: vl_28_35
+    name: 福伦达 Color-Skopar 28mm F3.5（L39）
+    group: 镜头
+    queries: [Color Skopar 28mm F3.5, Voigtlander 28mm F3.5, フォクトレンダー 28mm F3.5, カラースコパー 28mm, Voigtlander 28mm L39]
+    match: '^(?=.*(?:(?<![\d.])28(?:\s*mm|\s*/)|/\s*28(?!\d|\.\d)))(?=.*(?:(?<![\d.])3[.]5(?!\d|\s*cm)))'
+    require: 'voigt|フォクト|ホクト|コシナ|cosina|heliar|ヘリア|nokton|ノクトン|ultron|ウルトロン|skopar|スコパ'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|フード(?!.{0,14}(?:付|つき|有))|キャップ(?!.{0,14}(?:付|つき|有))|フィルター(?!.{0,14}(?:付|つき|有))|(?<!ソフト)ケース(?!.{0,14}(?:付|つき|有))|(?:ファインダー|フード|キャップ|ケース|フィルター)\s*(?:のみ|だけ|単品)|用\s*(?:レンズ)?(?:フード|キャップ|ケース|フィルター|ファインダー)|アダプターのみ|説明書のみ|カタログ|部品|パーツ|ミニチュア|bessa\s*-?\s*[rt]\d?[ams]?(?![a-z]).*(?:セット|\+)'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
+
+  - id: vl_28_19
+    name: 福伦达 Ultron 28mm F1.9（L39）
+    group: 镜头
+    queries: [Ultron 28mm F1.9, Voigtlander 28mm F1.9, フォクトレンダー 28mm F1.9, ウルトロン 28mm]
+    match: '^(?=.*(?:(?<![\d.])28(?:\s*mm|\s*/)|/\s*28(?!\d|\.\d)))(?=.*(?:(?<![\d.])1[.]9(?!\d|\s*cm)))'
+    require: 'voigt|フォクト|ホクト|コシナ|cosina|heliar|ヘリア|nokton|ノクトン|ultron|ウルトロン|skopar|スコパ'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|フード(?!.{0,14}(?:付|つき|有))|キャップ(?!.{0,14}(?:付|つき|有))|フィルター(?!.{0,14}(?:付|つき|有))|(?<!ソフト)ケース(?!.{0,14}(?:付|つき|有))|(?:ファインダー|フード|キャップ|ケース|フィルター)\s*(?:のみ|だけ|単品)|用\s*(?:レンズ)?(?:フード|キャップ|ケース|フィルター|ファインダー)|アダプターのみ|説明書のみ|カタログ|部品|パーツ|ミニチュア|bessa\s*-?\s*[rt]\d?[ams]?(?![a-z]).*(?:セット|\+)'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
+
+  - id: vl_28_28
+    name: 福伦达 Color-Skopar 28mm F2.8 L（L39 新款）
+    group: 镜头
+    queries: [Color Skopar 28mm F2.8 L39, Voigtlander 28mm F2.8 L39, フォクトレンダー 28mm F2.8 L39, Color Skopar 28mm F2.8 Aspherical L]
+    match: '^(?=.*(?:(?<![\d.])28(?:\s*mm|\s*/)|/\s*28(?!\d|\.\d)))(?=.*(?:(?<![\d.])2[.]8(?!\d|\s*cm)))'
+    require: 'voigt|フォクト|ホクト|コシナ|cosina|heliar|ヘリア|nokton|ノクトン|ultron|ウルトロン|skopar|スコパ'
+    mount_required: 'l\s*-?\s*39|ltm|m39|スクリュー|ねじ込み|ネジ込み|lマウント|l-?mount|ライカl|leica\s*l(?![a-z])|aspherical\s*l(?![a-z])|バルナック'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|フード(?!.{0,14}(?:付|つき|有))|キャップ(?!.{0,14}(?:付|つき|有))|フィルター(?!.{0,14}(?:付|つき|有))|(?<!ソフト)ケース(?!.{0,14}(?:付|つき|有))|(?:ファインダー|フード|キャップ|ケース|フィルター)\s*(?:のみ|だけ|単品)|用\s*(?:レンズ)?(?:フード|キャップ|ケース|フィルター|ファインダー)|アダプターのみ|説明書のみ|カタログ|部品|パーツ|ミニチュア|bessa\s*-?\s*[rt]\d?[ams]?(?![a-z]).*(?:セット|\+)'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
+
+  - id: vl_35_17
+    name: 福伦达 Ultron 35mm F1.7（L39）
+    group: 镜头
+    queries: [Ultron 35mm F1.7, Voigtlander 35mm F1.7, フォクトレンダー 35mm F1.7, ウルトロン 35mm F1.7, Voigtlander 35mm L39]
+    match: '^(?=.*(?:(?<![\d.])35(?:\s*mm|\s*/)|/\s*35(?!\d|\.\d)))(?=.*(?:(?<![\d.])1[.]7(?!\d|\s*cm)))'
+    require: 'voigt|フォクト|ホクト|コシナ|cosina|heliar|ヘリア|nokton|ノクトン|ultron|ウルトロン|skopar|スコパ'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|フード(?!.{0,14}(?:付|つき|有))|キャップ(?!.{0,14}(?:付|つき|有))|フィルター(?!.{0,14}(?:付|つき|有))|(?<!ソフト)ケース(?!.{0,14}(?:付|つき|有))|(?:ファインダー|フード|キャップ|ケース|フィルター)\s*(?:のみ|だけ|単品)|用\s*(?:レンズ)?(?:フード|キャップ|ケース|フィルター|ファインダー)|アダプターのみ|説明書のみ|カタログ|部品|パーツ|ミニチュア|bessa\s*-?\s*[rt]\d?[ams]?(?![a-z]).*(?:セット|\+)'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
+
+  - id: vl_35_25c
+    name: 福伦达 Color-Skopar 35mm F2.5 C 型（L39）
+    group: 镜头
+    queries: [Color Skopar 35mm F2.5, Voigtlander 35mm F2.5, フォクトレンダー 35mm F2.5, カラースコパー 35mm, Color Skopar 35mm F2.5 C]
+    match: '^(?=.*(?:(?<![\d.])35(?:\s*mm|\s*/)|/\s*35(?!\d|\.\d)))(?=.*(?:(?<![\d.])2[.]5(?!\d|\s*cm)))'
+    require: 'voigt|フォクト|ホクト|コシナ|cosina|heliar|ヘリア|nokton|ノクトン|ultron|ウルトロン|skopar|スコパ'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|フード(?!.{0,14}(?:付|つき|有))|キャップ(?!.{0,14}(?:付|つき|有))|フィルター(?!.{0,14}(?:付|つき|有))|(?<!ソフト)ケース(?!.{0,14}(?:付|つき|有))|(?:ファインダー|フード|キャップ|ケース|フィルター)\s*(?:のみ|だけ|単品)|用\s*(?:レンズ)?(?:フード|キャップ|ケース|フィルター|ファインダー)|アダプターのみ|説明書のみ|カタログ|部品|パーツ|ミニチュア|bessa\s*-?\s*[rt]\d?[ams]?(?![a-z]).*(?:セット|\+)|(?:2[.]5\s*(?:mc\s*)?(?:pancake\s*)?p(?![a-z])|p\s*-?\s*(?:type|タイプ)|パンケーキ|pancake)'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
+
+  - id: vl_35_25p
+    name: 福伦达 Color-Skopar 35mm F2.5 P 型（L39）
+    group: 镜头
+    queries: [Color Skopar 35mm F2.5 P, Voigtlander 35mm F2.5 P, フォクトレンダー 35mm F2.5 P, カラースコパー 35mm F2.5 P]
+    match: '^(?=.*(?:(?<![\d.])35(?:\s*mm|\s*/)|/\s*35(?!\d|\.\d)))(?=.*(?:(?<![\d.])2[.]5(?!\d|\s*cm)))(?=.*(?:2[.]5\s*(?:mc\s*)?(?:pancake\s*)?p(?![a-z])|p\s*-?\s*(?:type|タイプ)|パンケーキ|pancake))'
+    require: 'voigt|フォクト|ホクト|コシナ|cosina|heliar|ヘリア|nokton|ノクトン|ultron|ウルトロン|skopar|スコパ'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|フード(?!.{0,14}(?:付|つき|有))|キャップ(?!.{0,14}(?:付|つき|有))|フィルター(?!.{0,14}(?:付|つき|有))|(?<!ソフト)ケース(?!.{0,14}(?:付|つき|有))|(?:ファインダー|フード|キャップ|ケース|フィルター)\s*(?:のみ|だけ|単品)|用\s*(?:レンズ)?(?:フード|キャップ|ケース|フィルター|ファインダー)|アダプターのみ|説明書のみ|カタログ|部品|パーツ|ミニチュア|bessa\s*-?\s*[rt]\d?[ams]?(?![a-z]).*(?:セット|\+)'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
+
+  - id: vl_40_28
+    name: 福伦达 Heliar 40mm F2.8 L（L39）
+    group: 镜头
+    queries: [Heliar 40mm F2.8 L39, Voigtlander 40mm F2.8 L39, フォクトレンダー 40mm F2.8 L39, Heliar 40mm F2.8 Aspherical L, ヘリアー 40mm F2.8]
+    match: '^(?=.*(?:(?<![\d.])40(?:\s*mm|\s*/)|/\s*40(?!\d|\.\d)))(?=.*(?:heliar|ヘリア|(?<![\d.])2[.]8(?!\d|\s*cm)))'
+    require: 'voigt|フォクト|ホクト|コシナ|cosina|heliar|ヘリア|nokton|ノクトン|ultron|ウルトロン|skopar|スコパ'
+    mount_required: 'l\s*-?\s*39|ltm|m39|スクリュー|ねじ込み|ネジ込み|lマウント|l-?mount|ライカl|leica\s*l(?![a-z])|aspherical\s*l(?![a-z])|バルナック'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|フード(?!.{0,14}(?:付|つき|有))|キャップ(?!.{0,14}(?:付|つき|有))|フィルター(?!.{0,14}(?:付|つき|有))|(?<!ソフト)ケース(?!.{0,14}(?:付|つき|有))|(?:ファインダー|フード|キャップ|ケース|フィルター)\s*(?:のみ|だけ|単品)|用\s*(?:レンズ)?(?:フード|キャップ|ケース|フィルター|ファインダー)|アダプターのみ|説明書のみ|カタログ|部品|パーツ|ミニチュア|bessa\s*-?\s*[rt]\d?[ams]?(?![a-z]).*(?:セット|\+)'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
+
+  - id: vl_50_15
+    name: 福伦达 Nokton 50mm F1.5（L39）
+    group: 镜头
+    queries: [Nokton 50mm F1.5 L39, Nokton 50mm F1.5 Aspherical, フォクトレンダー ノクトン 50mm F1.5, Voigtlander 50mm F1.5, Voigtlander Nokton Lマウント]
+    match: '^(?=.*(?:(?<![\d.])50(?:\s*mm|\s*/)|/\s*50(?!\d|\.\d)))(?=.*(?:(?<![\d.])1[.]5(?!\d|\s*cm)))'
+    require: 'voigt|フォクト|ホクト|コシナ|cosina|heliar|ヘリア|nokton|ノクトン|ultron|ウルトロン|skopar|スコパ'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|フード(?!.{0,14}(?:付|つき|有))|キャップ(?!.{0,14}(?:付|つき|有))|フィルター(?!.{0,14}(?:付|つき|有))|(?<!ソフト)ケース(?!.{0,14}(?:付|つき|有))|(?:ファインダー|フード|キャップ|ケース|フィルター)\s*(?:のみ|だけ|単品)|用\s*(?:レンズ)?(?:フード|キャップ|ケース|フィルター|ファインダー)|アダプターのみ|説明書のみ|カタログ|部品|パーツ|ミニチュア|bessa\s*-?\s*[rt]\d?[ams]?(?![a-z]).*(?:セット|\+)'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
+
+  - id: vl_50_25
+    name: 福伦达 Color-Skopar 50mm F2.5（L39）
+    group: 镜头
+    queries: [Color Skopar 50mm F2.5, Voigtlander 50mm F2.5, フォクトレンダー 50mm F2.5, カラースコパー 50mm]
+    match: '^(?=.*(?:(?<![\d.])50(?:\s*mm|\s*/)|/\s*50(?!\d|\.\d)))(?=.*(?:(?<![\d.])2[.]5(?!\d|\s*cm)))'
+    require: 'voigt|フォクト|ホクト|コシナ|cosina|heliar|ヘリア|nokton|ノクトン|ultron|ウルトロン|skopar|スコパ'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|フード(?!.{0,14}(?:付|つき|有))|キャップ(?!.{0,14}(?:付|つき|有))|フィルター(?!.{0,14}(?:付|つき|有))|(?<!ソフト)ケース(?!.{0,14}(?:付|つき|有))|(?:ファインダー|フード|キャップ|ケース|フィルター)\s*(?:のみ|だけ|単品)|用\s*(?:レンズ)?(?:フード|キャップ|ケース|フィルター|ファインダー)|アダプターのみ|説明書のみ|カタログ|部品|パーツ|ミニチュア|bessa\s*-?\s*[rt]\d?[ams]?(?![a-z]).*(?:セット|\+)'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
+
+  - id: vl_50_35
+    name: 福伦达 Heliar 50mm F3.5（L39）
+    group: 镜头
+    queries: [Heliar 50mm F3.5, Voigtlander 50mm F3.5, フォクトレンダー 50mm F3.5, ヘリアー 50mm F3.5, Heliar 50mm 101]
+    match: '^(?=.*(?:(?<![\d.])50(?:\s*mm|\s*/)|/\s*50(?!\d|\.\d)))(?=.*(?:(?:heliar|ヘリア).*(?<![\d.])3[.]5(?!\d|\s*cm)|(?<![\d.])3[.]5(?!\d|\s*cm).*(?:heliar|ヘリア)))'
+    require: 'voigt|フォクト|ホクト|コシナ|cosina|heliar|ヘリア|nokton|ノクトン|ultron|ウルトロン|skopar|スコパ'
+    mount_required: 'l\s*-?\s*39|ltm|m39|スクリュー|ねじ込み|ネジ込み|lマウント|l-?mount|ライカl|leica\s*l(?![a-z])|aspherical\s*l(?![a-z])|バルナック'
+    mount_free: '101'
+    exclude: '(?<![a-z])vm(?![a-z])|m\s*-?マウント(?!\S{0,3}\s*(?:アダプター|リング|変換))|(?:leica|ライカ)\s*m(?![a-z\d])(?!\s*(?:リング|アダプター|変換))|m-?mount|[exzfsk]\s*-?\s*(?:マウント|mount)|rf\s*マウント|ef\s*マウント|m42|(?<![a-z])sl\s*(?:ii|2)?(?![a-z\d])|(?<![a-z])sc\s*-?\s*skopar|ソニー|sony|ニコン|nikon|富士|fuji|マイクロフォーサーズ|mft|contax|コンタックス|prominent|プロミネント|vitessa|ビテッサ|vintage\s*line|ビンテージライン|(?<![a-z])i{2,3}(?![a-z])|フード(?!.{0,14}(?:付|つき|有))|キャップ(?!.{0,14}(?:付|つき|有))|フィルター(?!.{0,14}(?:付|つき|有))|(?<!ソフト)ケース(?!.{0,14}(?:付|つき|有))|(?:ファインダー|フード|キャップ|ケース|フィルター)\s*(?:のみ|だけ|単品)|用\s*(?:レンズ)?(?:フード|キャップ|ケース|フィルター|ファインダー)|アダプターのみ|説明書のみ|カタログ|部品|パーツ|ミニチュア|bessa\s*-?\s*[rt]\d?[ams]?(?![a-z]).*(?:セット|\+)'
+    defects: [common, lens]
+    max_condition: 4
+    price_min: 12000
